@@ -70,7 +70,7 @@ Run only the needed rows. All commands below follow the helper invocation above.
 | Music under speech | `duck voice.wav music.wav -o mixed.wav` | Music gain 0.2; sidechaincompress follows voice; pads short music; output ends with voice. |
 | Effect at an offset | `overlay voice.wav effect.wav --offset 1.5 -o effect-mix.wav` | adelay shifts the effect in seconds; amix keeps the longer stream. |
 
-If no licensed track is available, synthesize an original track in code with a sustained layer under the rhythm for the full duration of the mix.
+If no licensed track is available, synthesize an original track in code to avoid licensing a recording. Layer a sustained tone or chord under the rhythm for the full mix.
 
 Keep cleanup mild; noise reduction cannot recover missing articulation.
 A cleaner, normalized reference helping a mumbled recording is an unproven hypothesis, not a promised improvement.
@@ -81,8 +81,24 @@ Done when the requested operation writes a new WAV and prints its path, duration
 Listen for clipped words, metallic noise, clipping, gaps, and music masking speech.
 Compare the printed duration with the requested cut or sum of clip lengths plus gaps.
 For normalization, check measured integrated loudness within 1 LU of the target; report any shortfall or peak limitation.
-For a social mix, normalize the final audio to -14 LUFS integrated (`normalize --target-lufs -14`) and measure the output. Verify true peak is at most -1 dBTP.
-For a mix with music, run `ffmpeg -i FILE -af silencedetect=noise=-40dB:d=0.05 -f null -` on both the music track and the final mix. Both runs must exit successfully and report no silence events. Fix any reported dropout and check both files again.
+For a social mix, run `normalize mixed.wav --target-lufs -14 -o final.wav`. Measure the delivered file with `ffmpeg -hide_banner -nostats -i FILE -af ebur128=peak=true -f null -`. Read integrated loudness and true peak from the summary. Target -14 LUFS integrated and at most -1 dBTP.
+
+For a mix with music, count `silence_start` lines in FFmpeg's log. The detector can report a dropout and still exit successfully.
+
+```sh
+count_silence() {
+    log=$(ffmpeg -hide_banner -nostats -loglevel info -xerror -i "$1" \
+        -af silencedetect=noise=-40dB:d=0.05 -f null - 2>&1) || {
+        printf '%s\n' "$log" >&2
+        return 2
+    }
+    printf '%s\n' "$log" | awk '/silence_start:/ {n++} END {print n+0; exit (n>0)}'
+}
+count_silence music.wav
+count_silence final.wav
+```
+
+Record the count for the music stem and the final mix. Both must print 0. The stem is the deciding check for music dropouts because speech can mask them in the mix. Fix any reported dropout and check both files again.
 If the dropout or social loudness check fails, hold delivery until it passes. Report any other defect before handing over the output.
 Done when the output path, duration, measured loudness, and listening result are reported, along with the true peak for social mixes and both dropout results for mixes with music.
 
