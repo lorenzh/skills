@@ -9,7 +9,7 @@ Turn a request into a plan, hand each shot to a recorder, and review the cut aga
 
 **The plan is the contract: every promised item is in the cut at a named timestamp, or the requester agreed to drop it. A cut with an unagreed gap is not finished.**
 
-Every number this skill uses (length, hook, hold time, idle limit, formats, captions) is in [references/numbers.md](references/numbers.md); read it before step 1. The skill directs; recording, cutting and narration belong to other skills.
+The timing and format defaults (length, hook, hold time, idle limit, formats, captions) are in [references/numbers.md](references/numbers.md); read it before step 1. The skill directs; recording, cutting and narration belong to other skills.
 
 ## Process
 
@@ -35,7 +35,18 @@ Every number this skill uses (length, hook, hold time, idle limit, formats, capt
    With voice-over, check that visual changes land on the words they illustrate. Use `ffmpeg -i cut.mp4 -af silencedetect -f null -`, word proportions to estimate cue times, and extracted frames to inspect alignment.
    Done when `python3 <skill dir>/scripts/coverage.py plan.md` exits 0, or each remaining finding is in the report.
 
-8. **Iterate or report.** Re-record only failed beats and the beats Shared state ties to them, then repeat step 7. Report: the file, its length and size, one line per beat with its timestamp, every `MISSING` beat with its reason, the decisions you need, and coverage.py's last output quoted.
+   **Test comprehension before publishing.** Extract numbered frames at 1 fps from the cut (`ffmpeg -i cut.mp4 -vf fps=1 frames/%04d.png`). Give only those frames to fresh reviewers from at least two model families. Give every reviewer the same questions and start each session without any background on the product or cut.
+
+   - What is the product in one sentence?
+   - What happened?
+   - Which part of the screen is the product?
+   - What confused you? Give frame numbers.
+   - Score “I understand” from 1 to 5.
+
+   Then show the same frames in fresh sessions to personas drawn from the intended audience (e.g. a single-tool user, a skeptical team lead, and a multi-tool user). Ask each persona to name one concrete task from their work and choose like, comment, or scroll. If they would comment, ask what they would write. Ask for an “I can see a use” score from 1 to 5. Compare the same scores across versions and use the frame numbers to fix confusion points. Check the persona responses against feedback from a real viewer when available.
+   Done when the report records both sets of scores, the frame-numbered confusion points, and the fixes or remaining issues.
+
+8. **Iterate or report.** Re-record only failed beats and the beats Shared state ties to them, then repeat step 7 with fresh reviewers. Report: the file, its length and size, one line per beat with its timestamp, every `MISSING` beat with its reason, the decisions you need, and coverage.py's last output quoted.
    Done when the report lists every beat.
 
 ## Example: one beat row, reviewed
