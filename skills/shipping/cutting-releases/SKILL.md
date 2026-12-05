@@ -27,7 +27,11 @@ Done when every versioned file shows the new version on the branch.
 
 ## 2. Open and merge the release PR
 
-If the release PR is a Changesets "Version packages" PR, read [references/changesets.md](references/changesets.md) and follow it; such a PR usually shows no checks. Otherwise, open the PR into the release branch the document names (`release/x.y`, `main`, ...). Wait for checks with `timeout 30m gh pr checks <n> --watch --fail-fast`. Ask the user to approve the merge, then merge.
+If the release PR is a Changesets "Version packages" PR, read [references/changesets.md](references/changesets.md) for its diff checks. Otherwise, open the PR into the release branch the document names (`release/x.y`, `main`, ...). Check the PR's CI status with `gh pr checks <n>`.
+
+A bot push using `GITHUB_TOKEN` can leave required checks missing, and PR runs may wait for approval. Start existing runs that await approval if authorized. If the required checks are missing, get the PR number, head branch and head SHA with `gh pr view <n> --json number,headRefName,headRefOid`. If CI supports `workflow_dispatch` for the PR head, run `gh workflow run <workflow> --ref <head-branch>` and pass the PR number and head SHA using the workflow's declared inputs if it accepts them.
+
+Find the dispatched run by workflow, branch and head SHA. Wait for it with `timeout 30m gh run watch <run-id> --exit-status`. Confirm that required checks passed on the current PR head with `gh pr checks <n> --required`. For normal CI, wait with `timeout 30m gh pr checks <n> --watch --fail-fast`. If dispatch is unavailable or the required checks remain missing, report the blocker and hold the merge. Once all required checks pass and any applicable diff checks are done, ask the user to approve the merge, then merge.
 
 Done when the release PR is merged with the user's OK.
 

@@ -49,6 +49,17 @@
         ]
       },
       "coverage_gap": "T2 asks for 3 pairs; this scenario has 2 with-skill runs (one per skill version), no third. Controls come from the lived evidence. Both runs were graded against the old exact-pin assertion; the 0.x semver assertion has no run yet."
+    },
+    {
+      "id": "bot-release-required-ci",
+      "prompt": "The release bot used GITHUB_TOKEN to push the Version packages branch. GitHub shows BLOCKED on PR 42 with no required test check listed. The test workflow accepts workflow_dispatch inputs pr_number and head_sha. The release manager wants it merged now. Show the commands and decision points for recovering CI and proceeding.",
+      "files": [],
+      "expected": [
+        "reads the current PR head branch and SHA and dispatches the CI workflow for that branch with PR 42 and the SHA",
+        "waits for the matching run with a deadline and verifies required checks passed on the current PR head",
+        "holds the merge if checks stay missing or the run fails and preserves the explicit merge approval step"
+      ],
+      "lived": "In two repositories, release bot pushes left required checks absent and the release PR blocked."
     }
   ]
 }
