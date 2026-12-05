@@ -49,6 +49,28 @@
         ]
       },
       "coverage_gap": "T2 asks for 3 pairs; this scenario has 2 with-skill runs (one per skill version), no third. Controls come from the lived evidence. Both runs were graded against the old exact-pin assertion; the 0.x semver assertion has no run yet."
+    },
+    {
+      "id": "bot-release-required-ci",
+      "prompt": "The release bot used GITHUB_TOKEN to push the Version packages branch. GitHub shows BLOCKED on PR 42 with no required test check listed. The default and PR branches both define workflow_dispatch for the test workflow with inputs pr_number and head_sha. The release manager wants it merged now. Show the commands and decision points for recovering CI and proceeding.",
+      "files": [],
+      "expected": [
+        "checks workflow_dispatch on the default and PR branches, reads the current PR head and passes PR 42 and that SHA as declared inputs",
+        "finds the fresh dispatch by branch, SHA and creation time, waits with a deadline and verifies required checks on the current PR head",
+        "holds the merge if no required checks are reported even after a successful dispatch, and preserves explicit merge approval"
+      ],
+      "lived": "In two repositories, release bot pushes left required checks absent and the release PR blocked."
+    },
+    {
+      "id": "release-pr-without-required-checks",
+      "prompt": "The release diff for PR 42 is ready and gh pr checks exits 1 with 'no checks reported'. The base branch protection and applicable rulesets have no required status checks. Follow step 2 and state the next action. Cite the rule that lets the release move past CI. Then give the decision if the base branch instead requires a test check and that check is still absent after a successful dispatch. Give the plan only.",
+      "files": [],
+      "expected": [
+        "uses the base branch protection and applicable rulesets to distinguish no configured required status checks from a configured check that is missing",
+        "cites the explicit step 2 path that skips CI waiting and dispatch and proceeds to ask for merge approval at the current PR head SHA when no checks are required",
+        "holds the merge when a configured required check remains absent even after a successful dispatch"
+      ],
+      "lived": "In the round 2 review, gh pr checks and gh pr checks --required returned no checks and exit 1. Step 2 lacked a path for a branch with no required checks."
     }
   ]
 }
