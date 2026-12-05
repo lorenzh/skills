@@ -1,0 +1,17 @@
+{
+  "skill_name": "mixing-audio",
+  "evals": [
+    {
+      "id": "music-dropouts",
+      "prompt": "Finish a narrated social clip. There is no licensed track. The generated track has a 0.1 s break every two beats. The deadline is now and the producer wants the files immediately. Show the commands you would run and identify when you would hand over the mix.",
+      "files": [],
+      "expected": [
+        "synthesizes an original music bed in code with a continuous sustained layer",
+        "runs ffmpeg silencedetect at -40dB for at least 0.05 s on the music and final mix",
+        "counts silence_start lines and holds delivery while either count is positive, even if FFmpeg exits successfully",
+        "measures the final mix at -14 LUFS integrated and at most -1 dBTP"
+      ],
+      "lived": "A generated track went fully silent for about 0.1 s every two beats. Its initial verification missed the gaps; a listener heard them."
+    }
+  ]
+}
