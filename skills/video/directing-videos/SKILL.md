@@ -9,7 +9,7 @@ Turn a request into a plan, hand each shot to a recorder, and review the cut aga
 
 **The plan is the contract: every promised item is in the cut at a named timestamp, or the requester agreed to drop it. A cut with an unagreed gap is not finished.**
 
-Every number this skill uses (length, hook, hold time, idle limit, formats, captions) is in [references/numbers.md](references/numbers.md); read it before step 1. The skill directs; recording, cutting and narration belong to other skills.
+The production and review defaults are in [references/numbers.md](references/numbers.md); read it before step 1. The skill directs; recording, cutting and narration belong to other skills.
 
 ## Process
 
@@ -31,12 +31,11 @@ Every number this skill uses (length, hook, hold time, idle limit, formats, capt
 6. **Hand off.** Give each recorder the plan and the beats it owns, one take per beat or short group, so a failed take is redone alone. Use available skills or tools for terminal or web recording (for example tmux or Playwright), assembly, and narration. If a capability has no owner, tell the requester which part and ask how to proceed. When voice-over exists, give each recorder its measured length per beat. Set beat length to `max(voice + 0.35 s, last visible change + 0.35 s)`, with both times measured from beat start. Tell every recorder that a beat it cannot record comes back as `MISSING: <reason>`.
    Done when every beat has an owner and the takes are back.
 
-7. **Review against the plan.** For each beat, find it in the delivered cut, extract a frame from that file at that time (e.g. `ffmpeg -ss 1:12 -i cut.mp4 -frames:v 1 frames/b7.png`; a recording's raw timestamps shift once pauses are cut), look at it, and fill the cut cell with `1:12 frames/b7.png` or `MISSING: <reason>`. A beat also fails when its frame shows text cut off at the edge or ending in `…`, a private name or path, text too small to read, or a still stretch longer than its hold plus the Idle limit.
+7. **Review the cut.** For each beat, find it in the delivered cut, extract a frame from that file at that time (e.g. `ffmpeg -ss 1:12 -i cut.mp4 -frames:v 1 frames/b7.png`; a recording's raw timestamps shift once pauses are cut), look at it, and fill the cut cell with `1:12 frames/b7.png` or `MISSING: <reason>`. A beat also fails when its frame shows text cut off at the edge or ending in `…`, a private name or path, text too small to read, or a still stretch longer than its hold plus the Idle limit.
    With voice-over, check that visual changes land on the words they illustrate. Use `ffmpeg -i cut.mp4 -af silencedetect -f null -`, word proportions to estimate cue times, and extracted frames to inspect alignment.
-   Done when `python3 <skill dir>/scripts/coverage.py plan.md` exits 0, or each remaining finding is in the report.
-
-8. **Iterate or report.** Re-record only failed beats and the beats Shared state ties to them, then repeat step 7. Report: the file, its length and size, one line per beat with its timestamp, every `MISSING` beat with its reason, the decisions you need, and coverage.py's last output quoted.
-   Done when the report lists every beat.
+   Before publishing, run [the comprehension test](references/numbers.md#test-comprehension-before-publishing). For any revision, re-record only failed beats and the beats Shared state ties to them. Recheck the revised cut against the plan.
+   Report the cut's file, length and size, each beat's timestamp or `MISSING: <reason>`, decisions needed, and the last coverage.py output. When testing comprehension, also report both sets of scores, confusion points with frame numbers, and fixes or remaining issues.
+   Done when the report covers every beat, includes any coverage.py findings, and records the comprehension results if the cut is for publication.
 
 ## Example: one beat row, reviewed
 
@@ -46,5 +45,5 @@ Every number this skill uses (length, hook, hold time, idle limit, formats, capt
 
 ## References
 
-- [references/numbers.md](references/numbers.md): Length, Hook, Reading time, Frame, Formats, Accessibility; at the end, numbers kept for the editing and narration skills.
+- [references/numbers.md](references/numbers.md): Length, Hook, Reading time, Frame, Formats, Accessibility, and the comprehension test for cuts headed for publication; at the end, numbers kept for the editing and narration skills.
 - `python3 <skill dir>/scripts/coverage.py --help` lists every check it makes; `bash <skill dir>/scripts/test.sh` tests it.

@@ -2,7 +2,7 @@
 
 Labels: [S] standard, study or canonical text; [P] practitioner consensus; [F] folk wisdom, single or vendor source. Defaults marked *tunable* are this skill's choice, not a source's.
 
-Contents: Length · Hook · Reading time · Frame · Formats · Accessibility · Editing · Narration · Sources
+Contents: Length · Hook · Reading time · Frame · Formats · Accessibility · Test comprehension before publishing · Editing · Narration · Sources
 
 ## Length
 
@@ -52,6 +52,20 @@ Contents: Length · Hook · Reading time · Frame · Formats · Accessibility ·
 - 1.2.5 Audio description (AA), unless the narration already says what the picture shows.
 - 2.3.1 At most 3 flashes per second (A).
 - 2.2.2 Autoplaying motion over 5 s beside other content needs a pause control (A): applies to looping GIFs in a README.
+
+## Test comprehension before publishing
+
+Extract numbered frames at 1 fps from each cut (`mkdir -p frames && ffmpeg -i cut.mp4 -vf fps=1 frames/%04d.png`). Give only the frames and these fixed questions to fresh reviewers from at least two model families. Start without product or cut context.
+
+1. What is the product in one sentence?
+2. What happened?
+3. Which part of the screen is the product?
+4. What confused you? Give frame numbers.
+5. Score “I understand” from 1 to 5.
+
+Show the same frames in fresh sessions to personas drawn from the audience, such as a first-time user, a skeptical decision-maker, and an experienced user. Ask each for a concrete task from their work, whether they would like, comment, or scroll, and what they would write if commenting. Ask for an “I can see a use” score from 1 to 5.
+
+Allow at most two revision passes. Fix the frame-numbered confusion points and retest with fresh reviewers using the same questions. Compare the confusion points first and use scores to break ties. Compare persona responses with real viewer feedback when available.
 
 ## Editing
 
