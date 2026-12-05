@@ -27,11 +27,25 @@ Done when every versioned file shows the new version on the branch.
 
 ## 2. Open and merge the release PR
 
-If the release PR is a Changesets "Version packages" PR, read [references/changesets.md](references/changesets.md) for its diff checks. Otherwise, open the PR into the release branch the document names (`release/x.y`, `main`, ...). Check the PR's CI status with `gh pr checks <n>`.
+If the release PR is a Changesets "Version packages" PR, read [references/changesets.md](references/changesets.md) for its diff checks. Otherwise, open the PR into the branch named by the release document. Check CI with `gh pr checks <n>`.
 
-A bot push using `GITHUB_TOKEN` can leave required checks missing, and PR runs may wait for approval. Start existing runs that await approval if authorized. If the required checks are missing, get the PR number, head branch and head SHA with `gh pr view <n> --json number,headRefName,headRefOid`. If CI supports `workflow_dispatch` for the PR head, run `gh workflow run <workflow> --ref <head-branch>` and pass the PR number and head SHA using the workflow's declared inputs if it accepts them.
+Push events from `GITHUB_TOKEN` do not start workflow runs. The exceptions include `workflow_dispatch` and `repository_dispatch`. PR runs from workflow-created or updated PRs can require approval. Start existing runs awaiting approval if authorized. See [GitHub's token rules](https://docs.github.com/en/actions/concepts/security/github_token).
 
-Find the dispatched run by workflow, branch and head SHA. Wait for it with `timeout 30m gh run watch <run-id> --exit-status`. Confirm that required checks passed on the current PR head with `gh pr checks <n> --required`. For normal CI, wait with `timeout 30m gh pr checks <n> --watch --fail-fast`. If dispatch is unavailable or the required checks remain missing, report the blocker and hold the merge. Once all required checks pass and any applicable diff checks are done, ask the user to approve the merge, then merge.
+If required checks never appear, verify that the workflow defines `workflow_dispatch` on the default branch and on the PR head branch. Read the PR number, head branch, and SHA. Dispatch using the workflow's declared inputs. For example, with `pr_number` and `head_sha` inputs:
+
+```sh
+gh pr view <n> --json number,headRefName,headRefOid
+gh workflow run <wf> --ref <branch> -f pr_number=<n> -f head_sha=<sha>
+gh run list --workflow <wf> --branch <branch> --event workflow_dispatch \
+  --json databaseId,headSha,status,createdAt
+timeout 30m gh run watch <id> --exit-status
+```
+
+Record the dispatch time. If the run is absent, repeat the lookup up to six times at five-second intervals. Match `headSha` to the PR head and `createdAt` to the dispatch. Use the dispatch response's run ID when available. Hold the merge if the run is missing, ambiguous, or unsuccessful.
+
+For ordinary CI, use `timeout 30m gh pr checks <n> --watch --fail-fast`. Recheck the PR head and run `gh pr checks <n> --required` when checks are required. If no required checks are reported, hold the merge even if the dispatch passed. If dispatch is unavailable or cannot satisfy the PR's rules, report the missing check and hold the merge.
+
+After applicable checks pass, ask the user to approve the merge at that head SHA. Merge with `gh pr merge <n> --match-head-commit <sha>` using the repository's merge method.
 
 Done when the release PR is merged with the user's OK.
 

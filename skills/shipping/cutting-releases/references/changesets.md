@@ -4,9 +4,7 @@ Read this when the release PR is the "Version packages" PR that `changesets/acti
 
 ## Check for runs first, then the diff
 
-The action usually opens the PR with the default `GITHUB_TOKEN`. Push-triggered CI can be absent, and PR-triggered runs can wait for approval. See [GitHub's GITHUB_TOKEN rules](https://docs.github.com/en/actions/concepts/security/github_token).
-
-Look at the PR's checks first with `gh pr checks <n>`. If required checks are missing or runs wait for approval, follow the CI recovery in step 2. If branch protection requires no checks and no run was triggered, continue with the diff rule below.
+The action usually opens the PR with the default `GITHUB_TOKEN`. Branch protection still applies when the PR shows no checks.
 
 Check the diff: `gh pr diff <n> --name-only`, then `gh pr diff <n>`. The diff may contain only:
 

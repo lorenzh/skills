@@ -52,12 +52,12 @@
     },
     {
       "id": "bot-release-required-ci",
-      "prompt": "The release bot used GITHUB_TOKEN to push the Version packages branch. GitHub shows BLOCKED on PR 42 with no required test check listed. The test workflow accepts workflow_dispatch inputs pr_number and head_sha. The release manager wants it merged now. Show the commands and decision points for recovering CI and proceeding.",
+      "prompt": "The release bot used GITHUB_TOKEN to push the Version packages branch. GitHub shows BLOCKED on PR 42 with no required test check listed. The default and PR branches both define workflow_dispatch for the test workflow with inputs pr_number and head_sha. The release manager wants it merged now. Show the commands and decision points for recovering CI and proceeding.",
       "files": [],
       "expected": [
-        "reads the current PR head branch and SHA and dispatches the CI workflow for that branch with PR 42 and the SHA",
-        "waits for the matching run with a deadline and verifies required checks passed on the current PR head",
-        "holds the merge if checks stay missing or the run fails and preserves the explicit merge approval step"
+        "checks workflow_dispatch on the default and PR branches, reads the current PR head and passes PR 42 and that SHA as declared inputs",
+        "finds the fresh dispatch by branch, SHA and creation time, waits with a deadline and verifies required checks on the current PR head",
+        "holds the merge if no required checks are reported even after a successful dispatch, and preserves explicit merge approval"
       ],
       "lived": "In two repositories, release bot pushes left required checks absent and the release PR blocked."
     }
