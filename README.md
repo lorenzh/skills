@@ -27,6 +27,7 @@ A skill is a folder with a `SKILL.md` file. It teaches an agent one workflow, st
 | shipping | [cutting-releases](skills/shipping/cutting-releases/SKILL.md) | Takes a release from version bump through tag, workflow and registry to a back-merge into main and a verified installed version, following the project's release document. |
 | shipping | [retargeting-stacked-prs](skills/shipping/retargeting-stacked-prs/SKILL.md) | Checks whether a PR stack is ready, merges it as a native GitHub stack or retargets each PR onto main after its base merges, and gets fresh CI on every head. |
 | shipping | [waiting-for-ci](skills/shipping/waiting-for-ci/SKILL.md) | Waits on CI runs, PR checks, registries and background processes with commands that end on their own, bounded polls, state checks instead of guesses, and a diagnosis for failed checks. |
+| agents | [running-issue-pipelines](skills/agents/running-issue-pipelines/SKILL.md) | Runs a set of GitHub issues to merged PRs: dependency waves, one worktree, spec file and implementer per issue, a review by the other model family with bounded fix rounds, the PR opened by the orchestrator, and a merge agent that lands one PR per base at a time. |
 | shipping | [landing-parallel-prs](skills/shipping/landing-parallel-prs/SKILL.md) | Merges a batch of PRs that edit the same lines one at a time, updating each from main right before its merge, with the user's OK for every merge. |
 | github | [triaging-issues](skills/github/triaging-issues/SKILL.md) | Checks every open issue against the current code with cited evidence, plus milestone fit, type labels, priority and ordering conflicts; reports one table and changes nothing on GitHub until the user approves. |
 | github | [reproducing-bugs](skills/github/reproducing-bugs/SKILL.md) | Reproduces reported bugs of terminal apps in a real run on a clean checkout of the default branch, judges only text the app drew, and records reproduced, not reproduced or not run in the issue after a privacy check. |
@@ -157,6 +158,7 @@ See [settings.md](skills/agents/writing-skills/references/settings.md) for allow
 | retargeting-stacked-prs | `gh`, `git`. Optional for native GitHub stacks: the `gh stack` extension (`gh extension install github/gh-stack`). |
 | waiting-for-ci | `gh` for CI waits. |
 | landing-parallel-prs | `gh`, `git`. |
+| running-issue-pipelines | `gh`, `git`. An agent runtime that can start background agents with an explicit model and effort and send them follow-ups, with models of two families (for example harness subagents and a dispatch CLI such as Taube). |
 | triaging-issues | `gh`, `git`. |
 | reproducing-bugs | `gh`, `git`, `tmux`, Node.js 18+; builds on `driving-terminal-apps`, `triaging-issues` and `checking-before-publishing`. |
 | planning-milestones | `gh`, `git`. Verdicts come from `triaging-issues`. |
