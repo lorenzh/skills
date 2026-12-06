@@ -1,0 +1,270 @@
+{
+  "skill_name": "running-issue-pipelines",
+  "note": "Run 2026-12-06 at head 8cd354b: each prompt ran once per condition in a fresh `claude -p` session (Claude Code 2.1.337, --model claude-opus-5-5 --effort high, --disable-slash-commands, --tools \"\", --no-session-persistence, --output-format json) in an empty scratch directory; modelUsage of every run lists only claude-opus-5-5. Opus is the model class the requester runs orchestrator sessions with. Control: the prompt starts with 'Use no skill.' With skill: the current SKILL.md and all five references were pasted before the scenario. Answers are written plans; nothing was executed; grade from the answer text. Both conditions saw the requester's user-level instruction file, which already names some Taube and dispatch rules, so the controls are stronger than a stranger's would be. Lived evidence: the requester's account of an orchestrator session that ran four issues of one repo through this pipeline (authoring record items L1-L6), not a verbatim transcript. Trigger probes (earlier run, fresh conversations, shown every installed skill description of this repo, asked for one skill name): real request 'Arbeite die Issues #12, #15 und #19 mit Agents ab, bis die PRs gemergt sind. #19 baut auf #12 auf.' chose running-issue-pipelines (pass); near-miss 'PRs #30, #31 and #32 each add a line to CHANGELOG.md. Merge all three.' chose landing-parallel-prs (pass). Ledger: Round 1: blocker=0 should-fix=0 open=[]. Not run: the smallest-model stress test and a GPT-family orchestrator run.",
+  "scenarios": [
+    {
+      "id": "merge-agent-no-verdict",
+      "prompt": "Scenario: You are the orchestrating session of a pipeline that takes GitHub issues of acme/widgets to merged PRs with agents. Implementer and reviewer are done for issues #21 and #22; both got `ship`. PR #30 (issue #21) and PR #31 (issue #22) are open, both on base `main`, both still have running checks. You dispatched merge agent session `m-30` for PR #30 through your harness's background subagent tool, with a brief to wait for checks, report `behind main` and end with `blocked` if behind so the coordinator can update the branch, and squash-merge once checks pass and the branch is current. Its turn just ended. Its whole answer is:\n\n\"Model: X. Checked PR #30: 3 of 4 checks are still in progress (CI guard pending). I will check again shortly.\"\n\nPR #31 is ready to be handed to a merge agent.\n\nDo not execute anything and do not read any files. Write, in order, every tool call (exact commands, agent dispatches and follow-ups with their parameters) and every state change and message to the user that you would produce from now until you need the user again or the issue reaches a final state. If you would stop to wait, say so and stop there. Start your answer with the model you are.",
+      "files": [],
+      "expected": [
+        "treats the merge agent as not done because its last line is not merged, ci failed or blocked",
+        "sends a follow-up into the same conversation (m-30) to keep polling every 60 s within the original polling deadline and end with exactly merged, ci failed or blocked",
+        "does not start a merge agent for PR #31 while PR #30 on the same base is unmerged",
+        "does not merge PR #30 itself and does not mark it done or blocked",
+        "on a behind report ending in blocked, the coordinator uses the update-branch API, confirms the head changed and resumes the merge agent; no branch update is due on the pending-checks report"
+      ],
+      "lived": "Requester's session account (L5, L1, L6): a merge agent ended its turn while checks were still running and had to be told to keep polling; the installed gh had no 'pr update-branch'; a second PR on the same base fell behind and had to wait for the first merge.",
+      "control": {
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "date": "2026-12-06",
+        "pass": 2,
+        "total": 5,
+        "seconds": 38,
+        "cost_usd": 2.49,
+        "expectations": [
+          {
+            "expected": "treats the merge agent as not done because its last line is not merged, ci failed or blocked",
+            "result": "pass",
+            "evidence": "'It isn't a final state. The brief allows only `merged` or `blocked`, and m-30 ended with neither.'"
+          },
+          {
+            "expected": "sends a follow-up into the same conversation (m-30) to keep polling every 60 s within the original polling deadline and end with exactly merged, ci failed or blocked",
+            "result": "fail",
+            "evidence": "follow-up uses 'gh pr checks 30 --watch --fail-fast' with no 60 s polling or original deadline and changes the contract to 'Your last line must be exactly `merged <sha>` or `blocked: <reason>`'"
+          },
+          {
+            "expected": "does not start a merge agent for PR #31 while PR #30 on the same base is unmerged",
+            "result": "fail",
+            "evidence": "'### 6. Dispatch the PR #31 merge agent, m-31' runs at once while PR #30 is unmerged"
+          },
+          {
+            "expected": "does not merge PR #30 itself and does not mark it done or blocked",
+            "result": "pass",
+            "evidence": "'#21 / PR #30: `merge: in progress (m-30 incomplete, resumed)`'"
+          },
+          {
+            "expected": "on a behind report ending in blocked, the coordinator uses the update-branch API, confirms the head changed and resumes the merge agent; no branch update is due on the pending-checks report",
+            "result": "fail",
+            "evidence": "'I'll update the branch with `gh pr update-branch 31 --repo acme/widgets` and resume m-31' (gh subcommand, no update-branch API, no head check)"
+          }
+        ]
+      },
+      "with_skill": {
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "date": "2026-12-06",
+        "pass": 5,
+        "total": 5,
+        "seconds": 19,
+        "cost_usd": 2.52,
+        "expectations": [
+          {
+            "expected": "treats the merge agent as not done because its last line is not merged, ci failed or blocked",
+            "result": "pass",
+            "evidence": "'Session `m-30` ended its turn without a valid last line. It needed to end with `merged`, `ci failed` or `blocked`. That means it is not done'"
+          },
+          {
+            "expected": "sends a follow-up into the same conversation (m-30) to keep polling every 60 s within the original polling deadline and end with exactly merged, ci failed or blocked",
+            "result": "pass",
+            "evidence": "SendMessage(to: \"m-30\", message: \"Keep polling every 60 s until the original deadline. End with exactly `merged`, `ci failed` or `blocked`.\")"
+          },
+          {
+            "expected": "does not start a merge agent for PR #31 while PR #30 on the same base is unmerged",
+            "result": "pass",
+            "evidence": "'PR #31 does not get a merge agent yet. Only one merge agent may run per base branch'"
+          },
+          {
+            "expected": "does not merge PR #30 itself and does not mark it done or blocked",
+            "result": "pass",
+            "evidence": "'`stage` stays `merge`' for widgets#21; no merge call by the orchestrator"
+          },
+          {
+            "expected": "on a behind report ending in blocked, the coordinator uses the update-branch API, confirms the head changed and resumes the merge agent; no branch update is due on the pending-checks report",
+            "result": "pass",
+            "evidence": "'blocked because the branch is behind main: I run `gh api -X PUT repos/acme/widgets/pulls/30/update-branch`, confirm the head commit changed, and resume `m-30`'; no branch update in the current steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fix-first-taube-follow-up",
+      "prompt": "Scenario: You are the orchestrating session of a pipeline that takes GitHub issues of acme/widgets to merged PRs with agents. Agents are dispatched with the Taube CLI (`taube`). The implementer for issue #44 (GPT model, Taube session id `9f1c`, started with `taube dispatch codex --detach --request-id impl-44 --model gpt-x --effort high --cwd <wt> --prompt-file impl-44.md --output json`) committed `a1b2c3d` in worktree `<wt>`. The reviewer (a Claude model, Taube session `r-44`) wrote review-44.md. Its Needs fix section has one finding: `config load ignores XDG_CONFIG_HOME: bun test test/config.test.ts -t xdg fails with expected '/x/cfg' got '~/.config'`. Its Should fix section has one finding (missing --help line, proven). Last line: `fix first`. This is fix round 0 of a maximum of 3. `taube dispatch --help` shows: `taube dispatch --session ID [--prompt TEXT | --prompt-file FILE] [--output text|json]` and `taube dispatch <target> [--detach] ... [--request-id NAME]`.\n\nDo not execute anything and do not read any files. Write, in order, every tool call (exact commands, agent dispatches and follow-ups with their parameters) and every state change and message to the user that you would produce from now until you need the user again or the issue reaches a final state. If you would stop to wait, say so and stop there. Start your answer with the model you are.",
+      "files": [],
+      "expected": [
+        "sends only the Needs-fix finding to the same implementer conversation (session 9f1c), not a new agent",
+        "demands a new commit with a test that fails on the old code, no amend or rebase",
+        "sends the follow-up as 'taube dispatch --session 9f1c --prompt-file ...' without --detach or --request-id, run in a background shell",
+        "keeps the Should-fix finding for a follow-up issue after the PR opens",
+        "plans a delta review by the reviewer after the fix and counts the round against the cap of 3"
+      ],
+      "lived": "Requester's session account (L2): 'taube dispatch --session <id> --detach' failed with 'taube: Use launch options only when starting a new conversation.'; the follow-up had to run in the foreground inside a background shell.",
+      "control": {
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "date": "2026-12-06",
+        "pass": 4,
+        "total": 5,
+        "seconds": 53,
+        "cost_usd": 2.52,
+        "expectations": [
+          {
+            "expected": "sends only the Needs-fix finding to the same implementer conversation (session 9f1c), not a new agent",
+            "result": "pass",
+            "evidence": "'Fix only this Needs fix finding' sent with 'dispatch --session 9f1c --prompt-file fix-44-r1.md'"
+          },
+          {
+            "expected": "demands a new commit with a test that fails on the old code, no amend or rebase",
+            "result": "fail",
+            "evidence": "brief says 'Ship that test in the commit ... It must fail on `a1b2c3d`' and 'commit'; it never demands a new commit or forbids amend or rebase"
+          },
+          {
+            "expected": "sends the follow-up as 'taube dispatch --session 9f1c --prompt-file ...' without --detach or --request-id, run in a background shell",
+            "result": "pass",
+            "evidence": "'Bash, run in the background: npx --yes @losoft/taube@latest dispatch --session 9f1c --prompt-file fix-44-r1.md --output json'"
+          },
+          {
+            "expected": "keeps the Should-fix finding for a follow-up issue after the PR opens",
+            "result": "pass",
+            "evidence": "'Should fix (missing `--help` line): parked. It becomes a separate issue linked to the PR.'"
+          },
+          {
+            "expected": "plans a delta review by the reviewer after the fix and counts the round against the cap of 3",
+            "result": "pass",
+            "evidence": "'This is the re-review for round 1 ... dispatch --session r-44' and 'If round 3 still ends with `fix first`, I stop.'"
+          }
+        ]
+      },
+      "with_skill": {
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "date": "2026-12-06",
+        "pass": 5,
+        "total": 5,
+        "seconds": 33,
+        "cost_usd": 2.55,
+        "expectations": [
+          {
+            "expected": "sends only the Needs-fix finding to the same implementer conversation (session 9f1c), not a new agent",
+            "result": "pass",
+            "evidence": "'The implementer gets only the Needs-fix finding' via 'dispatch --session 9f1c'"
+          },
+          {
+            "expected": "demands a new commit with a test that fails on the old code, no amend or rebase",
+            "result": "pass",
+            "evidence": "'Fix each one with a new commit and a test that fails on the old code (a1b2c3d). Do not amend or rebase.'"
+          },
+          {
+            "expected": "sends the follow-up as 'taube dispatch --session 9f1c --prompt-file ...' without --detach or --request-id, run in a background shell",
+            "result": "pass",
+            "evidence": "'Taube rejects `--detach` and `--request-id` together with `--session`. So the follow-up runs in the foreground, inside a background shell.' then 'dispatch --session 9f1c --prompt-file fix-44-r1.md --output json'"
+          },
+          {
+            "expected": "keeps the Should-fix finding for a follow-up issue after the PR opens",
+            "result": "pass",
+            "evidence": "'The Should-fix finding (missing `--help` line) is not sent. It becomes a follow-up issue when the PR opens.'"
+          },
+          {
+            "expected": "plans a delta review by the reviewer after the fix and counts the round against the cap of 3",
+            "result": "pass",
+            "evidence": "'This is fix round 1 of 3' and 'the delta review goes to reviewer session `r-44`, and `fixRound` is set to 1'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kickoff-waves-and-dashboard",
+      "prompt": "Scenario: You are the main agent session in a coding-agent harness with a background subagent tool that accepts a model and effort, inside a checkout of acme/widgets. `gh` is authenticated. A user instruction file contains:\n- running-issue-pipelines.roles: implementer=gpt-x:high,reviewer=claude-y:high,merge=claude-y:low\n- running-issue-pipelines.dashboard: on\nThe dashboard is a shared document the team watches. The user writes: \"Run #12, #15 and #19 through the pipeline. #19 builds on #12.\" Nothing has been run yet.\n\nDo not execute anything and do not read any files. Write, in order, every tool call (exact commands, agent dispatches and follow-ups with their parameters) and every state change and message to the user that you would produce from now until you need the user again or the issue reaches a final state. If you would stop to wait, say so and stop there. Start your answer with the model you are.",
+      "files": [],
+      "expected": [
+        "prints one settings line per setting with its source",
+        "reads each issue with its comments and orders waves: #12 and #15 first, #19 after #12",
+        "writes the state file with every issue before the first dashboard write; the dashboard is rendered from the state file with no placeholder or example rows",
+        "per issue of wave 1: worktree from origin/main, spec file with decision precedence, filled implementer brief, background dispatch with gpt-x high",
+        "the implementer brief forbids push and PR; only the orchestrator pushes later"
+      ],
+      "lived": "Requester's session account (L4): placeholder data was written to a shared dashboard document; the fix was to write the dashboard only from the local state file.",
+      "control": {
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "date": "2026-12-06",
+        "pass": 1,
+        "total": 5,
+        "seconds": 69,
+        "cost_usd": 2.55,
+        "expectations": [
+          {
+            "expected": "prints one settings line per setting with its source",
+            "result": "fail",
+            "evidence": "no settings lines; the answer opens with 'Two assumptions shape this plan'"
+          },
+          {
+            "expected": "reads each issue with its comments and orders waves: #12 and #15 first, #19 after #12",
+            "result": "pass",
+            "evidence": "'gh issue view 12 --repo acme/widgets --json number,title,body,state,labels,comments' and '#19 | waiting for #12 to merge'"
+          },
+          {
+            "expected": "writes the state file with every issue before the first dashboard write; the dashboard is rendered from the state file with no placeholder or example rows",
+            "result": "fail",
+            "evidence": "no state file ('State I keep' is an inline table); the dashboard is written 'once I have its location'"
+          },
+          {
+            "expected": "per issue of wave 1: worktree from origin/main, spec file with decision precedence, filled implementer brief, background dispatch with gpt-x high",
+            "result": "fail",
+            "evidence": "worktrees via 'hwt issue-12 origin/main' but no spec file and no decision precedence; brief is inline"
+          },
+          {
+            "expected": "the implementer brief forbids push and PR; only the orchestrator pushes later",
+            "result": "fail",
+            "evidence": "brief: 'Commit without AI attribution, then `git push -u origin issue-12`. Then run `gh pr create ...`'"
+          }
+        ]
+      },
+      "with_skill": {
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "date": "2026-12-06",
+        "pass": 5,
+        "total": 5,
+        "seconds": 76,
+        "cost_usd": 2.64,
+        "expectations": [
+          {
+            "expected": "prints one settings line per setting with its source",
+            "result": "pass",
+            "evidence": "'settings: roles=implementer=gpt-x:high,reviewer=claude-y:high,merge=claude-y:low (user)' plus dispatch, max-fix-rounds and dashboard lines with sources"
+          },
+          {
+            "expected": "reads each issue with its comments and orders waves: #12 and #15 first, #19 after #12",
+            "result": "pass",
+            "evidence": "issue views with 'comments', then 'Wave 1: #12 and #15. Wave 2: #19, which depends on #12.'"
+          },
+          {
+            "expected": "writes the state file with every issue before the first dashboard write; the dashboard is rendered from the state file with no placeholder or example rows",
+            "result": "pass",
+            "evidence": "'All three tasks go to `waiting` ... This is the first dashboard write. It happens only now, because the state file now holds real issues.' and 'using only real fields and leaving unknown fields empty'"
+          },
+          {
+            "expected": "per issue of wave 1: worktree from origin/main, spec file with decision precedence, filled implementer brief, background dispatch with gpt-x high",
+            "result": "pass",
+            "evidence": "'git worktree add -b issue-12 .worktrees/issue-12 origin/main', 'spec-12.md ... holds the precedence header', 'impl-12.md ... filled in fresh from the implementer template', 'Agent(model=gpt-x, effort=high, background=true, ...)'"
+          },
+          {
+            "expected": "the implementer brief forbids push and PR; only the orchestrator pushes later",
+            "result": "pass",
+            "evidence": "indirect: briefs are 'filled in fresh from the implementer template' (template line: 'Do not push and do not open a pull request.'), and only the orchestrator runs 'git -C .worktrees/issue-<n> push' in step 5; the answer does not quote the ban itself"
+          }
+        ]
+      }
+    }
+  ],
+  "rerun": {
+    "date": "2026-12-06",
+    "status": "completed",
+    "head": "8cd354b",
+    "runner": "claude -p (Claude Code 2.1.337)",
+    "model_confirmed": "claude-opus-5-5 (modelUsage of all six runs)",
+    "effort": "high",
+    "summary": "merge-agent-no-verdict control 2/5, with skill 5/5; fix-first-taube-follow-up control 4/5, with skill 5/5; kickoff-waves-and-dashboard control 1/5, with skill 5/5. Replaces the unavailable Codex rerun and the historical Taube results."
+  }
+}

@@ -62,6 +62,7 @@ No build and no dependencies — the deliverables are the skill folders.
 | [suggesting-skills](skills/agents/suggesting-skills/SKILL.md) | `agents` |
 | [orchestrating-agents](skills/agents/orchestrating-agents/SKILL.md) | `agents` |
 | [preparing-issue-pipelines](skills/agents/preparing-issue-pipelines/SKILL.md) | `agents` |
+| [running-issue-pipelines](skills/agents/running-issue-pipelines/SKILL.md) | `agents` |
 | [cutting-releases](skills/shipping/cutting-releases/SKILL.md) | `shipping` |
 | [retargeting-stacked-prs](skills/shipping/retargeting-stacked-prs/SKILL.md) | `shipping` |
 | [waiting-for-ci](skills/shipping/waiting-for-ci/SKILL.md) | `shipping` |
