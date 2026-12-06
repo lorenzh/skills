@@ -57,5 +57,5 @@ The contract comment above was updated. The specification was checked against `o
 ## Posting
 
 - Before posting, check every comment for private data (local paths, hostnames, tokens, names); use a privacy-check skill or tool if one is available.
-- Post with `gh issue comment <n> --repo <owner>/<repo> --body-file <file>`; record the returned URL.
-- Edit only your own comment, with `gh api -X PATCH repos/<owner>/<repo>/issues/comments/<id> -F body=@<file>`.
+- Post with `gh issue comment <n> --repo <repo> --body-file <file>`; record the returned URL.
+- Edit only your own comment, with `gh api -X PATCH repos/<repo>/issues/comments/<id> -F body=@<file>`.

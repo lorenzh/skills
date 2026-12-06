@@ -26,7 +26,7 @@ For a deep multi-role review of one spec, use a spec-review skill (for example `
 
 Rules for every brief in steps 2–5:
 - One brief file per round in the work folder. Every model gets the same file.
-- The brief holds the full text of every issue and its comments, not only numbers. Name issues as `<repo>#<n>`.
+- The brief holds the full text of every issue and its comments, not only numbers. Name issues as `<repo>#<n>`, where `<repo>` is the full `owner/name` and `<n>` is the issue number.
 - The brief names the `origin/main` SHA per repo. If `origin/main` moved since step 1, record the new SHA and say so.
 - Agents read code only with `git show origin/main:<path>`, `git grep <pattern> origin/main` and `git ls-tree -r origin/main`. Local working trees can be stale. Every claim about code cites `file:line`.
 - The first line asks the model to name itself. Record the model from runtime evidence (CLI log, dispatch result, pinned agent), never from the answer text.
@@ -36,7 +36,7 @@ Rules for every brief in steps 2–5:
 Read [references/settings.md](references/settings.md) and print one `settings:` line per setting.
 If `models` covers fewer than two reachable families, tell the user and ask how to proceed.
 Create `<scratch>/<milestone>-prep/`. In each repo run `git fetch origin` and record the `origin/main` SHA.
-Save each issue with `gh issue view <n> --json number,title,body,comments,labels,milestone` to `issues/<repo>#<n>.json`. Use the full repository name, for example `example/api#42`. Create the parent directory `issues/example/` before saving `issues/example/api#42.json`.
+Save each issue with `gh issue view <n> --repo <repo> --json number,title,body,comments,labels,milestone` to `issues/<repo>#<n>.json`. Use the full repository name, for example `example/api#42`. Create the parent directory `issues/example/` before saving `issues/example/api#42.json`.
 Order the issues by stated dependencies, then by shared files: issues that touch the same files go one after another.
 If the dependencies form a cycle, stop and show the cycle to the user.
 Done when the settings lines are printed, `issues/` holds every issue, and `order.md` holds the SHAs and the planned order.
@@ -79,7 +79,7 @@ Done when every model's last line is `feasible`, or the user has decided on each
 Show the user, before any post: the order, the trade-offs, open points, accepted risks, "Not verified" items and the comment list.
 A trade-off is any decision that weakens security, privacy, compatibility or existing behaviour, or that the models decided by majority. Name each one with its reason.
 If a privacy-check skill or tool is available, run it on the comments.
-After the user's OK, post the contract comment on each issue with `gh issue comment`. It states that it adds to the body and wins where they differ.
+After the user's OK, post the contract comment on each issue with `gh issue comment <n> --repo <repo> --body-file <file>`. It states that it adds to the body and wins where they differ.
 If a contract comment was posted before step 5 changed it, edit that own comment and post the changes comment with the step 5 change list.
 Done when each issue has its contract comment, each edited contract comment has a changes comment, and the user has the comment URLs.
 

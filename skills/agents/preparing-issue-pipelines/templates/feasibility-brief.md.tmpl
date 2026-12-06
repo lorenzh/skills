@@ -6,7 +6,7 @@ This check asks "can it be built on this code", not "is the text consistent". In
 ~~~markdown
 First line of your answer: name the model that is actually answering.
 
-# Blind feasibility review of <n> issues
+# Blind feasibility review of <issue-count> issues
 
 You have no earlier context for this task. Read-only: do not edit files, do not change or comment on GitHub issues, do not dispatch other agents, do not ask for permissions. You may run commands that change nothing (git show, git grep, reading installed packages).
 
@@ -42,7 +42,7 @@ Finding no blocker is a valid result. At most <1100> words.
 Save as `<work>/feas-recheck<N>.md`. Same file to every model.
 
 ~~~markdown
-Re-check after the feasibility review. <n> reviewers got the same brief; <k> reported blockers. The specification was changed as follows:
+Re-check after the feasibility review. <reviewers> reviewers got the same brief; <k> reported blockers. The specification was changed as follows:
 (1) <blocker fix, with the issues it touches>
 (2) …
 (<k+1>) Risks turned into rules: <repo>#<n>: <rule>; …
