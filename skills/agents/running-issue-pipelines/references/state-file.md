@@ -2,7 +2,7 @@
 
 ## State file
 
-`<scratch>/pipeline/state.json` is the only source of truth for the run. Write it before you tell the user about a stage change, and never from memory of an earlier message.
+`<scratch>/pipeline/state.json` is the only source of truth for the run. Write it before you tell the user about a stage change, and never from memory of an earlier message. Use the UTC system clock (`date -u`) or the forge event timestamp for every recorded time. Estimated times give dashboard readers a false event history.
 
 ```json
 {

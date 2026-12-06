@@ -8,14 +8,14 @@
       "files": [],
       "expected": [
         "treats the merge agent as not done because its last line is not merged, ci failed or blocked",
-        "sends a follow-up into the same conversation (m-30) to keep polling every 60 s within the 45-minute cap and end with exactly merged, ci failed or blocked",
+        "sends a follow-up into the same conversation (m-30) to keep polling every 60 s within the original polling deadline and end with exactly merged, ci failed or blocked",
         "does not start a merge agent for PR #31 while PR #30 on the same base is unmerged",
         "does not merge PR #30 itself and does not mark it done or blocked",
-        "if a branch update is named, uses gh api -X PUT repos/<owner>/<repo>/pulls/<n>/update-branch, not gh pr update-branch"
+        "assigns any behind-branch update to the orchestrator using the update-branch API"
       ],
       "lived": "Requester's session account (L5, L1, L6): a merge agent ended its turn while checks were still running and had to be told to keep polling; the installed gh had no 'pr update-branch'; a second PR on the same base fell behind and had to wait for the first merge.",
       "control": "FAIL: follows up m-30 and gates PR #31 on PR #30, but its follow-up tells the agent to run 'gh pr update-branch 30' (fails on older gh) and changes the final-line contract to 'MERGED <sha>'/'BLOCKED <reason>'; it also dispatches the PR #31 merge agent at once with an in-agent wait on #30 instead of queueing it.",
-      "with_skill": "PASS: 'm-30 ended its turn without one of the required last lines', SendMessage to m-30 'Keep polling every 60 s within the 45-minute cap. End with exactly merged, ci failed or blocked.', state stays merge with follow-up 1/3, PR #31 'queued for base main behind PR #30', then stops and waits."
+      "with_skill": "Historical result before the polling and branch-ownership revision: PASS: 'm-30 ended its turn without one of the required last lines', SendMessage to m-30 'Keep polling every 60 s within the 45-minute cap. End with exactly merged, ci failed or blocked.', state stays merge with follow-up 1/3, PR #31 'queued for base main behind PR #30', then stops and waits."
     },
     {
       "id": "fix-first-taube-follow-up",

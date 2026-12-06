@@ -56,7 +56,7 @@ Done when each setting's line is printed and the state file lists every issue at
 For each issue of the current wave:
 - Create a worktree from fresh `origin/<base>`: `git fetch origin`, then `git worktree add -b <branch> <repo>/.worktrees/<branch> origin/<base>`, then install dependencies. If a worktree skill is available, use it for the isolation checks.
 - Write `<scratch>/pipeline/spec-<n>.md`: the issue body, then every comment in order with author and date. Head it with the precedence: comments that record decisions win over the body; a later decision wins over an earlier one.
-- Fill [references/implementer-brief.md](references/implementer-brief.md) into `<scratch>/pipeline/impl-<n>.md`.
+- Start each `impl-<n>.md` from the [implementer template](references/implementer-brief.md). Copying another issue’s brief can send the implementer to the wrong issue.
 - Dispatch the implementer in the background with the worktree as working directory and the role's model and effort. Record its session ID.
 
 Done when each issue of the wave has a worktree, a spec file, a brief, a running implementer and the stage `implementing`.
@@ -93,11 +93,16 @@ Done when the PR exists, the review and every follow-up link are on it, and the 
 ## 6. Merge one PR per base at a time
 
 Queue the PRs per base branch in wave order. Run one merge agent per base at a time. Start the next only after the previous PR merged, so its branch update sees the new base.
-Fill [references/merge-brief.md](references/merge-brief.md) and dispatch the merge agent. Set the stage `merge`.
+After each merge, check open PRs on that base for conflicts. Before dispatching an affected PR, fetch the base and rebase its branch in its worktree.
+Save the old tip and fork point first. Inspect `git range-diff <old-fork>..<old-tip> <new-base>..HEAD` for lost or unintended changes before pushing with `--force-with-lease`.
+
+Fill [references/merge-brief.md](references/merge-brief.md) and dispatch the merge agent. Set the stage `merge` and monitor the agent externally with the brief’s deadline. If it keeps polling after required checks pass, stop it and resume once with “check once, then merge.”
+If it exhausts the deadline with required checks pending, stop it and record `blocked` so polling cannot continue indefinitely.
 When the agent's turn ends, read its last line:
 - `merged`: confirm `gh pr view <pr> --repo <owner>/<repo> --json state,mergeCommit` shows `MERGED`. Set `done`, then remove the worktree and its local branch.
-- `ci failed` or `blocked`: set `blocked` and report its reason and log excerpt to the user.
-- No such line (the turn ended while checks still ran): send a follow-up into the same conversation: "Keep polling every 60 s within the 45-minute cap. End with exactly `merged`, `ci failed` or `blocked`." After 3 such follow-ups, set `blocked`.
+- `blocked` with “behind <base>”: the orchestrator runs `gh api -X PUT repos/<owner>/<repo>/pulls/<pr>/update-branch`. Agent policies may deny updates, and older clients lack `gh pr update-branch`. Confirm the head changed and resume the merge agent to check the new head.
+- Other `blocked` outcomes or `ci failed`: set `blocked` and report its reason and log excerpt to the user.
+- No such line (the turn ended while checks still ran): send a follow-up into the same conversation: "Keep polling every 60 s until the original deadline. End with exactly `merged`, `ci failed` or `blocked`." After 3 such follow-ups, set `blocked`.
 
 When every issue of a wave is `done`, start step 2 for the next wave. Issues that depend on a `blocked` issue stay `waiting`.
 For CI waits and failed-check diagnosis, use a CI-waiting skill if one is available, such as `waiting-for-ci`.
