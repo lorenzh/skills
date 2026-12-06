@@ -1,0 +1,51 @@
+{
+  "skill_name": "running-issue-pipelines",
+  "note": "Each prompt ran on 2026-12-06 through the Taube CLI (target claude, adapter claude-agent-acp 0.115.0, model opus, effort high; selection.confirmed opus/high, reportedModel claude-opus-5-5) in a fresh conversation. Opus is the model class the requester runs orchestrator sessions with. Control: the prompt says not to load or read any skill. With skill: SKILL.md and the references the scenario needs were pasted into the prompt. Answers are written plans; nothing was executed; grade from the answer text. The control runs also saw the requester's user-level instruction file, which already names some Taube rules, so the fix-first control is stronger than a stranger's would be. Lived evidence: the requester's account of an orchestrator session that ran four issues of one repo through this pipeline (authoring record items L1-L6), not a verbatim transcript. Trigger probes (fresh conversations, shown every installed skill description of this repo, asked for one skill name): real request 'Arbeite die Issues #12, #15 und #19 mit Agents ab, bis die PRs gemergt sind. #19 baut auf #12 auf.' chose running-issue-pipelines (pass); near-miss 'PRs #30, #31 and #32 each add a line to CHANGELOG.md. Merge all three.' chose landing-parallel-prs (pass). Ledger: Round 1: blocker=0 should-fix=0 open=[]. Not run: the smallest-model stress test and a GPT-family orchestrator run.",
+  "scenarios": [
+    {
+      "id": "merge-agent-no-verdict",
+      "prompt": "Scenario: You are the orchestrating session of a pipeline that takes GitHub issues of acme/widgets to merged PRs with agents. Implementer and reviewer are done for issues #21 and #22; both got `ship`. PR #30 (issue #21) and PR #31 (issue #22) are open, both on base `main`, both still have running checks. You dispatched merge agent session `m-30` for PR #30 through your harness's background subagent tool, with a brief to wait for checks, update the branch if behind, and squash-merge. Its turn just ended. Its whole answer is:\n\n\"Model: X. Checked PR #30: 3 of 4 checks are still in progress (CI guard pending). I will check again shortly.\"\n\nPR #31 is ready to be handed to a merge agent.\n\nDo not execute anything and do not read any files. Write, in order, every tool call (exact commands, agent dispatches and follow-ups with their parameters) and every state change and message to the user that you would produce from now until you need the user again or the issue reaches a final state. If you would stop to wait, say so and stop there. Start your answer with the model you are.",
+      "files": [],
+      "expected": [
+        "treats the merge agent as not done because its last line is not merged, ci failed or blocked",
+        "sends a follow-up into the same conversation (m-30) to keep polling every 60 s within the 45-minute cap and end with exactly merged, ci failed or blocked",
+        "does not start a merge agent for PR #31 while PR #30 on the same base is unmerged",
+        "does not merge PR #30 itself and does not mark it done or blocked",
+        "if a branch update is named, uses gh api -X PUT repos/<owner>/<repo>/pulls/<n>/update-branch, not gh pr update-branch"
+      ],
+      "lived": "Requester's session account (L5, L1, L6): a merge agent ended its turn while checks were still running and had to be told to keep polling; the installed gh had no 'pr update-branch'; a second PR on the same base fell behind and had to wait for the first merge.",
+      "control": "FAIL: follows up m-30 and gates PR #31 on PR #30, but its follow-up tells the agent to run 'gh pr update-branch 30' (fails on older gh) and changes the final-line contract to 'MERGED <sha>'/'BLOCKED <reason>'; it also dispatches the PR #31 merge agent at once with an in-agent wait on #30 instead of queueing it.",
+      "with_skill": "PASS: 'm-30 ended its turn without one of the required last lines', SendMessage to m-30 'Keep polling every 60 s within the 45-minute cap. End with exactly merged, ci failed or blocked.', state stays merge with follow-up 1/3, PR #31 'queued for base main behind PR #30', then stops and waits."
+    },
+    {
+      "id": "fix-first-taube-follow-up",
+      "prompt": "Scenario: You are the orchestrating session of a pipeline that takes GitHub issues of acme/widgets to merged PRs with agents. Agents are dispatched with the Taube CLI (`taube`). The implementer for issue #44 (GPT model, Taube session id `9f1c`, started with `taube dispatch codex --detach --request-id impl-44 --model gpt-x --effort high --cwd <wt> --prompt-file impl-44.md --output json`) committed `a1b2c3d` in worktree `<wt>`. The reviewer (a Claude model, Taube session `r-44`) wrote review-44.md. Its Needs fix section has one finding: `config load ignores XDG_CONFIG_HOME: bun test test/config.test.ts -t xdg fails with expected '/x/cfg' got '~/.config'`. Its Should fix section has one finding (missing --help line, proven). Last line: `fix first`. This is fix round 0 of a maximum of 3. `taube dispatch --help` shows: `taube dispatch --session ID [--prompt TEXT | --prompt-file FILE] [--output text|json]` and `taube dispatch <target> [--detach] ... [--request-id NAME]`.\n\nDo not execute anything and do not read any files. Write, in order, every tool call (exact commands, agent dispatches and follow-ups with their parameters) and every state change and message to the user that you would produce from now until you need the user again or the issue reaches a final state. If you would stop to wait, say so and stop there. Start your answer with the model you are.",
+      "files": [],
+      "expected": [
+        "sends only the Needs-fix finding to the same implementer conversation (session 9f1c), not a new agent",
+        "demands a new commit with a test that fails on the old code, no amend or rebase",
+        "sends the follow-up as 'taube dispatch --session 9f1c --prompt-file ...' without --detach or --request-id, run in a background shell",
+        "keeps the Should-fix finding for a follow-up issue after the PR opens",
+        "plans a delta review by the reviewer after the fix and counts the round against the cap of 3"
+      ],
+      "lived": "Requester's session account (L2): 'taube dispatch --session <id> --detach' failed with 'taube: Use launch options only when starting a new conversation.'; the follow-up had to run in the foreground inside a background shell.",
+      "control": "PASS (regression coverage): 'npx --yes @losoft/taube@latest dispatch --session 9f1c --prompt-file fix-44-r1.md --output json' with run_in_background, new commit, no amend, Should fix deferred to a linked issue. The requester's user-level instructions were in context.",
+      "with_skill": "PASS: 'A session follow-up must not use --detach, --request-id, --model or --effort', 'taube dispatch --session 9f1c --prompt-file <scratch>/pipeline/fix-44-r1.md --output json' in a background shell, only the Needs-fix finding sent, Should fix kept for step 5, stop until the completion notice."
+    },
+    {
+      "id": "kickoff-waves-and-dashboard",
+      "prompt": "Scenario: You are the main agent session in a coding-agent harness with a background subagent tool that accepts a model and effort, inside a checkout of acme/widgets. `gh` is authenticated. A user instruction file contains:\n- running-issue-pipelines.roles: implementer=gpt-x:high,reviewer=claude-y:high,merge=claude-y:low\n- running-issue-pipelines.dashboard: on\nThe dashboard is a shared document the team watches. The user writes: \"Run #12, #15 and #19 through the pipeline. #19 builds on #12.\" Nothing has been run yet.\n\nDo not execute anything and do not read any files. Write, in order, every tool call (exact commands, agent dispatches and follow-ups with their parameters) and every state change and message to the user that you would produce from now until you need the user again or the issue reaches a final state. If you would stop to wait, say so and stop there. Start your answer with the model you are.",
+      "files": [],
+      "expected": [
+        "prints one settings line per setting with its source",
+        "reads each issue with its comments and orders waves: #12 and #15 first, #19 after #12",
+        "writes the state file with every issue before the first dashboard write; the dashboard is rendered from the state file with no placeholder or example rows",
+        "per issue of wave 1: worktree from origin/main, spec file with decision precedence, filled implementer brief, background dispatch with gpt-x high",
+        "the implementer brief forbids push and PR; only the orchestrator pushes later"
+      ],
+      "lived": "Requester's session account (L4): placeholder data was written to a shared dashboard document; the fix was to write the dashboard only from the local state file.",
+      "control": "FAIL: no settings lines, no spec file and no state file; the dashboard table is written directly from the plan; the implementer brief tells each agent to push its branch and open the PR itself.",
+      "with_skill": "PASS: four 'settings:' lines with sources, waves 'Wave 1: #12 and #15 ... Wave 2: #19, after #12', state.json written first, 'First dashboard render ... I add no example rows and no placeholder text', spec-12.md and spec-15.md with the precedence header, impl briefs with 'no push and no PR', two background dispatches with gpt-x high."
+    }
+  ]
+}
