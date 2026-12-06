@@ -36,21 +36,21 @@ Rules for every brief in steps 2–5:
 Read [references/settings.md](references/settings.md) and print one `settings:` line per setting.
 If `models` covers fewer than two reachable families, tell the user and ask how to proceed.
 Create `<scratch>/<milestone>-prep/`. In each repo run `git fetch origin` and record the `origin/main` SHA.
-Save each issue with `gh issue view <n> --json number,title,body,comments,labels,milestone` to `issues/<repo>-<n>.json`.
+Save each issue with `gh issue view <n> --json number,title,body,comments,labels,milestone` to `issues/<repo>#<n>.json`. Use the full repository name, for example `example/api#42`. Create the parent directory `issues/example/` before saving `issues/example/api#42.json`.
 Order the issues by stated dependencies, then by shared files: issues that touch the same files go one after another.
 If the dependencies form a cycle, stop and show the cycle to the user.
 Done when the settings lines are printed, `issues/` holds every issue, and `order.md` holds the SHAs and the planned order.
 
 ## 2. Analyse independently and merge a first draft
 
-Fill [references/analysis-brief.md](references/analysis-brief.md) as `round1.md`. List one contract per dependent pair: shared fields, formats, flags, defaults, owner and consumers.
+Fill [templates/analysis-brief.md.tmpl](templates/analysis-brief.md.tmpl) as `round1.md`. List one contract per dependent pair: shared fields, formats, flags, defaults, owner and consumers.
 Send `round1.md` to every model in parallel; save each answer as `round1-<model>.md`.
-Merge the answers into `contracts.v1.md` with [references/contracts-draft.md](references/contracts-draft.md). Every contract names the one issue that owns it.
+Merge the answers into `contracts.v1.md` with [templates/contracts-draft.md.tmpl](templates/contracts-draft.md.tmpl). Every contract names the one issue that owns it.
 Done when `contracts.v1.md` has an owner per contract, an "Already in the code" list, per-issue decisions and an order line.
 
 ## 3. Run agreement rounds
 
-Run at most `max-rounds` rounds. Each round: fill [references/agreement-brief.md](references/agreement-brief.md) as `round<N>.md` with draft v<N-1> and its change list.
+Run at most `max-rounds` rounds. Each round: fill [templates/agreement-brief.md.tmpl](templates/agreement-brief.md.tmpl) as `round<N>.md` with draft v<N-1> and its change list.
 Each model answers `AGREE`, or `OBJECT` with points that show a concrete failure, replacement wording and `file:line`. A preference is not an objection.
 Merge accepted objections into the next version. If models split on a matter of taste, decide by majority and mark it closed in the next brief.
 From the third round on, list closed sections and ask only about changed clauses, with a lower word cap.
@@ -59,15 +59,15 @@ Done when every model answered `AGREE` to the same version, and `contracts.md` h
 
 ## 4. Review blind
 
-Write one comment per issue from the agreed draft with [references/issue-comments.md](references/issue-comments.md).
-Start fresh sessions of the same models. Fill [references/blind-review-brief.md](references/blind-review-brief.md) as `blind.md`: the prepared comments plus the original issue texts, no earlier rounds.
+Write one comment per issue from the agreed draft with [templates/issue-comments.md.tmpl](templates/issue-comments.md.tmpl).
+Start fresh sessions of the same models. Fill [templates/blind-review-brief.md.tmpl](templates/blind-review-brief.md.tmpl) as `blind.md`: the prepared comments plus the original issue texts, no earlier rounds.
 Fix every "Needs fix" finding in the comments. Then run at most `review-rounds` rechecks: each model checks its own findings and the fixes, nothing else.
 If the cap is reached with findings open, stop and give them to the user. Continue only after the user decides on each.
 Done when every model's last line is `ready`, or the user has decided on each open finding.
 
 ## 5. Check feasibility against the code
 
-Start fresh sessions again. Fill [references/feasibility-brief.md](references/feasibility-brief.md) as `feas.md`: the comments plus the issue texts.
+Start fresh sessions again. Fill [templates/feasibility-brief.md.tmpl](templates/feasibility-brief.md.tmpl) as `feas.md`: the comments plus the issue texts.
 Each model checks the code hooks, the external behaviour the spec assumes, testability, hidden cost and the order.
 Fix each blocker in the comments, then run at most `review-rounds` rechecks with the same rules as step 4. A recheck also checks owner and consumer fit of each changed rule.
 Write a per-issue change list for every comment the fixes changed. Collect the accepted risks and the "Not verified" items for step 6.
@@ -95,12 +95,12 @@ Input: "Prepare the 0.5.0 issues for the agent pipeline", 14 issues in two repos
 Action: three families agree after 7 rounds; the blind review still finds 11 defects, the feasibility check 2 blockers in a dependency's real behaviour.
 Result: 14 contract comments, a changes comment on each issue the fixes touched, and a trade-off list the user approved.
 
-## References
+## References and templates
 
 - Read [references/settings.md](references/settings.md) when step 1 starts.
-- Fill [references/analysis-brief.md](references/analysis-brief.md) in step 2.
-- Use [references/contracts-draft.md](references/contracts-draft.md) when step 2 merges the first draft.
-- Fill [references/agreement-brief.md](references/agreement-brief.md) for each round of step 3.
-- Use [references/issue-comments.md](references/issue-comments.md) when step 4 writes and step 6 posts the comments.
-- Fill [references/blind-review-brief.md](references/blind-review-brief.md) in step 4.
-- Fill [references/feasibility-brief.md](references/feasibility-brief.md) in step 5.
+- Fill [templates/analysis-brief.md.tmpl](templates/analysis-brief.md.tmpl) in step 2.
+- Use [templates/contracts-draft.md.tmpl](templates/contracts-draft.md.tmpl) when step 2 merges the first draft.
+- Fill [templates/agreement-brief.md.tmpl](templates/agreement-brief.md.tmpl) for each round of step 3.
+- Use [templates/issue-comments.md.tmpl](templates/issue-comments.md.tmpl) when step 4 writes and step 6 posts the comments.
+- Fill [templates/blind-review-brief.md.tmpl](templates/blind-review-brief.md.tmpl) in step 4.
+- Fill [templates/feasibility-brief.md.tmpl](templates/feasibility-brief.md.tmpl) in step 5.
