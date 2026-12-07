@@ -32,8 +32,9 @@ Cut the work into tasks with one deliverable each. For each task, ask one questi
 - You still have to find where the change goes or design its shape: delegate, however small the diff looks.
 
 Also inline: a short read that informs a brief, a single command with a one- or two-line answer, and a fact already established in this conversation.
-Creating a new file is always delegated. So is a change to a public contract, a migration, concurrency or security.
-Size and urgency are not criteria. If time pressure makes you go inline, say so to the user in one sentence before the first edit.
+Creating a new file is always delegated. So is a change to a public contract (such as a CLI flag or API), a migration, concurrency or security.
+Size and urgency are not criteria. Time pressure may move only an ordinary located-by-you task inline, and only after one sentence telling the user.
+Time pressure never moves a new file or a risk surface inline. Delegate it anyway and tell the user it may miss the deadline.
 If you think "quick", "trivial", "just" or "I already have the context", read [references/rationalizations.md](references/rationalizations.md).
 Done when every task is marked inline with its reason, or delegated with its deliverable.
 
@@ -65,7 +66,8 @@ Compare the model that actually answered with the one you dispatched. If they di
 Spot-check claims before you build on them: cited paths exist, quoted text is in the file, a green run reproduces.
 If a report ends mid-sentence or is truncated, ask the same agent for the rest.
 Have each change verified by an agent of the other model family than the one that made it. Your own re-read is not verification.
-Done when each claim you act on is checked or marked unverified, and each change has a verifier from the other family.
+If the dispatch tool reaches only one model family, mark each change "unverified: no second model family" in the relay. Never call it verified.
+Done when each claim you act on is checked or marked unverified, and each change has a verifier from the other family or carries that unverified mark.
 
 ## 6. Relay and act on approval
 
