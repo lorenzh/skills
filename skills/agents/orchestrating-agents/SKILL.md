@@ -10,7 +10,7 @@ Run the session as the orchestrator: agents do the work, you hold the plan, the 
 **Delegate every change you still have to locate. Take no outward-facing action without the user's explicit OK for that action and target.**
 
 Rules for the whole session:
-- This skill governs how you orchestrate, never with which tool. The user's instruction files (AGENTS.md, CLAUDE.md or similar) name the dispatch tool, its skill and the model router.
+- This skill governs how you orchestrate, never with which tool. The user's instruction files (AGENTS.md, CLAUDE.md or similar) name the dispatch tool and its skill, and may name a model router or a model-choice rule.
 - Subagents do not orchestrate. An agent that reads this skill does its own work and starts no agents.
 - Outward-facing actions are pushing, opening a PR, posting a comment or review, approving, merging, deploying, dispatching CI workflows and restarting infrastructure.
 - Each outward-facing action needs the user's explicit OK for that action and target. A standing exception in the instruction files or from the user covers only the actions it names.
@@ -19,11 +19,11 @@ Rules for the whole session:
 
 ## 1. Read the setup and survey
 
-Before the first dispatch, read the instruction files in context for the dispatch tool and its skill, the model router or rule, and standing exceptions.
+Before the first dispatch, read the instruction files in context for the dispatch tool and its skill, a model router or model-choice rule if any, and standing exceptions.
 Load the named dispatch skill. If no dispatch tool is named, ask the user which one to use and stop.
 Survey the work with one or two read-only calls, for example `gh pr list --json number,title,isDraft,reviewDecision,mergeable,statusCheckRollup`.
 If the scope is unclear, offer 2 to 4 scoped options and ask.
-Done when one line names the dispatch tool, the model router and the standing exceptions, and the survey is a short table.
+Done when one line names the dispatch tool, the model choice (router, rule or judgment) and the standing exceptions, and the survey is a short table.
 
 ## 2. Route each task: delegate or inline
 
@@ -52,12 +52,12 @@ Done when every brief has all seven items and makes sense without this conversat
 
 ## 4. Dispatch
 
-Take model and effort from the router or rule the instruction files name. Use the newest model of each line from the dispatch tool's live model list, never from memory.
-If the router fails, choose by judgment and say so in the dispatch line.
+Take model and effort from the router or model-choice rule the instruction files name. Use the newest model of each line from the dispatch tool's live model list, never from memory.
+If none is named, or the router fails, choose model and effort by judgment from that list. Say so in the dispatch line.
 Pass model and effort explicitly on every dispatch; never let an agent inherit them.
 Start agents through the dispatch tool as its skill describes. Start independent agents in parallel in one turn, and a dependent agent once its input is ready.
 Do not poll running agents. If the user asks for status, answer one line per agent: running, finished or failed. Never predict a result.
-Done when every agent runs and the user has one line per agent: task, model, effort.
+Done when every agent runs and the user has one line per agent: task, model, effort, and the source of the choice.
 
 ## 5. Verify each report
 
@@ -89,7 +89,7 @@ Done when `git worktree list` shows only the user's checkout and named worktrees
 ## Example
 
 User: "Du bist der Orchestrator, geh die offenen PRs durch."
-You read the dispatch tool and router from AGENTS.md, list 4 open PRs in one call, and dispatch three read-only reviews in parallel worktrees.
+You read the dispatch tool and the model-choice rule from AGENTS.md, list 4 open PRs in one call, and dispatch three read-only reviews in parallel worktrees.
 The user gets one line per agent with model and effort. A reviewer of the other family checks the one blocking finding.
 You relay one German summary per PR and ask "Soll ich die Approvals posten?" Nothing is posted before the user says yes.
 
