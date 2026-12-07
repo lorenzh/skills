@@ -65,9 +65,9 @@ Done when every agent runs and the user has one line per agent: task, model, eff
 Compare the model that actually answered with the one you dispatched. If they differ, say so; never present a fallback as the chosen model.
 Spot-check claims before you build on them: cited paths exist, quoted text is in the file, a green run reproduces.
 If a report ends mid-sentence or is truncated, ask the same agent for the rest.
-Have each change verified by an agent of the other model family than the one that made it. Your own re-read is not verification.
-If the dispatch tool reaches only one model family, mark each change "unverified: no second model family" in the relay. Never call it verified.
-Done when each claim you act on is checked or marked unverified, and each change has a verifier from the other family or carries that unverified mark.
+Have each change verified by an agent of a model family other than its maker's. For an inline edit, the maker is your own model family. Your own re-read is not verification.
+If no verifier of a family other than that change's maker is reachable, mark that change "unverified: no second model family" in the relay. Never call it verified.
+Done when each claim you act on is checked or marked unverified, and each change has a verifier from another family than its maker or carries that unverified mark.
 
 ## 6. Relay and act on approval
 

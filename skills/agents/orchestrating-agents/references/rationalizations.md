@@ -25,4 +25,4 @@ Read this when a task feels like the exception to step 2. Each thought below cam
 - You chose a route because of a deadline and did not tell the user.
 - You picked a model from memory instead of the live list.
 
-Each of these means: stop, decide the route, and delegate unless the user located the change.
+Each of these means: stop and decide the route by step 2 of the skill. Go inline only on a ground step 2 allows, including an ordinary task under time pressure after one sentence to the user. Otherwise delegate.
