@@ -54,9 +54,9 @@ Record the dispatch time. If the run is absent, repeat the lookup up to six time
 
 For ordinary CI, use `timeout 30m gh pr checks <n> --watch --fail-fast`. Recheck the PR head and run `gh pr checks <n> --required` when checks are required. If a configured required check is missing, hold the merge even if the dispatch passed. If dispatch is unavailable or cannot satisfy the PR's rules, report the missing check and hold the merge.
 
-**Merge gate:** before you ask for the merge OK, check every before-merge box with evidence from the current head SHA. An unchecked box blocks the merge: report it, and do not ask yet. If the project has a machine-checked checklist, for example in the release PR body, use it and tick a box only with evidence.
+**Merge gate:** before you ask for the merge OK, check every before-merge box with evidence from the current head SHA. An unchecked box blocks the merge: report it, and do not ask yet. While any box is open, every report and every merge question shows the full checklist, done and open boxes with their evidence. Put it in the message itself; a file path is not enough. If the project has a machine-checked checklist, for example in the release PR body, use it and tick a box only with evidence.
 
-After the gate and applicable checks pass, ask the user to approve the merge at that head SHA. Show the checked list with its evidence in the question. Merge with `gh pr merge <n> --match-head-commit <sha>` using the repository's merge method.
+After the gate and applicable checks pass, ask the user to approve the merge at that head SHA. Merge with `gh pr merge <n> --match-head-commit <sha>` using the repository's merge method.
 
 Done when the release PR is merged with the user's OK, given on a fully checked before-merge list.
 
@@ -125,7 +125,7 @@ Release: <version>  tag: <tag>  workflow: <run url> passed
 Registry: <pkg>@<dist-tag> = <version>
 Back-merge: <PR url> merged | release branch is main
 Installed: <cli> --version -> <version>
-Checklist: every box checked | open: <box> because <reason>
+Checklist: every box checked | <the full list, if a box is open>
 ```
 
 Done when every line is filled.

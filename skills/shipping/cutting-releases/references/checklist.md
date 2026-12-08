@@ -60,6 +60,6 @@ npm install --prefix "$tmp/app" "$tmp"/*.tgz
 
 ## The merge question
 
-Ask only when every before-merge box is checked. Send the PR number and head SHA, the checked list with its evidence, and the docs table.
+Ask only when every before-merge box is checked. Send the PR number and head SHA, the full checklist and the docs table.
 
-While a box is open, report the open boxes, what you are doing about each one and what you need from the user. A deadline does not check a box.
+While a before-merge box is open, send the full checklist, then what you are doing about each open box and what you need from the user. A deadline does not check a box.
