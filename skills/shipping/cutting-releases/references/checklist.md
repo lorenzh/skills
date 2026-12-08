@@ -38,6 +38,7 @@ One row for every release-note entry and every existing user-facing feature, cov
 | Existing `add` (older release) | `README.md`, "Features" | `docs/basics.md`, "Adding" | `skills/<name>/SKILL.md`, step 1 |
 | Existing `import` (older release) | `README.md`, "Features" | gap | gap |
 
+- A bare yes is not a place; name the section or line.
 - Open each location and read it. It must tell a reader what the change does. A search hit for a flag name only shows where to read.
 - An `n/a` reason names what the document is for and why this feature falls outside it. Other missing entries there are not a reason.
 - Take the existing features from the candidate's help or the whole changelog, not from memory.
