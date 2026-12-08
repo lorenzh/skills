@@ -15,7 +15,7 @@ Take a release from version bump to a published, installed and verified version,
 
 Look for `RELEASING.md`, a release section in `CONTRIBUTING.md`, or release scripts in the repo. Where it exists, its commands, branch names and order win over the steps below; use these steps for what it leaves out.
 
-Before the first release action, write the release checklist in your task list or notes. Read [references/checklist.md](references/checklist.md) for its format. Add one checkbox for each requirement of the project's document and each step below, with commands and a checkable done condition. A requirement of the project's document is never optional: do it. Never offer skipping it, or a shortcut around it, as a choice.
+Before the first release action, write the release checklist in your task list or notes. Read [references/checklist.md](references/checklist.md) for its format. Add one checkbox for each requirement of the project's document and each step below, with commands and a checkable done condition. Every requirement gets a box, also one already done before this release run; check it with its evidence. A requirement of the project's document is never optional: do it. Never offer skipping it, or a shortcut around it, as a choice.
 
 Two boxes always come before the merge:
 

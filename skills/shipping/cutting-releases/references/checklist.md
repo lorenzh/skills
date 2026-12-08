@@ -4,6 +4,8 @@ Read this when you write the checklist in step 0, and again before the merge que
 
 ## Format
 
+Give every requirement of the release document its own box, also one already done before this release run. Check it with its evidence.
+
 Keep two groups. "Before merge" holds everything that must be true before the release PR merges. "After merge" holds the tag, the release run, the registry, the back-merge, the install check and the project's later steps.
 
 Each done condition is something a command output, a file location or a URL can show. "Docs are fine" is not a done condition.
@@ -13,6 +15,7 @@ Each done condition is something a command output, a file location or a URL can 
 
 Before merge (head <sha>)
 - [ ] Versions: every manifest shows <version>
+- [x] <requirement already done, for example the release PR is open>: <evidence>
 - [ ] <requirement quoted from the release document>: <done condition>
 - [ ] Docs coverage: every release-note entry and existing feature has a row, every cell is filled, no gap is open
 - [ ] Candidate: the packed build passes the smoke test
