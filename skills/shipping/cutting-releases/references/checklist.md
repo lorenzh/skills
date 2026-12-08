@@ -14,7 +14,7 @@ Each done condition is something a command output, a file location or a URL can 
 Before merge (head <sha>)
 - [ ] Versions: every manifest shows <version>
 - [ ] <requirement quoted from the release document>: <done condition>
-- [ ] Docs coverage: every table row is filled, every existing feature has its entry, no gap is open
+- [ ] Docs coverage: every release-note entry and existing feature has a row, every cell is filled, no gap is open
 - [ ] Candidate: the packed build passes the smoke test
 - [ ] CI: required checks pass on <sha>, or none are required
 
@@ -29,16 +29,18 @@ Check a box only after you saw the evidence, and write the evidence behind it. I
 
 ## Docs coverage
 
-Take every entry of the release notes, one row each:
+One row for every release-note entry and every existing user-facing feature, covered or not:
 
-| Release-note entry | README | Guides | Shipped skills and agent docs |
+| Release-note entry or feature | README | Guides | Shipped skills and agent docs |
 |---|---|---|---|
 | New `export --format json` | `README.md`, "Features" | `docs/export.md`, "JSON" | `skills/<name>/SKILL.md`, step 3 |
-| Fix: crash on empty input | n/a: the README does not describe error cases | n/a: no guide covers empty input | n/a: no skill step depends on it |
+| Fix: crash on empty input | n/a: restores a listed feature; the README lists features, not fixes | n/a: restores the behaviour `docs/export.md` already describes | n/a: the fix changes no step an agent takes |
+| Existing `add` (older release) | `README.md`, "Features" | `docs/basics.md`, "Adding" | `skills/<name>/SKILL.md`, step 1 |
+| Existing `import` (older release) | `README.md`, "Features" | gap | gap |
 
 - Open each location and read it. It must tell a reader what the change does. A search hit for a flag name only shows where to read.
-- An `n/a` reason is about this feature and that document. Other missing entries there are not a reason.
-- Take the list of existing features from the candidate's help or the whole changelog, not from memory. Add a table row for each feature that lacks an entry.
+- An `n/a` reason names what the document is for and why this feature falls outside it. Other missing entries there are not a reason.
+- Take the existing features from the candidate's help or the whole changelog, not from memory.
 - Put all gaps into a normal PR. It merges under the project's usual rules; the release request does not approve that merge.
 - After the fix merges, bring it into the release branch and check the rows again.
 
