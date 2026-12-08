@@ -34,10 +34,10 @@ Take every entry of the release notes, one row each:
 | Release-note entry | README | Guides | Shipped skills and agent docs |
 |---|---|---|---|
 | New `export --format json` | `README.md`, "Features" | `docs/export.md`, "JSON" | `skills/<name>/SKILL.md`, step 3 |
-| Fix: crash on empty input | n/a: no described behaviour changed | n/a: same | n/a: same |
+| Fix: crash on empty input | n/a: the README does not describe error cases | n/a: no guide covers empty input | n/a: no skill step depends on it |
 
 - Open each location and read it. It must tell a reader what the change does. A search hit for a flag name only shows where to read.
-- An `n/a` reason comes from the change or from the document's purpose. Other missing entries in that document are not a reason.
+- An `n/a` reason is about this feature and that document. Other missing entries there are not a reason.
 - Take the list of existing features from the candidate's help or the whole changelog, not from memory. Add a table row for each feature that lacks an entry.
 - Put all gaps into a normal PR. It merges under the project's usual rules; the release request does not approve that merge.
 - After the fix merges, bring it into the release branch and check the rows again.

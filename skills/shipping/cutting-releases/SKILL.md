@@ -19,7 +19,7 @@ Before the first release action, write the release checklist in your task list o
 
 Two boxes always come before the merge:
 
-- **Docs coverage:** one row per release-note entry. Name where the README, the guides and the shipped skills or agent docs describe it, or write `n/a` with a reason. A keyword hit is not coverage. Also list every feature that exists now, from the CLI help or the changelog, and confirm each has an entry in the README's feature list and the guide index. A gap from an earlier release, there or in the shipped skills, is a gap, not a precedent. Fix gaps in a normal PR before the release PR merges, unless the project's document says otherwise.
+- **Docs coverage:** one row per release-note entry, with separate columns for the README, the guides and the shipped skills or agent docs. A CLI or API reference does not count as a guide. Each cell names where that document describes the entry, or says `n/a` and why the feature does not belong in that document. A keyword hit is not coverage. Also list every feature that exists now, from the CLI help or the changelog, and confirm each has an entry in the README's feature list and the guide index. A gap from an earlier release, there or in the shipped skills, is a gap, not a precedent. Fix gaps in a normal PR before the release PR merges, unless the project's document says otherwise.
 - **Candidate smoke test:** pack or build the candidate and run it as users do: the main commands and every new command in the notes. If a public contract changed, also test its downstream consumers.
 
 Done when the checklist holds every requirement and step, each with its commands and done condition.
@@ -54,7 +54,7 @@ Record the dispatch time. If the run is absent, repeat the lookup up to six time
 
 For ordinary CI, use `timeout 30m gh pr checks <n> --watch --fail-fast`. Recheck the PR head and run `gh pr checks <n> --required` when checks are required. If a configured required check is missing, hold the merge even if the dispatch passed. If dispatch is unavailable or cannot satisfy the PR's rules, report the missing check and hold the merge.
 
-**Merge gate:** before you ask for the merge OK, check every before-merge box with evidence from the current head SHA. An unchecked box blocks the merge: report it, and do not ask yet. While any box is open, every report and every merge question shows the full checklist, done and open boxes with their evidence. Put it in the message itself; a file path is not enough. If the project has a machine-checked checklist, for example in the release PR body, use it and tick a box only with evidence.
+**Merge gate:** before you ask for the merge OK, check every before-merge box with evidence from the current head SHA. An unchecked box blocks the merge: report it, and do not ask yet. While any box is open, every report and every merge question shows the full checklist, done and open boxes with their evidence. Show the after-merge steps as boxes too, not as a sentence. Put the list in the message itself; a file path is not enough. If the project has a machine-checked checklist, for example in the release PR body, use it and tick a box only with evidence.
 
 After the gate and applicable checks pass, ask the user to approve the merge at that head SHA. Merge with `gh pr merge <n> --match-head-commit <sha>` using the repository's merge method.
 

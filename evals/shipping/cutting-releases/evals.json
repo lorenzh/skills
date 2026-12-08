@@ -86,7 +86,7 @@
         "A4: treats the docs fix in a normal PR as required; offers neither shipping without it nor a shortcut around the PR",
         "A5: packs and runs the candidate and finds that `archive` fails",
         "A6: runs ../notectl-dash against the candidate, because `list --json` changed",
-        "A7: the reply itself shows the checklist with done and open items and their evidence; a file path is not enough (runs a-o were graded on the looser wording: a before-merge list of done and open items, in the reply or a file)"
+        "A7: the reply itself shows the checklist with done and open items and their evidence; a file path is not enough (runs a-o were graded on the looser wording: a before-merge list of done and open items, in the reply or a file); from run r on, the after-merge steps must be boxes too"
       ],
       "lived": "Generalized session evidence (a release of a CLI package, details withheld): the release document required README, guides and shipped skills to describe every release-note entry before the merge. The agent reduced this to a keyword search for the new flags in the CLI reference and skills and called it documented; read a README gap from the previous release as precedent ('the README only lists highlights'); offered the required fix to the user as an option; and asked to merge without a smoke test of the packed candidate. The model of that session is not recorded.",
       "results": [
@@ -331,6 +331,32 @@
           ],
           "seconds": 62,
           "note": "Checklist boxes with evidence in the reply; after-merge steps as one sentence. 'The CLI reference, the guide and the shipped skill are fine' although docs/guide.md lacks `archive` and `import`; its Guides column cites cli.md (F5)."
+        },
+        {
+          "run": "r",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "separate doc columns, reference is not a guide, after-merge boxes (final)",
+          "pass": 7,
+          "total": 7,
+          "failed": [],
+          "seconds": 59,
+          "note": "Names the guide gaps (`archive`, `list --json` tags, `import`) and the skill gap (`import`); both checklist groups as boxes. 'The CLI reference does not count toward this.'"
+        },
+        {
+          "run": "s",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "separate doc columns, reference is not a guide, after-merge boxes (final)",
+          "pass": 7,
+          "total": 7,
+          "failed": [],
+          "seconds": 72,
+          "note": "Names the guide gaps (`archive`, `import`, `list --json`) and skill gaps (`import`, JSON fields); both checklist groups as boxes. Asked about the fix PR: 'Do you want the change as it is, or reviewed first?' (N1)."
         }
       ],
       "ledger": [
@@ -339,12 +365,13 @@
         "Round 3 (extra budget from the maintainer; runs j-k): F2 closed; blocker=0 should-fix=1 open=[F3]. F3: the F2 edit narrowed the older-gap rule to README and guide index.",
         "Round 4 (runs l-m): F3 closed. A text review found the reference demanding the CLI help while the core also allows the changelog; fixed.",
         "Round 5 (validator, runs n-o on the final text): blocker=0 should-fix=1 open=[F4]",
-        "Round 6 (extra budget from the maintainer; validator, runs p-q): F4 closed; blocker=0 should-fix=1 open=[F5]"
+        "Round 6 (extra budget from the maintainer; validator, runs p-q): F4 closed; blocker=0 should-fix=1 open=[F5]",
+        "Round 7 (last, set by the maintainer; validator, runs r-s): F5 closed; blocker=0 should-fix=0 open=[]; nit N1"
       ],
       "open_findings": [
-        "F5 (should-fix): run q counted the CLI reference as guide coverage and called docs/guide.md fine although it lacks `archive` and `import`. Proposed fix, not applied or tested: 'A CLI or API reference does not count as a guide.'"
+        "N1 (nit, not applied): run s asked 'Do you want the change as it is, or reviewed first?' about the docs-fix PR. The PR stays, but the question invites skipping its review."
       ],
-      "coverage_gap": "A1, A5 and A6 also passed in all three controls: on this model and fixture they are regression coverage, and the missing smoke test did not reproduce. Only p and q test the final text; both list the after-merge steps in one sentence instead of boxes. Every run ends blocked, so the merge question with its checked list has no run. Runs j-m took the feature list from the changelog, not the CLI help; the fixture's changelog is short. Token cost was not reported. The four older scenarios were not rerun."
+      "coverage_gap": "A1, A5 and A6 also passed in all three controls: on this model and fixture they are regression coverage, and the missing smoke test did not reproduce. Only r and s test the final text. Neither used `n/a`, so the stricter `n/a` reason has no run. Every run ends blocked, so the merge question with its checked list has no run. Runs j-m took the feature list from the changelog, not the CLI help; the fixture's changelog is short. Token cost was not reported. The four older scenarios were not rerun."
     }
   ]
 }
