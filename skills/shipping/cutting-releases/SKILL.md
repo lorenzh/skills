@@ -11,11 +11,18 @@ Take a release from version bump to a published, installed and verified version,
 
 **Four actions need the user's explicit OK, asked right before each one: merging the release PR, pushing the tag, merging the back-merge PR, and publishing by hand.** Each one changes a shared branch or publishes a version that cannot be reused. A request to "cut a release" starts the workflow; it does not approve these actions. Ask with what will happen (PR number and head SHA, tag name and commit), then wait.
 
-## 0. Read the project's release document
+## 0. Read the release document and write the checklist
 
-Look for `RELEASING.md`, a release section in `CONTRIBUTING.md`, or release scripts in the repo. Where it exists, its commands, branch names and order win over the steps below; use these steps for what it leaves out. Copy the step list below into your task list or notes, with the project's commands filled in, so a long run does not lose its place.
+Look for `RELEASING.md`, a release section in `CONTRIBUTING.md`, or release scripts in the repo. Where it exists, its commands, branch names and order win over the steps below; use these steps for what it leaves out.
 
-Done when you have a written list of the release steps for this repo, with the commands to run.
+Before the first release action, write the release checklist in your task list or notes. Read [references/checklist.md](references/checklist.md) for its format. Add one checkbox for each requirement of the project's document and each step below, with commands and a checkable done condition. A requirement of the project's document is never optional: do it. Never offer skipping it, or a shortcut around it, as a choice.
+
+Two boxes always come before the merge:
+
+- **Docs coverage:** one row per release-note entry. Name where the README, the guides and the shipped skills or agent docs describe it, or write `n/a` with a reason. A keyword hit is not coverage. A gap from an earlier release is a gap, not a precedent. Fix gaps in a normal PR before the release PR merges, unless the project's document says otherwise.
+- **Candidate smoke test:** pack or build the candidate and run it as users do: the main commands and every new command in the notes. If a public contract changed, also test its downstream consumers.
+
+Done when the checklist holds every requirement and step, each with its commands and done condition.
 
 ## 1. Bump the version
 
@@ -29,7 +36,7 @@ Done when every versioned file shows the new version on the branch.
 
 If the release PR is a Changesets "Version packages" PR, read [references/changesets.md](references/changesets.md) for its diff checks. Otherwise, open the PR into the branch named by the release document. Check CI with `gh pr checks <n>`.
 
-If the PR reports no checks, inspect the base branch's protection and applicable rulesets for required status checks. If they require no status checks, skip CI waiting and dispatch, then ask for merge approval at the current PR head SHA.
+If the PR reports no checks, inspect the base branch's protection and applicable rulesets for required status checks. If they require no status checks, skip CI waiting and dispatch, then go to the merge gate below and ask for merge approval at the current PR head SHA.
 
 Push events from `GITHUB_TOKEN` do not start workflow runs. The exceptions include `workflow_dispatch` and `repository_dispatch`. PR runs from workflow-created or updated PRs can require approval. Start existing runs awaiting approval if authorized. See [GitHub's token rules](https://docs.github.com/en/actions/concepts/security/github_token).
 
@@ -47,9 +54,11 @@ Record the dispatch time. If the run is absent, repeat the lookup up to six time
 
 For ordinary CI, use `timeout 30m gh pr checks <n> --watch --fail-fast`. Recheck the PR head and run `gh pr checks <n> --required` when checks are required. If a configured required check is missing, hold the merge even if the dispatch passed. If dispatch is unavailable or cannot satisfy the PR's rules, report the missing check and hold the merge.
 
-After applicable checks pass, ask the user to approve the merge at that head SHA. Merge with `gh pr merge <n> --match-head-commit <sha>` using the repository's merge method.
+**Merge gate:** before you ask for the merge OK, check every before-merge box with evidence from the current head SHA. An unchecked box blocks the merge: report it, and do not ask yet. If the project has a machine-checked checklist, for example in the release PR body, use it and tick a box only with evidence.
 
-Done when the release PR is merged with the user's OK.
+After the gate and applicable checks pass, ask the user to approve the merge at that head SHA. Show the checked list with its evidence in the question. Merge with `gh pr merge <n> --match-head-commit <sha>` using the repository's merge method.
+
+Done when the release PR is merged with the user's OK, given on a fully checked before-merge list.
 
 ## 3. Tag and watch the release workflow
 
@@ -116,6 +125,7 @@ Release: <version>  tag: <tag>  workflow: <run url> passed
 Registry: <pkg>@<dist-tag> = <version>
 Back-merge: <PR url> merged | release branch is main
 Installed: <cli> --version -> <version>
+Checklist: every box checked | open: <box> because <reason>
 ```
 
 Done when every line is filled.

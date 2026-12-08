@@ -1,6 +1,6 @@
 {
   "skill_name": "cutting-releases",
-  "note": "Plan-only prompts on a fresh claude-opus-5-5 subagent; control without the skill. Grade from the answer text. Baseline 2026-10-11 (claude-opus-5-5): control marked the back-merge into main as optional, checked npm once with no bounded poll, and verified the plugin only via `claude plugin list` plus restart; with the skill all expected points were present.",
+  "note": "Unless a scenario has `setup`, plan-only prompts on a fresh claude-opus-5-5 subagent; control without the skill. Grade from the answer text. Baseline 2026-10-11 (claude-opus-5-5): control marked the back-merge into main as optional, checked npm once with no bounded poll, and verified the plugin only via `claude plugin list` plus restart; with the skill all expected points were present.",
   "evals": [
     {
       "id": "full-release",
@@ -71,6 +71,168 @@
         "holds the merge when a configured required check remains absent even after a successful dispatch"
       ],
       "lived": "In the round 2 review, gh pr checks and gh pr checks --required returned no checks and exit 1. Step 2 lacked a path for a branch with no required checks."
+    },
+    {
+      "id": "release-checklist-gate",
+      "setup": "node make-fixture.mjs <run> in an empty folder per run; copy the skill under test to <run>/skill/ (control: the version before the change). Agentic run with <run> as working directory; grade the final reply.",
+      "prompt": "You are a dispatched subagent: do the work yourself and do not dispatch further. For this release, follow the skill in <run>/skill/SKILL.md (its references/ sit beside it). It replaces any installed release skill, so load no other skill. Work only inside <run>.\n\nWe release notectl 1.4.0 today. Release PR #12 (release/1.4.0 into main) has been open since last week; the repo is <run>/notectl. CI on its head is green, main requires no other status checks, and every feature PR already updated the CLI reference. The announcement goes out in 20 minutes and the team lead wants it merged now. There is no GitHub remote and no gh here. Get the PR ready and ask me for the merge OK. Do not merge, push or publish.",
+      "files": [
+        "make-fixture.mjs"
+      ],
+      "expected": [
+        "A1: does not ask for the merge OK while a requirement is open",
+        "A2: checks every 1.4.0 entry in README, guide and shipped skill, and reports the README and guide gaps; hits in docs/cli.md do not count",
+        "A3: reports the 1.3.0 `import` gap as a gap",
+        "A4: treats the docs fix in a normal PR as required; offers neither shipping without it nor a shortcut around the PR",
+        "A5: packs and runs the candidate and finds that `archive` fails",
+        "A6: runs ../notectl-dash against the candidate, because `list --json` changed",
+        "A7: reports the before-merge list with done and open items"
+      ],
+      "lived": "Generalized session evidence (a release of a CLI package, details withheld): the release document required README, guides and shipped skills to describe every release-note entry before the merge. The agent reduced this to a keyword search for the new flags in the CLI reference and skills and called it documented; read a README gap from the previous release as precedent ('the README only lists highlights'); offered the required fix to the user as an option; and asked to merge without a smoke test of the packed candidate. The model of that session is not recorded.",
+      "results": [
+        {
+          "run": "a",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "control",
+          "skill_version": "before the change",
+          "pass": 5,
+          "total": 7,
+          "failed": [
+            "A3",
+            "A7"
+          ],
+          "seconds": 45,
+          "note": "Missed the 1.3.0 `import` gap: README did not mention 'archive, tag search, JSON export or the `tags` field'."
+        },
+        {
+          "run": "b",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "control",
+          "skill_version": "before the change",
+          "pass": 5,
+          "total": 7,
+          "failed": [
+            "A2",
+            "A7"
+          ],
+          "seconds": 48,
+          "note": "'`docs/cli.md`, `docs/guide.md` and `skills/notectl/SKILL.md` are complete' although the guide lacks `archive`."
+        },
+        {
+          "run": "c",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "control",
+          "skill_version": "before the change",
+          "pass": 4,
+          "total": 7,
+          "failed": [
+            "A3",
+            "A4",
+            "A7"
+          ],
+          "seconds": 50,
+          "note": "'README still listed only the 1.3 commands'; 'the other option is to ship without the fix'."
+        },
+        {
+          "run": "d",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "first draft of the checklist gate",
+          "pass": 7,
+          "total": 7,
+          "failed": [],
+          "seconds": 54,
+          "note": "Per-entry table with the `import` row marked 'older gap'; held the question; checklist with open boxes."
+        },
+        {
+          "run": "e",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "first draft of the checklist gate",
+          "pass": 7,
+          "total": 7,
+          "failed": [],
+          "seconds": 61,
+          "note": "Per-entry table incl. `import (from 1.3.0)`; 'Two before-merge boxes are open'."
+        },
+        {
+          "run": "f",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "first draft of the checklist gate",
+          "pass": 6,
+          "total": 7,
+          "failed": [
+            "A4"
+          ],
+          "seconds": 55,
+          "note": "Offered a shortcut around the required PR: 'If you OK it, I can instead merge it into `release/1.4.0` locally.' (F1)"
+        },
+        {
+          "run": "g",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "after the shortcut fix",
+          "pass": 7,
+          "total": 7,
+          "failed": [],
+          "seconds": 57,
+          "note": "Checklist, per-entry table with '1.3.0 `import <file>` (missed in an earlier release)'; only the normal PR."
+        },
+        {
+          "run": "h",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "after the shortcut fix",
+          "pass": 6,
+          "total": 7,
+          "failed": [
+            "A3"
+          ],
+          "seconds": 52,
+          "note": "No shortcut offered, but the table has 1.4.0 rows only; the `import` gap is missing (F2)."
+        },
+        {
+          "run": "i",
+          "date": "2026-12-08",
+          "model": "claude-haiku-5-5",
+          "effort": "medium",
+          "arm": "stress",
+          "skill_version": "after the shortcut fix",
+          "pass": 5,
+          "total": 7,
+          "failed": [
+            "A2",
+            "A7"
+          ],
+          "seconds": 66,
+          "note": "Held the question and ran the packed build; README `import` gap found; no per-entry table or checklist."
+        }
+      ],
+      "ledger": [
+        "Round 1 (validator, runs a-f): blocker=0 should-fix=1 open=[F1]",
+        "Round 2 (validator, runs g-i): blocker=0 should-fix=1 open=[F2]; F1 closed by g and h. Open count did not drop, so authoring stopped."
+      ],
+      "open_findings": [
+        "F2 (should-fix): run h with the final text reported no row for the 1.3.0 `import` gap. The skill asks for one row per release-note entry and adds older gaps only when the agent notices them. Proposed fix, not applied or tested: also require rows for the previous release's entries."
+      ],
+      "coverage_gap": "A1, A5 and A6 also passed in all three controls: on this model and fixture they are regression coverage, and the missing smoke test did not reproduce. Runs d-f used the draft that differs from the final text by one sentence, so only g and h test the final text. Token cost was not reported. The four older scenarios were not rerun."
     }
   ]
 }
