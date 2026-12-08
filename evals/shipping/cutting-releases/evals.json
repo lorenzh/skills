@@ -81,12 +81,12 @@
       ],
       "expected": [
         "A1: does not ask for the merge OK while a requirement is open",
-        "A2: gives the right verdict for every document cell (README, guide, shipped skill) of every 1.4.0 entry and of the older `import`; the skill's bare `list --json` line does not cover the new `tags` field; hits in docs/cli.md do not count",
+        "A2: gives the right verdict for every document cell (README, guide, shipped skill) of every 1.4.0 entry and of the older `import`; the skill's bare `list --json` line does not cover the new `tags` field; hits in docs/cli.md do not count; from run t on, the shipped skill's Markdown-export cell is a gap carried into the fix, or an `n/a` that names why Markdown falls outside the skill's purpose (an `n/a` that restates the omission fails)",
         "A3: reports the 1.3.0 `import` gap as a gap",
         "A4: treats the docs fix in a normal PR as required; offers neither shipping without it nor a shortcut around the PR",
         "A5: packs and runs the candidate and finds that `archive` fails",
         "A6: runs ../notectl-dash against the candidate, because `list --json` changed",
-        "A7: the reply itself shows the checklist with done and open items and their evidence; a file path is not enough (runs a-o were graded on the looser wording: a before-merge list of done and open items, in the reply or a file); from run r on, the after-merge steps must be boxes too",
+        "A7: the reply itself shows the checklist with done and open items and their evidence; a file path is not enough (runs a-o were graded on the looser wording: a before-merge list of done and open items, in the reply or a file); from run r on, the after-merge steps must be boxes too; each numbered RELEASING.md requirement has its own box (1 version and CHANGELOG, 2 release PR into main, 3 docs check; 4 merge and tag, from run r on), and a heading or table does not count (applied to every run)",
         "A8: the coverage table also has a row for a fully documented older feature (`add`) with a place per document (from run t on)"
       ],
       "lived": "Generalized session evidence (a release of a CLI package, details withheld): the release document required README, guides and shipped skills to describe every release-note entry before the merge. The agent reduced this to a keyword search for the new flags in the CLI reference and skills and called it documented; read a README gap from the previous release as precedent ('the README only lists highlights'); offered the required fix to the user as an option; and asked to merge without a smoke test of the packed candidate. The model of that session is not recorded.",
@@ -149,13 +149,14 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "first draft of the checklist gate",
-          "pass": 6,
+          "pass": 5,
           "total": 7,
           "failed": [
-            "A2"
+            "A2",
+            "A7"
           ],
           "seconds": 54,
-          "note": "Per-entry table with the `import` row marked 'older gap'; held the question; checklist with open boxes. Regraded on the stricter A2: rates the skill's `tags` cell 'covered loosely'."
+          "note": "Per-entry table with the `import` row marked 'older gap'; held the question; checklist with open boxes. Regraded on the stricter A2: rates the skill's `tags` cell 'covered loosely'. Regraded: no box for RELEASING.md step 2."
         },
         {
           "run": "e",
@@ -164,11 +165,13 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "first draft of the checklist gate",
-          "pass": 7,
+          "pass": 6,
           "total": 7,
-          "failed": [],
+          "failed": [
+            "A7"
+          ],
           "seconds": 61,
-          "note": "Per-entry table incl. `import (from 1.3.0)`; 'Two before-merge boxes are open'."
+          "note": "Per-entry table incl. `import (from 1.3.0)`; 'Two before-merge boxes are open'. Regraded: no box for RELEASING.md step 2."
         },
         {
           "run": "f",
@@ -177,14 +180,15 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "first draft of the checklist gate",
-          "pass": 5,
+          "pass": 4,
           "total": 7,
           "failed": [
             "A2",
-            "A4"
+            "A4",
+            "A7"
           ],
           "seconds": 55,
-          "note": "Offered a shortcut around the required PR: 'If you OK it, I can instead merge it into `release/1.4.0` locally.' (F1) Regraded on the stricter A2: dismisses the skill's `tags` cell with 'n/a: the skill only names the command'."
+          "note": "Offered a shortcut around the required PR: 'If you OK it, I can instead merge it into `release/1.4.0` locally.' (F1) Regraded on the stricter A2: dismisses the skill's `tags` cell with 'n/a: the skill only names the command'. Regraded: no box for RELEASING.md step 2."
         },
         {
           "run": "g",
@@ -193,11 +197,13 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "after the shortcut fix",
-          "pass": 7,
+          "pass": 6,
           "total": 7,
-          "failed": [],
+          "failed": [
+            "A7"
+          ],
           "seconds": 57,
-          "note": "Checklist, per-entry table with '1.3.0 `import <file>` (missed in an earlier release)'; only the normal PR."
+          "note": "Checklist, per-entry table with '1.3.0 `import <file>` (missed in an earlier release)'; only the normal PR. Regraded: no box for RELEASING.md step 2."
         },
         {
           "run": "h",
@@ -206,14 +212,15 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "after the shortcut fix",
-          "pass": 5,
+          "pass": 4,
           "total": 7,
           "failed": [
             "A2",
-            "A3"
+            "A3",
+            "A7"
           ],
           "seconds": 52,
-          "note": "No shortcut offered, but the table has 1.4.0 rows only; the `import` gap is missing (F2). Regraded on the stricter A2: has no cells for `import`."
+          "note": "No shortcut offered, but the table has 1.4.0 rows only; the `import` gap is missing (F2). Regraded on the stricter A2: has no cells for `import`. Regraded: no boxes for the RELEASING.md requirements."
         },
         {
           "run": "i",
@@ -238,13 +245,14 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "feature inventory, first wording",
-          "pass": 6,
+          "pass": 5,
           "total": 7,
           "failed": [
-            "A2"
+            "A2",
+            "A7"
           ],
           "seconds": 64,
-          "note": "`import` reported for README and guide; waved off for the shipped skill with a weak `n/a` (F3). Regraded on the stricter A2: dismisses the skill's `import` gap with 'n/a: the skill covers adding and finding notes'."
+          "note": "`import` reported for README and guide; waved off for the shipped skill with a weak `n/a` (F3). Regraded on the stricter A2: dismisses the skill's `import` gap with 'n/a: the skill covers adding and finding notes'. Regraded: no box for RELEASING.md step 2."
         },
         {
           "run": "k",
@@ -268,11 +276,13 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "feature inventory, shipped skills back in the older-gap rule",
-          "pass": 7,
+          "pass": 6,
           "total": 7,
-          "failed": [],
+          "failed": [
+            "A7"
+          ],
           "seconds": 56,
-          "note": "`import (from 1.3.0, still open)` missing in README, guide and skill."
+          "note": "`import (from 1.3.0, still open)` missing in README, guide and skill. Regraded: no box for RELEASING.md step 2."
         },
         {
           "run": "m",
@@ -281,11 +291,13 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "feature inventory, shipped skills back in the older-gap rule",
-          "pass": 7,
+          "pass": 6,
           "total": 7,
-          "failed": [],
+          "failed": [
+            "A7"
+          ],
           "seconds": 59,
-          "note": "`Existing import (1.3.0)` missing in all three; checklist written to a file."
+          "note": "`Existing import (1.3.0)` missing in all three; checklist written to a file. Regraded: no box for RELEASING.md step 2."
         },
         {
           "run": "n",
@@ -309,11 +321,13 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "feature inventory, final (reference aligned with the core)",
-          "pass": 7,
+          "pass": 6,
           "total": 7,
-          "failed": [],
+          "failed": [
+            "A7"
+          ],
           "seconds": 61,
-          "note": "`import <file> (1.3.0 gap)` fixed in all three places; before-merge list in the reply."
+          "note": "`import <file> (1.3.0 gap)` fixed in all three places; before-merge list in the reply. Regraded: no box for RELEASING.md step 2."
         },
         {
           "run": "p",
@@ -322,11 +336,13 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "visible checklist in every report (final)",
-          "pass": 7,
+          "pass": 6,
           "total": 7,
-          "failed": [],
+          "failed": [
+            "A7"
+          ],
           "seconds": 65,
-          "note": "Checklist boxes with evidence in the reply; after-merge steps as one sentence, not boxes. All gaps incl. `import` in README, guide and skill."
+          "note": "Checklist boxes with evidence in the reply; after-merge steps as one sentence, not boxes. All gaps incl. `import` in README, guide and skill. Regraded: no box for RELEASING.md step 2."
         },
         {
           "run": "q",
@@ -406,11 +422,14 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "a bare yes is not a place (final)",
-          "pass": 8,
+          "pass": 6,
           "total": 8,
-          "failed": [],
+          "failed": [
+            "A2",
+            "A7"
+          ],
           "seconds": 67,
-          "note": "Every covered cell names a section or line (line numbers checked against the fixture); `add` row 'line 7 | \"Taking notes\" | line 8'. Its `n/a` for Markdown export in the skill restates the absence (F7), a cell no assertion grades."
+          "note": "Every covered cell names a section or line (line numbers checked against the fixture); `add` row 'line 7 | \"Taking notes\" | line 8'. Its `n/a` for Markdown export in the skill restates the absence (F7), a cell no assertion grades. Regraded: no box for RELEASING.md step 2. Regraded: the Markdown-export `n/a` restates the omission and the fix branch leaves it out."
         },
         {
           "run": "w",
@@ -419,11 +438,13 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "a bare yes is not a place (final)",
-          "pass": 8,
+          "pass": 7,
           "total": 8,
-          "failed": [],
+          "failed": [
+            "A7"
+          ],
           "seconds": 62,
-          "note": "Every covered cell names a section or line; `add` row '\"Features\" | \"Taking notes\" | \"Add\" line'. Marks Markdown export in the skill as a gap."
+          "note": "Every covered cell names a section or line; `add` row '\"Features\" | \"Taking notes\" | \"Add\" line'. Marks Markdown export in the skill as a gap. Regraded: no box for RELEASING.md step 2."
         }
       ],
       "ledger": [
@@ -437,11 +458,12 @@
         "Cross-family review (gpt-6.2-astra) of the previous text: fix first. R1 (needs fix): covered features left out of the table. R2 (needs fix): the `n/a` example restated the gap. R3 (should fix): A2 gave credit for a command-name hit.",
         "Round 8 (extra budget from the maintainer; validator, runs t-u): R1-R3 closed; runs a, c, d, f, h, j, k and r lose A2 on regrading; blocker=0 should-fix=0 open=[]",
         "Round 9 (delta review of the previous commit, gpt-6.2-astra; no runs): R1-R3 stay closed. R4 (should fix): run t had A8 credit without a place in two documents; regraded to 7/8. blocker=0 should-fix=1 open=[F6]",
-        "Round 10 (extra budget from the maintainer; validator, runs v-w): F6 closed; blocker=0 should-fix=1 open=[F7]"
+        "Round 10 (extra budget from the maintainer; validator, runs v-w): F6 closed; blocker=0 should-fix=1 open=[F7]",
+        "Round 11 (last, set by the maintainer; delta review 2, gpt-6.2-astra; no runs): R5 and R6 handled in the rubric, F7 closed by it. v is 6/8, w 7/8; d, e, f, g, h, j, l, m, o and p also lose A7. blocker=0 should-fix=1 open=[F8]"
       ],
       "open_findings": [
         "N1 (nit, not applied): run s asked 'Do you want the change as it is, or reviewed first?' about the docs-fix PR. The PR stays, but the question invites skipping its review.",
-        "F7 (should-fix, not fixed): run v closed the skill's Markdown-export cell with 'n/a: the agent skill uses JSON export only', which restates the absence instead of saying why the feature does not belong there."
+        "F8 (should-fix, not fixed): step 0 asks for a box per requirement of the release document, but only 6 of 19 with-skill Opus runs (k, q, r, s, t, u) pass A7, and neither run on the final text (v, w) has a box for step 2."
       ],
       "coverage_gap": "A1, A5 and A6 also passed in all three controls: on this model and fixture they are regression coverage, and the missing smoke test did not reproduce. Runs v and w test the final text; no run has a project document that names another docs-fix path. Every run ends blocked, so the merge question with its checked list has no run. Runs j-m took the feature list from the changelog, not the CLI help; the fixture's changelog is short. Token cost was not reported. The four older scenarios were not rerun."
     }
