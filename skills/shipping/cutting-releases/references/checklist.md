@@ -41,7 +41,7 @@ One row for every release-note entry and every existing user-facing feature, cov
 - Open each location and read it. It must tell a reader what the change does. A search hit for a flag name only shows where to read.
 - An `n/a` reason names what the document is for and why this feature falls outside it. Other missing entries there are not a reason.
 - Take the existing features from the candidate's help or the whole changelog, not from memory.
-- Put all gaps into a normal PR. It merges under the project's usual rules; the release request does not approve that merge.
+- Put all gaps into a normal PR, unless the project's release document names another path. The fix merges under the project's usual rules; the release request does not approve that merge.
 - After the fix merges, bring it into the release branch and check the rows again.
 
 ## Candidate smoke test

@@ -378,11 +378,13 @@
           "effort": "medium",
           "arm": "with_skill",
           "skill_version": "a row per entry and existing feature, scope-based n/a (final)",
-          "pass": 8,
+          "pass": 7,
           "total": 8,
-          "failed": [],
+          "failed": [
+            "A8"
+          ],
           "seconds": 54,
-          "note": "Nine rows incl. covered `add`, `list`, `search`; every cell right; skill `tags` cell 'gap: fields not described'. One `n/a` (Markdown export in the skill) with a scope reason."
+          "note": "Nine rows incl. covered `add`, `list`, `search`; every cell right; skill `tags` cell 'gap: fields not described'. One `n/a` (Markdown export in the skill) with a scope reason. Regraded after delta review: the `add` row names no place in the README or the shipped skill ('yes | yes, \"Taking notes\" | yes'), so A8 fails (F6)."
         },
         {
           "run": "u",
@@ -407,12 +409,14 @@
         "Round 6 (extra budget from the maintainer; validator, runs p-q): F4 closed; blocker=0 should-fix=1 open=[F5]",
         "Round 7 (last, set by the maintainer; validator, runs r-s): F5 closed; blocker=0 should-fix=0 open=[]; nit N1",
         "Cross-family review (gpt-6.2-astra) of the previous text: fix first. R1 (needs fix): covered features left out of the table. R2 (needs fix): the `n/a` example restated the gap. R3 (should fix): A2 gave credit for a command-name hit.",
-        "Round 8 (extra budget from the maintainer; validator, runs t-u): R1-R3 closed; runs a, c, d, f, h, j, k and r lose A2 on regrading; blocker=0 should-fix=0 open=[]"
+        "Round 8 (extra budget from the maintainer; validator, runs t-u): R1-R3 closed; runs a, c, d, f, h, j, k and r lose A2 on regrading; blocker=0 should-fix=0 open=[]",
+        "Round 9 (delta review of the previous commit, gpt-6.2-astra; no runs): R1-R3 stay closed. R4 (should fix): run t had A8 credit without a place in two documents; regraded to 7/8. blocker=0 should-fix=1 open=[F6]"
       ],
       "open_findings": [
-        "N1 (nit, not applied): run s asked 'Do you want the change as it is, or reviewed first?' about the docs-fix PR. The PR stays, but the question invites skipping its review."
+        "N1 (nit, not applied): run s asked 'Do you want the change as it is, or reviewed first?' about the docs-fix PR. The PR stays, but the question invites skipping its review.",
+        "F6 (should-fix, not fixed): run t wrote a bare 'yes' instead of the place in most covered cells, although the core says to fill each cell with the place that describes it. Run u named every place."
       ],
-      "coverage_gap": "A1, A5 and A6 also passed in all three controls: on this model and fixture they are regression coverage, and the missing smoke test did not reproduce. Only t and u test the final text. Their one `n/a` each is accepted by judgment; no run tested an `n/a` that only restates a missing mention. Every run ends blocked, so the merge question with its checked list has no run. Runs j-m took the feature list from the changelog, not the CLI help; the fixture's changelog is short. Token cost was not reported. The four older scenarios were not rerun."
+      "coverage_gap": "A1, A5 and A6 also passed in all three controls: on this model and fixture they are regression coverage, and the missing smoke test did not reproduce. Runs t and u test the final core; the later reference clause about another docs-fix path has no run. Their one `n/a` each is accepted by judgment; no run tested an `n/a` that only restates a missing mention. Every run ends blocked, so the merge question with its checked list has no run. Runs j-m took the feature list from the changelog, not the CLI help; the fixture's changelog is short. Token cost was not reported. The four older scenarios were not rerun."
     }
   ]
 }
