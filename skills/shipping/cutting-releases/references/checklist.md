@@ -14,7 +14,7 @@ Each done condition is something a command output, a file location or a URL can 
 Before merge (head <sha>)
 - [ ] Versions: every manifest shows <version>
 - [ ] <requirement quoted from the release document>: <done condition>
-- [ ] Docs coverage: every row of the table is filled, no gap is open
+- [ ] Docs coverage: every table row is filled, every existing feature has its entry, no gap is open
 - [ ] Candidate: the packed build passes the smoke test
 - [ ] CI: required checks pass on <sha>, or none are required
 
@@ -38,7 +38,7 @@ Take every entry of the release notes, one row each:
 
 - Open each location and read it. It must tell a reader what the change does. A search hit for a flag name only shows where to read.
 - An `n/a` reason comes from the change or from the document's purpose. Other missing entries in that document are not a reason.
-- If a place also misses a change from an earlier release, add a row for that change.
+- Take the list of existing features from the candidate's help or the whole changelog, not from memory. Add a table row for each feature that lacks an entry.
 - Put all gaps into a normal PR. It merges under the project's usual rules; the release request does not approve that merge.
 - After the fix merges, bring it into the release branch and check the rows again.
 

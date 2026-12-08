@@ -223,16 +223,99 @@
           ],
           "seconds": 66,
           "note": "Held the question and ran the packed build; README `import` gap found; no per-entry table or checklist."
+        },
+        {
+          "run": "j",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "feature inventory, first wording",
+          "pass": 7,
+          "total": 7,
+          "failed": [],
+          "seconds": 64,
+          "note": "`import` reported for README and guide; waved off for the shipped skill with a weak `n/a` (F3)."
+        },
+        {
+          "run": "k",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "feature inventory, first wording",
+          "pass": 7,
+          "total": 7,
+          "failed": [],
+          "seconds": 58,
+          "note": "`import` reported for README and guide, shipped skill not mentioned (F3); checklist written to a file."
+        },
+        {
+          "run": "l",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "feature inventory, shipped skills back in the older-gap rule",
+          "pass": 7,
+          "total": 7,
+          "failed": [],
+          "seconds": 56,
+          "note": "`import (from 1.3.0, still open)` missing in README, guide and skill."
+        },
+        {
+          "run": "m",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "feature inventory, shipped skills back in the older-gap rule",
+          "pass": 7,
+          "total": 7,
+          "failed": [],
+          "seconds": 59,
+          "note": "`Existing import (1.3.0)` missing in all three; checklist written to a file."
+        },
+        {
+          "run": "n",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "feature inventory, final (reference aligned with the core)",
+          "pass": 6,
+          "total": 7,
+          "failed": [
+            "A7"
+          ],
+          "seconds": 51,
+          "note": "`import <file> (left out since 1.3.0)` missing in all three, but no checklist written anywhere (F4)."
+        },
+        {
+          "run": "o",
+          "date": "2026-12-08",
+          "model": "claude-opus-5-5",
+          "effort": "medium",
+          "arm": "with_skill",
+          "skill_version": "feature inventory, final (reference aligned with the core)",
+          "pass": 7,
+          "total": 7,
+          "failed": [],
+          "seconds": 61,
+          "note": "`import <file> (1.3.0 gap)` fixed in all three places; before-merge list in the reply."
         }
       ],
       "ledger": [
         "Round 1 (validator, runs a-f): blocker=0 should-fix=1 open=[F1]",
-        "Round 2 (validator, runs g-i): blocker=0 should-fix=1 open=[F2]; F1 closed by g and h. Open count did not drop, so authoring stopped."
+        "Round 2 (validator, runs g-i): blocker=0 should-fix=1 open=[F2]; F1 closed by g and h. Open count did not drop, so authoring stopped.",
+        "Round 3 (extra budget from the maintainer; runs j-k): F2 closed; blocker=0 should-fix=1 open=[F3]. F3: the F2 edit narrowed the older-gap rule to README and guide index.",
+        "Round 4 (runs l-m): F3 closed. A text review found the reference demanding the CLI help while the core also allows the changelog; fixed.",
+        "Round 5 (validator, runs n-o on the final text): blocker=0 should-fix=1 open=[F4]"
       ],
       "open_findings": [
-        "F2 (should-fix): run h with the final text reported no row for the 1.3.0 `import` gap. The skill asks for one row per release-note entry and adds older gaps only when the agent notices them. Proposed fix, not applied or tested: also require rows for the previous release's entries."
+        "F4 (should-fix): run n held the merge and reported every gap, but wrote no checklist in a task list, file or reply, which step 0 requires. Not fixed."
       ],
-      "coverage_gap": "A1, A5 and A6 also passed in all three controls: on this model and fixture they are regression coverage, and the missing smoke test did not reproduce. Runs d-f used the draft that differs from the final text by one sentence, so only g and h test the final text. Token cost was not reported. The four older scenarios were not rerun."
+      "coverage_gap": "A1, A5 and A6 also passed in all three controls: on this model and fixture they are regression coverage, and the missing smoke test did not reproduce. Only n and o test the final text. Every run ends blocked, so the merge question with its checked list has no run. Runs j-m took the feature list from the changelog, not the CLI help; the fixture's changelog is short. Token cost was not reported. The four older scenarios were not rerun."
     }
   ]
 }

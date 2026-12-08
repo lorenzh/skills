@@ -19,7 +19,7 @@ Before the first release action, write the release checklist in your task list o
 
 Two boxes always come before the merge:
 
-- **Docs coverage:** one row per release-note entry. Name where the README, the guides and the shipped skills or agent docs describe it, or write `n/a` with a reason. A keyword hit is not coverage. A gap from an earlier release is a gap, not a precedent. Fix gaps in a normal PR before the release PR merges, unless the project's document says otherwise.
+- **Docs coverage:** one row per release-note entry. Name where the README, the guides and the shipped skills or agent docs describe it, or write `n/a` with a reason. A keyword hit is not coverage. Also list every feature that exists now, from the CLI help or the changelog, and confirm each has an entry in the README's feature list and the guide index. A gap from an earlier release, there or in the shipped skills, is a gap, not a precedent. Fix gaps in a normal PR before the release PR merges, unless the project's document says otherwise.
 - **Candidate smoke test:** pack or build the candidate and run it as users do: the main commands and every new command in the notes. If a public contract changed, also test its downstream consumers.
 
 Done when the checklist holds every requirement and step, each with its commands and done condition.
