@@ -13,7 +13,7 @@ Take a set of GitHub issues to merged pull requests: agents implement, review an
 
 | Setting | Controls | Allowed values | Default |
 |---|---|---|---|
-| roles | Model and effort per role | `implementer=<model>:<effort>,reviewer=<model>:<effort>,merge=<model>:<effort>` | Ask the user, offering only models the dispatch surface lists now |
+| roles | Model and effort per role | `implementer=<model>[:auto\|<level>\|min-<level>],reviewer=<model>:<effort>,merge=<model>:<effort>` | Ask the user, offering only models the dispatch surface lists now |
 | dispatch | How agents start and get follow-ups | `harness` (the harness's subagent tool) or a dispatch CLI name, such as `taube` | `harness` |
 | max-fix-rounds | Fix rounds per issue before it stops | Integer 1–5 | 3 |
 | dashboard | Status page rendered from the state file | `on`, `off` | `off` |
@@ -46,7 +46,8 @@ Before acting, print one line per setting: `settings: <name>=<value> (<source>)`
 Use `invocation`, `project`, `user`, or `default` as the source; an overlay skill uses `invocation`.
 When dispatching a subagent, include the resolved settings in its task text.
 
-If `roles` has no value, list the models the dispatch surface really offers, ask for one per role, and stop until the user answers.
+Use the explicitly chosen model for each role. Ask only for missing role choices, offering models available on the dispatch surface.
+Omitted implementer effort or `auto` selects by complexity. An explicit level selects the starting effort; fixes may exceed it unless policy fixes or caps it. `min-<level>` sets a floor on the complexity-based choice.
 Read each issue with its comments: `gh issue view <n> --repo <owner>/<repo> --json number,title,body,comments`.
 Put an issue in the first wave after every issue it depends on ("depends on #n", "after #n", "builds on #n"). Issues in one wave run in parallel. If dependencies form a cycle or stay unclear, ask the user.
 Done when each setting's line is printed and the state file lists every issue at `waiting` with its wave and dependencies.
@@ -57,23 +58,24 @@ For each issue of the current wave:
 - Create a worktree from fresh `origin/<base>`: `git fetch origin`, then `git worktree add -b <branch> <repo>/.worktrees/<branch> origin/<base>`, then install dependencies. If a worktree skill is available, use it for the isolation checks.
 - Write `<scratch>/pipeline/spec-<n>.md`: the issue body, then every comment in order with author and date. Head it with the precedence: comments that record decisions win over the body; a later decision wins over an earlier one.
 - Start each `impl-<n>.md` from the [implementer template](references/implementer-brief.md). Copying another issue’s brief can send the implementer to the wrong issue.
-- Dispatch the implementer in the background with the worktree as working directory and the role's model and effort. Record its session ID.
+- Assess the spec, decision comments and affected code yourself. Use low for a small, located correction, medium for bounded logic with several cases, and high for coordinated multi-module logic, contract changes or concurrency.
+- Select the matching effort subject to the resolved override. Dispatch in the worktree with the configured model. Record complexity, concrete reason, selected effort and session handle at dispatch.
 
 Done when each issue of the wave has a worktree, a spec file, a brief, a running implementer and the stage `implementing`.
 
 ## 3. Review with the other family
 
 When an implementer reports, check its work: `git -C <wt> status --porcelain` prints nothing, and `git -C <wt> log --oneline origin/<base>..HEAD` shows its commit. If not, send it a follow-up to commit; never commit for it.
-Fill [references/review-brief.md](references/review-brief.md) into `<scratch>/pipeline/review-<n>.md` and dispatch the reviewer in the same worktree. It may run builds and tests but not edit.
+Fill [references/review-brief.md](references/review-brief.md) into `<scratch>/pipeline/review-<n>.md` and dispatch the reviewer at its configured effort in the same worktree. It may run builds and tests but not edit.
 Read the review's last line. If it is not exactly `ship` or `fix first`, send a follow-up that asks for the required format.
 Done when the review file exists, its last line is `ship` or `fix first`, and the state file holds that verdict and the reviewer's recorded model.
 
 ## 4. Fix and re-review
 
 The cap is `max-fix-rounds` (default 3) per issue. On `fix first`, run one round:
-1. Send every Needs-fix finding as a follow-up into the same implementer conversation, not to a new agent. Each fix gets a new commit and a test that fails on the old code; no amend, no rebase.
-2. Check the worktree as in step 3. Then send the reviewer a delta review: its earlier review and `git diff <reviewed-sha>..HEAD`. It marks each earlier finding resolved or open and looks only for regressions the fix caused.
-3. Raise `fixRound` by one.
+1. Reassess the findings. Keep current effort unless their scope needs more. Raise only within policy, up to the target’s supported high, respecting explicit floors and fixed levels. Send every Needs-fix finding as a follow-up into the same implementer conversation, not to a new agent. Each fix gets a new commit and a test that fails on the old code; no amend, no rebase.
+2. Check the worktree as in step 3. Then send the original reviewer conversation a delta review at its current effort. Increase only for a difficult recheck when user policy permits. Include its earlier review and `git diff <reviewed-sha>..HEAD`. It marks each earlier finding resolved or open and looks only for regressions the fix caused.
+3. Record the actual effort and reason for each follow-up and increment `fixRound`. If an increase is unavailable in-session, retain the session and effort and report the limitation. Keep both role models and families throughout.
 
 If the verdict is still `fix first` after the last round, set `blocked` and hand the open findings with their evidence to the user.
 For runtime-model checks and commit gates on fixes, use a cross-family review skill if one is available, such as `reviewing-across-families`.
