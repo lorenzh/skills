@@ -47,7 +47,9 @@ Use `invocation`, `project`, `user`, or `default` as the source; an overlay skil
 When dispatching a subagent, include the resolved settings in its task text.
 
 Use the explicitly chosen model for each role. Ask only for missing role choices, offering models available on the dispatch surface.
-Omitted implementer effort or `auto` selects by complexity. An explicit level selects the starting effort; fixes may exceed it unless policy fixes or caps it. `min-<level>` sets a floor on the complexity-based choice.
+Omitted implementer effort or `auto` selects by complexity. A role level sets starting effort. `min-<level>` sets an implementer floor.
+Apply plain-language effort instructions from the invocation or instruction files at the same source precedence as the settings. A fixed level or cap constrains the selection at launch and on follow-ups.
+For example, “cap implementation at medium and keep review fixed at medium” allows low implementation effort for a small correction. A difficult fix and delta review can use at most medium.
 Read each issue with its comments: `gh issue view <n> --repo <owner>/<repo> --json number,title,body,comments`.
 Put an issue in the first wave after every issue it depends on ("depends on #n", "after #n", "builds on #n"). Issues in one wave run in parallel. If dependencies form a cycle or stay unclear, ask the user.
 Done when each setting's line is printed and the state file lists every issue at `waiting` with its wave and dependencies.
