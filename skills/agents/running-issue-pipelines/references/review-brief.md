@@ -30,6 +30,8 @@ Last line exactly `ship` or `fix first`. `fix first` only when a Needs-fix findi
 
 ## Delta review after a fix round
 
+Use the original reviewer conversation’s latest handle and the effort selected in step 4.
+
 ```markdown
 First line of your answer: name the model that is actually answering.
 

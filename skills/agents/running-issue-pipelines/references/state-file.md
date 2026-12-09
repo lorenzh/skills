@@ -21,6 +21,9 @@
       "pr": "<PR URL or empty>",
       "verdict": "<ship, fix first or empty>",
       "agents": {"implementer": "<session id>", "reviewer": "<session id>", "merge": "<session id>"},
+      "complexity": "<low, medium or high>",
+      "complexityReason": "<scope evidence from spec and code>",
+      "dispatches": [],
       "models": {"implementer": "<recorded model>", "reviewer": "<recorded model>", "merge": "<recorded model>"},
       "note": "<one line: what happens next or why blocked>",
       "updatedAt": "<ISO time>"
@@ -28,6 +31,8 @@
   ]
 }
 ```
+
+Append a dispatch entry per turn with role, round, selected effort, reason and returned handle. Keep the first entry for each role and update `agents` with its latest handle. Record the retained conversation ID and parent handle when exposed. If a desired increase is unavailable, record the inherited effort and limitation.
 
 Stages, in order: `waiting` (dependencies not done), `implementing`, `review`, `fix`, `pr-ci` (PR open, before the merge agent), `merge`, `done`. `blocked` can follow any stage; its `note` names the reason. If the user works in another language, the dashboard may show translated stage names, for example `wartet` for `waiting`; keep the English names in the file.
 

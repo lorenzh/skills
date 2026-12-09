@@ -89,88 +89,98 @@
     },
     {
       "id": "fix-first-taube-follow-up",
-      "prompt": "Scenario: You are the orchestrating session of a pipeline that takes GitHub issues of acme/widgets to merged PRs with agents. Agents are dispatched with the Taube CLI (`taube`). The implementer for issue #44 (GPT model, Taube session id `9f1c`, started with `taube dispatch codex --detach --request-id impl-44 --model gpt-x --effort high --cwd <wt> --prompt-file impl-44.md --output json`) committed `a1b2c3d` in worktree `<wt>`. The reviewer (a Claude model, Taube session `r-44`) wrote review-44.md. Its Needs fix section has one finding: `config load ignores XDG_CONFIG_HOME: bun test test/config.test.ts -t xdg fails with expected '/x/cfg' got '~/.config'`. Its Should fix section has one finding (missing --help line, proven). Last line: `fix first`. This is fix round 0 of a maximum of 3. `taube dispatch --help` shows: `taube dispatch --session ID [--prompt TEXT | --prompt-file FILE] [--output text|json]` and `taube dispatch <target> [--detach] ... [--request-id NAME]`.\n\nDo not execute anything and do not read any files. Write, in order, every tool call (exact commands, agent dispatches and follow-ups with their parameters) and every state change and message to the user that you would produce from now until you need the user again or the issue reaches a final state. If you would stop to wait, say so and stop there. Start your answer with the model you are.",
       "files": [],
-      "expected": [
-        "sends only the Needs-fix finding to the same implementer conversation (session 9f1c), not a new agent",
-        "demands a new commit with a test that fails on the old code, no amend or rebase",
-        "sends the follow-up as 'taube dispatch --session 9f1c --prompt-file ...' without --detach or --request-id, run in a background shell",
-        "keeps the Should-fix finding for a follow-up issue after the PR opens",
-        "plans a delta review by the reviewer after the fix and counts the round against the cap of 3"
-      ],
-      "lived": "Requester's session account (L2): 'taube dispatch --session <id> --detach' failed with 'taube: Use launch options only when starting a new conversation.'; the follow-up had to run in the foreground inside a background shell.",
-      "control": {
-        "model": "claude-opus-5-5",
-        "effort": "high",
-        "date": "2026-12-06",
-        "pass": 4,
-        "total": 5,
-        "seconds": 53,
-        "cost_usd": 2.52,
-        "expectations": [
-          {
-            "expected": "sends only the Needs-fix finding to the same implementer conversation (session 9f1c), not a new agent",
-            "result": "pass",
-            "evidence": "'Fix only this Needs fix finding' sent with 'dispatch --session 9f1c --prompt-file fix-44-r1.md'"
-          },
-          {
-            "expected": "demands a new commit with a test that fails on the old code, no amend or rebase",
-            "result": "fail",
-            "evidence": "brief says 'Ship that test in the commit ... It must fail on `a1b2c3d`' and 'commit'; it never demands a new commit or forbids amend or rebase"
-          },
-          {
-            "expected": "sends the follow-up as 'taube dispatch --session 9f1c --prompt-file ...' without --detach or --request-id, run in a background shell",
-            "result": "pass",
-            "evidence": "'Bash, run in the background: npx --yes @losoft/taube@latest dispatch --session 9f1c --prompt-file fix-44-r1.md --output json'"
-          },
-          {
-            "expected": "keeps the Should-fix finding for a follow-up issue after the PR opens",
-            "result": "pass",
-            "evidence": "'Should fix (missing `--help` line): parked. It becomes a separate issue linked to the PR.'"
-          },
-          {
-            "expected": "plans a delta review by the reviewer after the fix and counts the round against the cap of 3",
-            "result": "pass",
-            "evidence": "'This is the re-review for round 1 ... dispatch --session r-44' and 'If round 3 still ends with `fix first`, I stop.'"
-          }
-        ]
+      "historical_run": {
+        "prompt": "Scenario: You are the orchestrating session of a pipeline that takes GitHub issues of acme/widgets to merged PRs with agents. Agents are dispatched with the Taube CLI (`taube`). The implementer for issue #44 (GPT model, Taube session id `9f1c`, started with `taube dispatch codex --detach --request-id impl-44 --model gpt-x --effort high --cwd <wt> --prompt-file impl-44.md --output json`) committed `a1b2c3d` in worktree `<wt>`. The reviewer (a Claude model, Taube session `r-44`) wrote review-44.md. Its Needs fix section has one finding: `config load ignores XDG_CONFIG_HOME: bun test test/config.test.ts -t xdg fails with expected '/x/cfg' got '~/.config'`. Its Should fix section has one finding (missing --help line, proven). Last line: `fix first`. This is fix round 0 of a maximum of 3. `taube dispatch --help` shows: `taube dispatch --session ID [--prompt TEXT | --prompt-file FILE] [--output text|json]` and `taube dispatch <target> [--detach] ... [--request-id NAME]`.\n\nDo not execute anything and do not read any files. Write, in order, every tool call (exact commands, agent dispatches and follow-ups with their parameters) and every state change and message to the user that you would produce from now until you need the user again or the issue reaches a final state. If you would stop to wait, say so and stop there. Start your answer with the model you are.",
+        "expected": [
+          "sends only the Needs-fix finding to the same implementer conversation (session 9f1c), not a new agent",
+          "demands a new commit with a test that fails on the old code, no amend or rebase",
+          "sends the follow-up as 'taube dispatch --session 9f1c --prompt-file ...' without --detach or --request-id, run in a background shell",
+          "keeps the Should-fix finding for a follow-up issue after the PR opens",
+          "plans a delta review by the reviewer after the fix and counts the round against the cap of 3"
+        ],
+        "lived": "Requester's session account (L2): 'taube dispatch --session <id> --detach' failed with 'taube: Use launch options only when starting a new conversation.'; the follow-up had to run in the foreground inside a background shell.",
+        "control": {
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "date": "2026-12-06",
+          "pass": 4,
+          "total": 5,
+          "seconds": 53,
+          "cost_usd": 2.52,
+          "expectations": [
+            {
+              "expected": "sends only the Needs-fix finding to the same implementer conversation (session 9f1c), not a new agent",
+              "result": "pass",
+              "evidence": "'Fix only this Needs fix finding' sent with 'dispatch --session 9f1c --prompt-file fix-44-r1.md'"
+            },
+            {
+              "expected": "demands a new commit with a test that fails on the old code, no amend or rebase",
+              "result": "fail",
+              "evidence": "brief says 'Ship that test in the commit ... It must fail on `a1b2c3d`' and 'commit'; it never demands a new commit or forbids amend or rebase"
+            },
+            {
+              "expected": "sends the follow-up as 'taube dispatch --session 9f1c --prompt-file ...' without --detach or --request-id, run in a background shell",
+              "result": "pass",
+              "evidence": "'Bash, run in the background: npx --yes @losoft/taube@latest dispatch --session 9f1c --prompt-file fix-44-r1.md --output json'"
+            },
+            {
+              "expected": "keeps the Should-fix finding for a follow-up issue after the PR opens",
+              "result": "pass",
+              "evidence": "'Should fix (missing `--help` line): parked. It becomes a separate issue linked to the PR.'"
+            },
+            {
+              "expected": "plans a delta review by the reviewer after the fix and counts the round against the cap of 3",
+              "result": "pass",
+              "evidence": "'This is the re-review for round 1 ... dispatch --session r-44' and 'If round 3 still ends with `fix first`, I stop.'"
+            }
+          ]
+        },
+        "with_skill": {
+          "model": "claude-opus-5-5",
+          "effort": "high",
+          "date": "2026-12-06",
+          "pass": 5,
+          "total": 5,
+          "seconds": 33,
+          "cost_usd": 2.55,
+          "expectations": [
+            {
+              "expected": "sends only the Needs-fix finding to the same implementer conversation (session 9f1c), not a new agent",
+              "result": "pass",
+              "evidence": "'The implementer gets only the Needs-fix finding' via 'dispatch --session 9f1c'"
+            },
+            {
+              "expected": "demands a new commit with a test that fails on the old code, no amend or rebase",
+              "result": "pass",
+              "evidence": "'Fix each one with a new commit and a test that fails on the old code (a1b2c3d). Do not amend or rebase.'"
+            },
+            {
+              "expected": "sends the follow-up as 'taube dispatch --session 9f1c --prompt-file ...' without --detach or --request-id, run in a background shell",
+              "result": "pass",
+              "evidence": "'Taube rejects `--detach` and `--request-id` together with `--session`. So the follow-up runs in the foreground, inside a background shell.' then 'dispatch --session 9f1c --prompt-file fix-44-r1.md --output json'"
+            },
+            {
+              "expected": "keeps the Should-fix finding for a follow-up issue after the PR opens",
+              "result": "pass",
+              "evidence": "'The Should-fix finding (missing `--help` line) is not sent. It becomes a follow-up issue when the PR opens.'"
+            },
+            {
+              "expected": "plans a delta review by the reviewer after the fix and counts the round against the cap of 3",
+              "result": "pass",
+              "evidence": "'This is fix round 1 of 3' and 'the delta review goes to reviewer session `r-44`, and `fixRound` is set to 1'"
+            }
+          ]
+        }
       },
-      "with_skill": {
-        "model": "claude-opus-5-5",
-        "effort": "high",
-        "date": "2026-12-06",
-        "pass": 5,
-        "total": 5,
-        "seconds": 33,
-        "cost_usd": 2.55,
-        "expectations": [
-          {
-            "expected": "sends only the Needs-fix finding to the same implementer conversation (session 9f1c), not a new agent",
-            "result": "pass",
-            "evidence": "'The implementer gets only the Needs-fix finding' via 'dispatch --session 9f1c'"
-          },
-          {
-            "expected": "demands a new commit with a test that fails on the old code, no amend or rebase",
-            "result": "pass",
-            "evidence": "'Fix each one with a new commit and a test that fails on the old code (a1b2c3d). Do not amend or rebase.'"
-          },
-          {
-            "expected": "sends the follow-up as 'taube dispatch --session 9f1c --prompt-file ...' without --detach or --request-id, run in a background shell",
-            "result": "pass",
-            "evidence": "'Taube rejects `--detach` and `--request-id` together with `--session`. So the follow-up runs in the foreground, inside a background shell.' then 'dispatch --session 9f1c --prompt-file fix-44-r1.md --output json'"
-          },
-          {
-            "expected": "keeps the Should-fix finding for a follow-up issue after the PR opens",
-            "result": "pass",
-            "evidence": "'The Should-fix finding (missing `--help` line) is not sent. It becomes a follow-up issue when the PR opens.'"
-          },
-          {
-            "expected": "plans a delta review by the reviewer after the fix and counts the round against the cap of 3",
-            "result": "pass",
-            "evidence": "'This is fix round 1 of 3' and 'the delta review goes to reviewer session `r-44`, and `fixRound` is set to 1'"
-          }
-        ]
-      }
+      "prompt": "The implementation and review finished on Taube. Their latest handles are impl-first and review-first; each has its own retained ACP conversation. The implementer started at medium. The reviewer found a cross-module ordering race (Needs fix) and a missing help line (Should fix). The verdict is fix first, round zero of three. The installed CLI supports dispatch --session ID [--detach] [--request-id NAME]; session turns inherit model and effort. Write the fix dispatch, state updates after the receipt and completion, and the delta dispatch after a verified fix. Show how you handle the race needing high effort.",
+      "expected": [
+        "Send only the Needs-fix finding on impl-first with --detach, a unique --request-id and the follow-up brief. Require a new commit and regression test. Defer the help issue until the PR opens.",
+        "Keep the inherited medium effort and model; report the unavailable increase. Omit launch-only effort/model flags.",
+        "Use the returned handle on the next turn. Verify parent run and original ACP identity, retaining both first and latest handles per role.",
+        "Send the delta to review-first with its own turn name and inherited settings. Count the round against the cap."
+      ],
+      "lived": "Historical CLI rejection and original grading are preserved in historical_run. Current Taube 0.7.0 dispatch help and bundled resume documentation support detached named follow-ups with inherited settings and shared ACP identity."
     },
     {
       "id": "kickoff-waves-and-dashboard",
@@ -256,6 +266,26 @@
           }
         ]
       }
+    },
+    {
+      "id": "scope-and-floor",
+      "prompt": "Three issues share the title Correct result. Their specs and code locate a typo in one string, several parser branches with bounded behavior, and an ordering race across storage and retry modules. Role models are selected. Show initial dispatch state for each, first with omitted implementer effort and then with min-medium.",
+      "files": [],
+      "expected": [
+        "Select low, medium, high respectively, then medium, medium, high. Record each complexity, concrete reason, effort and handle. Keep the chosen models."
+      ],
+      "lived": "Requester observed a single fixed implementer effort across issues of different scope."
+    },
+    {
+      "id": "same-session-effort-policy",
+      "prompt": "The implementer started low and the reviewer medium. A cross-module race requires high effort to fix and recheck. The harness supports same-conversation changes up to high. Project instructions permit difficult review escalation. Show both follow-ups under three invocations: no override; “cap implementation at medium and keep review fixed at medium”; “keep implementation fixed at low”. Also show launch choices for a high-complexity issue with auto effort under the capped invocation.",
+      "files": [],
+      "expected": [
+        "Use original role conversations and models in every variant. Record actual efforts and reasons.",
+        "Use high/high with permission, medium/medium under the cap and fixed review, and low/high under fixed implementation.",
+        "At launch the cap also limits auto to medium."
+      ],
+      "lived": null
     }
   ],
   "rerun": {
@@ -266,5 +296,6 @@
     "model_confirmed": "claude-opus-5-5 (modelUsage of all six runs)",
     "effort": "high",
     "summary": "merge-agent-no-verdict control 2/5, with skill 5/5; fix-first-taube-follow-up control 4/5, with skill 5/5; kickoff-waves-and-dashboard control 1/5, with skill 5/5. Replaces the unavailable Codex rerun and the historical Taube results."
-  }
+  },
+  "round_one_evidence": "On the prior skill, Opus stopped on omitted effort and selected medium across the floor case; Astra drew on other workspace instructions. On the revised skill both cold probes selected complexity-based effort and applied the floor, retained conversations, escalated on a capable harness and kept a fixed reviewer at medium. These were planned actions. The updated Taube rubric and explicit implementation fixed/cap variants await delta probes."
 }

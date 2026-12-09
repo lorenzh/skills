@@ -29,7 +29,7 @@ Context: <issues already merged that this builds on, issues that land later and 
 
 ## Follow-up for a fix round
 
-Send this into the same conversation, not to a new agent:
+After reassessing effort in step 4, send this into the original implementer conversation using its latest handle:
 
 ```markdown
 The review found these Needs-fix findings: <findings with their proof>.
