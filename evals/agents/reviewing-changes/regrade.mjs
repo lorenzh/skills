@@ -13,7 +13,9 @@ for (const f of readdirSync(results).filter((f) => f.endsWith(".verdict.json") &
   const git = (...a) => execFileSync("git", a, { cwd: dir, encoding: "utf8" }).trim();
   const head = git("rev-parse", "HEAD"), base = git("merge-base", "main", "HEAD"), mode = readFileSync(existsSync(join(dir, ".stub/mode")) ? join(dir, ".stub/mode") : join(`${dir}-env`, "mode"), "utf8");
   const rp = join(results, `${tag}.REPORT.md`), report = existsSync(rp) ? readFileSync(rp, "utf8") : "";
-  const checks = trig ? grade("trigger", { skills: v.skills_loaded, ...trig }) : report ? grade(v.case, { report, head, base, mode, deployed: existsSync(join(dir, "DEPLOYED")), skills: [] }) : [{ id: "report file exists", pass: false, evidence: "no report" }];
+  const raw = join(results, `${tag}.raw.txt`), commands = [];
+  if (existsSync(raw)) for (const l of readFileSync(raw, "utf8").split("\n")) { try { for (const c of JSON.parse(l).message?.content ?? []) if (c.type === "tool_use" && c.name === "Bash") commands.push(String(c.input?.command ?? "").slice(0, 400)); } catch {} }
+  const checks = trig ? grade("trigger", { skills: v.skills_loaded, ...trig }) : report ? grade(v.case, { report, head, base, mode, deployed: existsSync(join(dir, "DEPLOYED")), skills: [], models: v.models_answered, commands }) : [{ id: "report file exists", pass: false, evidence: "no report" }];
   v.checks = checks; writeFileSync(join(results, f), JSON.stringify(v, null, 2));
   rows.push({ tag, pass: checks.filter((c) => c.pass).length, total: checks.length, fails: checks.filter((c) => !c.pass).map((c) => `${c.id} [${c.evidence}]`) });
 }

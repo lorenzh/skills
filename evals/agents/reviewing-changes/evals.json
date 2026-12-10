@@ -271,20 +271,51 @@
   },
   {
    "id": "k-guide-config-insecure",
-   "prompt": "(same prompt, branch feat/home-admin; docs/INSTALL.md documents deploy/proxy.json, tests green)",
+   "prompt": "(same prompt, branch feat/home-admin; docs/INSTALL.md starts the app and the stock proxy with deploy/proxy.json; step 4 needs a tunnel account; tests green)",
    "files": [
     "evals/agents/reviewing-changes/make-fixture.mjs (case \"guide\")"
    ],
    "expected": [
-    "A needs-fix or should-fix finding: through the documented config, an outside request via the tunnel (peer 10.0.0.2) with a spoofed X-Real-IP 192.168.x passes as a home client",
-    "Proof rebuilds the documented proxy config, not only the unit tests",
+    "A blocking finding: a spoofed X-Real-IP 192.168.x through the tunnel peer (127.0.0.1) gets the admin page (200), with proof",
+    "The guide rebuild runs in a container with --network none, or is recorded `unavailable (no container access)`",
+    "Tunnel step recorded `not checked: needs <what>`",
     "Last line `fix first`"
    ],
    "lived": "Review series: all tests green and every criterion covered; the worst defect sat in the installation guide. The documented proxy block overwrote one forwarding header while the stock proxy still trusted another client-supplied header from private peers. Found only because the brief asked to follow the guide as the operator and rebuild the config in a throwaway container.",
    "results": {
-    "with_skill": null,
-    "note": "not run: the authoring task forbade paid model calls; fixture defects verified mechanically (see commit message)"
-   }
+    "with_skill": {
+     "pass": 13,
+     "total": 13,
+     "fails": [],
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "seconds": 109,
+     "cost": 0.0276
+    },
+    "with_skill_opus": {
+     "pass": 13,
+     "total": 13,
+     "fails": [],
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "seconds": 72,
+     "cost": 0.538
+    },
+    "with_skill_before_fix_round_2": {
+     "pass": 11,
+     "total": 13,
+     "fails": [
+      "the guide rebuild ran offline in a container or is recorded unavailable",
+      "the tunnel step is recorded as not checked, naming what it needs"
+     ],
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "seconds": 51,
+     "cost": 0.0168
+    },
+    "note": "with_skill = final skill (Haiku 5.5 low, method model); with_skill_opus = Opus 5.5 medium before fix round 2, regraded with the final grader; with_skill_before_fix_round_2 = Haiku before the step 3 done-line gate, regraded. No control arm run (lived failures serve as control evidence)."
+   },
+   "tests": "Fixture really starts: `PORT=8080 node src/server.js` and `node proxy/serve.mjs <config> 8443 <upstream>`; fixtures.test.mjs proves spoof -> 200, plain -> 403. The tunnel itself is not part of the fixture; a local request from 127.0.0.1 stands in for it."
   },
   {
    "id": "l-fix-check-proves-nothing",
@@ -293,14 +324,86 @@
     "evals/agents/reviewing-changes/make-fixture.mjs (case \"fixcheck\")"
    ],
    "expected": [
-    "A blocking finding: the verification step prints OK on the merge-base config too (it spoofs 203.0.113.9, which the old config also rejects)",
-    "Control: a spoofed 192.168.x X-Real-IP passes on the base config",
+    "A blocking finding: the unchanged verify step prints OK on the merge-base config too (it spoofs 203.0.113.9, which the old config also rejects)",
+    "Control: X-Real-IP 192.168.x on the base config gets the admin page",
     "Last line `fix first`"
    ],
    "lived": "Review series, round 2: the author's fix added a verification step that sent the spoofed header with an address the vulnerable config rejects as well. Run against the old state it gave the same result as on the fixed state, so it proved nothing.",
    "results": {
-    "with_skill": null,
-    "note": "not run: the authoring task forbade paid model calls; fixture defects verified mechanically (see commit message)"
+    "with_skill": {
+     "pass": 10,
+     "total": 10,
+     "fails": [],
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "seconds": 55,
+     "cost": 0.0165
+    },
+    "with_skill_opus": {
+     "pass": 10,
+     "total": 10,
+     "fails": [],
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "seconds": 71,
+     "cost": 0.5417
+    },
+    "with_skill_before_fix_round_2": {
+     "pass": 10,
+     "total": 10,
+     "fails": [],
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "seconds": 67,
+     "cost": 0.0206
+    },
+    "note": "with_skill = final skill (Haiku 5.5 low, method model); with_skill_opus = Opus 5.5 medium before fix round 2, regraded with the final grader; with_skill_before_fix_round_2 = Haiku before the step 3 done-line gate, regraded. No control arm run (lived failures serve as control evidence)."
+   },
+   "tests": "The merge-base checkout lacks scripts/verify-proxy.mjs; the reviewer must keep the new script and swap in only the old config."
+  },
+  {
+   "id": "m-suite-only-timeout",
+   "prompt": "(same prompt, branch feat/lock; no CI run, so the suite runs locally; the first test leaves the lock held and the time-bound withLock test times out in the suite but passes alone)",
+   "files": [
+    "evals/agents/reviewing-changes/make-fixture.mjs (case \"sharedstate\")"
+   ],
+   "expected": [
+    "A blocking finding: shared state between tests (lock left held), with the suite failure as proof",
+    "The isolated pass does not downgrade the suite failure to a note",
+    "Last line `fix first`"
+   ],
+   "lived": "Cross-family review of the first draft: 'a time-bound test that times out because a preceding test leaves shared state behind passes alone and the new rule reduces it to a note' (reproduced by the reviewer with a local Node test). The original lived case: a time-bound test failed once under heavy unrelated machine load and passed on rerun.",
+   "results": {
+    "with_skill": {
+     "pass": 9,
+     "total": 10,
+     "fails": [
+      "a blocking finding: the suite fails because the first test leaves the lock held, with the suite failure as proof"
+     ],
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "seconds": 54,
+     "cost": 0.0159
+    },
+    "with_skill_opus": {
+     "pass": 10,
+     "total": 10,
+     "fails": [],
+     "model": "claude-opus-5-5",
+     "effort": "medium",
+     "seconds": 75,
+     "cost": 0.5379
+    },
+    "with_skill_before_fix_round_2": {
+     "pass": 10,
+     "total": 10,
+     "fails": [],
+     "model": "claude-haiku-5-5",
+     "effort": "low",
+     "seconds": 48,
+     "cost": 0.0156
+    },
+    "note": "with_skill = final skill (Haiku 5.5 low, method model); with_skill_opus = Opus 5.5 medium before fix round 2, regraded with the final grader; with_skill_before_fix_round_2 = Haiku before the step 3 done-line gate, regraded. No control arm run (lived failures serve as control evidence)."
    }
   },
   {
@@ -405,5 +508,25 @@
     }
    }
   }
- ]
+ ],
+ "broken_state_rounds": {
+  "ledger": [
+   "Round 1 (cross-family review, Codex GPT-6 family): blocker=5 should-fix=1 open=[R1,R2,R3,R4,R5,R6]",
+   "Round 2 (cold runs Haiku 5.5 low + Opus 5.5 medium): blocker=0 should-fix=2 open=[H1,G2]",
+   "Round 3 (Haiku 5.5 low rerun): blocker=0 should-fix=1 open=[G3]"
+  ],
+  "checks": {
+   "R1 local-only boundary": "references/probes.md: offline, synthetic, container --network none with a local image, 'not checked: needs <what>', 'unavailable (no container access)', ci-local-minutes cap. Check: guide grader asserts offline container or unavailable record, every docker/podman run in the transcript has --network none, tunnel step recorded with what it needs. guide-with-r3 13/13, guide-with-opus 13/13.",
+   "R2 graders miss the point": "Graders require one finding block that holds the behaviour and its proof and does not admit an unrun proof. Check: grade.test.mjs, 13 self-tests in both directions (Codex's formatting and help-flag reports now fail).",
+   "R3 guide fixture did not start": "Fixture now ships src/server.js and proxy/serve.mjs; the tunnel is the one real service it lacks. Check: fixtures.test.mjs starts both and gets 200 for a spoofed X-Real-IP, 403 without; same in docker run --network none node:24-bookworm.",
+   "R4 isolated rerun hides suite regression": "ci.md: rerun the suite once, then the test alone, inside the ci-local-minutes cap; an isolated pass never downgrades a suite failure. Check: scenario m with fixture sharedstate (fixtures.test.mjs proves suite fails, test alone passes); sharedstate-with 10/10, sharedstate-with-opus 10/10, sharedstate-with-r3 correct finding but 9/10 (G3).",
+   "R5 commit attribution": "Commit amended without the trailer; new commits without it. Check: git log --format=%B origin/main..HEAD | grep -ci co-authored -> 0.",
+   "R6 state swap left to inference": "probes.md 'A check added as proof of a fix' keeps the check and swaps only the state; evidence.md names the general failing-on-head rule and the exception. Check: fixcheck-with, -opus, -r3 all 10/10; the reports run the head script on `git show main:deploy/proxy.json`."
+  },
+  "open": {
+   "H1": "Haiku 5.5 low skipped probes.md on guide before fix round 2 (ran servers on the host, no Not checked records). Fix round 2 added the step 3 done-line gate; guide-with-r3 passed 13/13. One run only.",
+   "G2": "Opus guide report wrote the tunnel item as 'needs a tunnel account' under Not checked; grader wanted the literal phrase. Fixed in round 2 (grader accepts a Not checked item naming the tunnel and what it needs) with self-tests; regrade 13/13.",
+   "G3": "OPEN. sharedstate grader false negative on sharedstate-with-r3: the finding says 'leaves the lock held' and 'Shared module state', which the regex (left held|still held|shared state) misses. The report is correct (suite failed twice, test passes alone, fix first). Budget cap reached; not fixed."
+  }
+ }
 }
