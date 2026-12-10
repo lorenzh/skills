@@ -31,6 +31,7 @@ A proof is a command or test that fails on the reviewed code. For a missing feat
 - Deterministic: no network, no clock dependence, no model.
 - It calls the real code. It does not mock the defect away and does not edit the code under test.
 - Blocking levels need a control: a neighbouring path that works, shown in the same proof line.
+- For a check the change adds as proof of a fix, the proof is that check passing on the broken state, with its sha. The control is a probe that shows the broken state is still broken.
 - Keep proof scripts untracked or outside the repo. Delete them after the review.
 - If a candidate has no proof under these rules, drop it and count it. Do not weaken the rule to keep it.
 - A fix for a blocking finding ships the test that failed on the old code.

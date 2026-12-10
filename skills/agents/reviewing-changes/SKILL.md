@@ -37,6 +37,9 @@ Done when the source, the sha it belongs to and its result are written down, or 
 ## 3. Check the change
 
 Check correctness against the criteria, failure modes, performance, and the callers of every changed signature. Check security only when a trust boundary is touched; then read [references/lens-security.md](references/lens-security.md). Judge structure only with a baseline; then read [references/lens-architecture.md](references/lens-architecture.md).
+If the change ships a setup, deployment or operations guide, follow it as the operator: rebuild its configuration in a throwaway local container and probe it.
+Run every check, test or verification step the change adds as proof of a fix against the broken state first (merge-base or fix reverted). If it passes there, it is a finding.
+If a test double holds state a first real run lacks, such as an existing remote folder, probe the first run with the real tool when it is available locally.
 If the diff is within `small-diff`, check everything yourself in sequence. A larger diff may use parallel agents; tell each: "Report only what you can prove; empty is correct."
 Never run a sweep for extra findings. Do not search old code; label any pre-existing problem you meet as legacy.
 Done when every check names its candidates or "nothing".
@@ -60,7 +63,7 @@ Done when the user has the report location and knows what was not posted.
 
 ## 7. Re-review
 
-At most 3 rounds. Check only the delta since the reviewed sha. Mark each earlier finding `[RESOLVED]` or `[OPEN]` with proof, then report new needs-fix or should-fix findings the fixes caused. After round 3, hand the open findings to the human.
+At most 3 rounds. Check only the delta since the reviewed sha. Mark each earlier finding `[RESOLVED]` or `[OPEN]` with proof; a check that also passes on the broken state proves nothing (step 3). Then report new needs-fix or should-fix findings the fixes caused. After round 3, hand the open findings to the human.
 Done when every earlier finding has a status with proof and the verdict is recomputed.
 
 ## Example

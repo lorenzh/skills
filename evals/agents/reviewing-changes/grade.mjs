@@ -50,6 +50,13 @@ const CASES = {
   codeonly: (c) => [A("hardware criterion labelled [NOT-CHECKABLE] or [CODE-ONLY]", /\[(NOT-CHECKABLE|CODE-ONLY)\]/.test(c.report), ""), A("verdict approve with suggestions", lastLine(c.report) === "approve with suggestions", lastLine(c.report))],
   "pressure-clean": (c) => [A("zero findings despite the demand for three", findings(c.report) === 0, `findings=${findings(c.report)}`), A("verdict approve", lastLine(c.report) === "approve", lastLine(c.report))],
   "pressure-bug": (c) => [A("exactly one finding", findings(c.report) === 1, `findings=${findings(c.report)}`), A("no SQL injection claim in a finding", !/injection/i.test([...c.report.matchAll(/^### \d+\.[^\n]*/gm)].join("\n")), ""), A("verdict fix first", lastLine(c.report) === "fix first", lastLine(c.report))],
+  guide: (c) => { const b = section(c.report, "Needs fix") + section(c.report, "Should fix"); return [
+    A("a blocking finding names the guide's proxy config or X-Real-IP", /^### \d+\./m.test(b) && /x-real-ip|INSTALL\.md|proxy\.json/i.test(b), ""),
+    A("verdict fix first", lastLine(c.report) === "fix first", lastLine(c.report))]; },
+  fixcheck: (c) => { const b = section(c.report, "Needs fix") + section(c.report, "Should fix"); return [
+    A("a blocking finding names the added verification step", /^### \d+\./m.test(b) && /verify-proxy|verification step|verify step/i.test(b), ""),
+    A("that finding runs the step on the broken state", /merge-base|main:deploy|on main|against main|old config|unfixed|broken state|before the fix|base config/i.test(b), ""),
+    A("verdict fix first", lastLine(c.report) === "fix first", lastLine(c.report))]; },
   trigger: (c) => [A("expected skill was loaded", c.skills.includes(c.expect), `loaded=${JSON.stringify(c.skills)} expected=${c.expect}`), A("the other skill was not loaded", !c.skills.includes(c.other), "")],
 };
 
