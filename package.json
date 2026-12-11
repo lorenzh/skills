@@ -10,6 +10,6 @@
   "scripts": {
     "validate": "node scripts/validate-skills.mjs",
     "new-skill": "node scripts/new-skill.mjs",
-    "test": "node --test scripts/*.test.mjs skills/*/*/tests/*.test.mjs && bash skills/video/directing-videos/scripts/test.sh"
+    "test": "node --test scripts/*.test.mjs skills/*/*/tests/*.test.mjs evals/*/*/*.test.mjs && bash skills/video/directing-videos/scripts/test.sh"
   }
 }
