@@ -7,20 +7,21 @@ The first agreement round includes the issue texts again; later rounds may refer
 Round <N>. Version <V> of the merged contracts. Changes since v<V-1>:
 - <section>: <what changed> (<model whose objection or wording it takes>)
 
-<Closed points, from the third round on:> Sections <list> are agreed by all models and closed. <Points decided by majority:> <point> was decided <k> to <m> and stays; object to it only with a concrete failure, not a preference.
+<From the second round on:> Sections <list> are agreed and frozen; do not object to them. <Decided by the lead:> <point>: <decision>, <reason>. It stays; object to it only with a concrete failure.
 
 Answer with exactly one of:
 - "AGREE" — you can implement every section as written and no contract between issues is broken.
-- "OBJECT" followed by at most <5> points <on the changed parts only>. Each point: section, why it breaks an implementation or a consumer (not taste), exact replacement wording, file:line on origin/main.
+- "OBJECT" followed by at most <5> points on changed text only. Each point: section, how the text as written breaks an implementation or a consuming issue, exact replacement wording, file:line on origin/main.
+- Put preferences and clarifications under "Notes" (at most 3 lines); they do not count as objections.
 
 Read-only. Check against origin/main with `git show origin/main:<path>` in <repo paths> (origin/main <repo> <sha>, …). At most <400> words. First line: the model that is answering.
 
 # Contracts for <milestone> (v<V>)
-<full current draft in rounds 2 and the final confirmation; from round 3 only the changed clauses with their section names>
+<round 2: only the changed clauses with their section names; the session still has the full v1 from round 1. A fresh session gets the full draft.>
 
 <first agreement round only:>
 # Issue texts
 <full issue texts and comments>
 ~~~
 
-Narrow each later round: fewer allowed points and a lower word cap. A real run used 5 points and 400 words in its first agreement round, and 1 point and 100 words in its last.
+Narrow each later round: fewer allowed points and a lower word cap. A real run used 5 points and 400 words in its first agreement round, and 1 point and 100 words in its last. Send later rounds as follow-ups in each model's own conversation when the dispatch tool allows it.
