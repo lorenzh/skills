@@ -39,7 +39,7 @@ No build and no dependencies — the deliverables are the skill folders.
 | `terminal` | Terminal app control, captures and recordings |
 | `shipping` | Releases, CI waits and landing pull requests |
 | `audio` | Voice cloning and speech generation |
-| `video` | Video planning, scripting, pacing, coverage checks and editing |
+| `video` | Video planning, scripting, pacing, coverage checks, editing and illustrations |
 
 ## Skills
 
@@ -59,6 +59,7 @@ No build and no dependencies — the deliverables are the skill folders.
 | [driving-terminal-apps](skills/terminal/driving-terminal-apps/SKILL.md) | `terminal` |
 | [directing-videos](skills/video/directing-videos/SKILL.md) | `video` |
 | [editing-videos](skills/video/editing-videos/SKILL.md) | `video` |
+| [generating-illustrations](skills/video/generating-illustrations/SKILL.md) | `video` |
 | [suggesting-skills](skills/agents/suggesting-skills/SKILL.md) | `agents` |
 | [orchestrating-agents](skills/agents/orchestrating-agents/SKILL.md) | `agents` |
 | [preparing-issue-pipelines](skills/agents/preparing-issue-pipelines/SKILL.md) | `agents` |
