@@ -49,7 +49,7 @@ Done when the settings lines are printed, `issues/` holds every issue, and `orde
 
 Fill [templates/analysis-brief.md.tmpl](templates/analysis-brief.md.tmpl) as `round1.md`. List one contract per dependent pair: shared fields, formats, flags, defaults, owner and consumers.
 Send `round1.md` to every `draft-models` model in parallel; save each answer as `round1-<model>.md`.
-The orchestrator, a strong model, merges the answers into `contracts.v1.md`. It checks each claim it adopts against `origin/main` and decides every open question with a one-line reason, so the rounds start from few open points. Use with [templates/contracts-draft.md.tmpl](templates/contracts-draft.md.tmpl). Every contract names the one issue that owns it.
+The orchestrator, a strong model, merges the answers into `contracts.v1.md`. It checks each claim it adopts against `origin/main` and decides every open question with a one-line reason, so the rounds start from few open points. Use [templates/contracts-draft.md.tmpl](templates/contracts-draft.md.tmpl). Every contract names the one issue that owns it.
 Done when `contracts.v1.md` has an owner per contract, an "Already in the code" list, per-issue decisions and an order line.
 
 ## 3. Run agreement rounds
