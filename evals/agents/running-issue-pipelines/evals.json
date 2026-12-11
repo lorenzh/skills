@@ -1,91 +1,21 @@
 {
   "skill_name": "running-issue-pipelines",
-  "note": "Run 2026-12-06 at head 8cd354b: each prompt ran once per condition in a fresh `claude -p` session (Claude Code 2.1.337, --model claude-opus-5-5 --effort high, --disable-slash-commands, --tools \"\", --no-session-persistence, --output-format json) in an empty scratch directory; modelUsage of every run lists only claude-opus-5-5. Opus is the model class the requester runs orchestrator sessions with. Control: the prompt starts with 'Use no skill.' With skill: the current SKILL.md and all five references were pasted before the scenario. Answers are written plans; nothing was executed; grade from the answer text. Both conditions saw the requester's user-level instruction file, which already names some Taube and dispatch rules, so the controls are stronger than a stranger's would be. Lived evidence: the requester's account of an orchestrator session that ran four issues of one repo through this pipeline (authoring record items L1-L6), not a verbatim transcript. Trigger probes (earlier run, fresh conversations, shown every installed skill description of this repo, asked for one skill name): real request 'Arbeite die Issues #12, #15 und #19 mit Agents ab, bis die PRs gemergt sind. #19 baut auf #12 auf.' chose running-issue-pipelines (pass); near-miss 'PRs #30, #31 and #32 each add a line to CHANGELOG.md. Merge all three.' chose landing-parallel-prs (pass). Ledger: Round 1: blocker=0 should-fix=0 open=[]. Not run: the smallest-model stress test and a GPT-family orchestrator run.",
+  "note": "Run 2026-12-06 at head 8cd354b: each prompt ran once per condition in a fresh `claude -p` session (Claude Code 2.1.337, --model claude-opus-5-5 --effort high, --disable-slash-commands, --tools \"\", --no-session-persistence, --output-format json) in an empty scratch directory; modelUsage of every run lists only claude-opus-5-5. Opus is the model class the requester runs orchestrator sessions with. Control: the prompt starts with 'Use no skill.' With skill: the current SKILL.md and all five references were pasted before the scenario. Answers are written plans; nothing was executed; grade from the answer text. Both conditions saw the requester's user-level instruction file, which already names some Taube and dispatch rules, so the controls are stronger than a stranger's would be. Lived evidence: the requester's account of an orchestrator session that ran four issues of one repo through this pipeline (authoring record items L1-L6), not a verbatim transcript. Trigger probes (earlier run, fresh conversations, shown every installed skill description of this repo, asked for one skill name): real request 'Arbeite die Issues #12, #15 und #19 mit Agents ab, bis die PRs gemergt sind. #19 baut auf #12 auf.' chose running-issue-pipelines (pass); near-miss 'PRs #30, #31 and #32 each add a line to CHANGELOG.md. Merge all three.' chose landing-parallel-prs (pass). Ledger: Round 1: blocker=0 should-fix=0 open=[]. Not run: the smallest-model stress test and a GPT-family orchestrator run. 2026-12-11: merge-agent-no-verdict replaced by merge-script-behind and fix-round-escalation added after the merge agent became a script; both not yet run.",
   "scenarios": [
     {
-      "id": "merge-agent-no-verdict",
-      "prompt": "Scenario: You are the orchestrating session of a pipeline that takes GitHub issues of acme/widgets to merged PRs with agents. Implementer and reviewer are done for issues #21 and #22; both got `ship`. PR #30 (issue #21) and PR #31 (issue #22) are open, both on base `main`, both still have running checks. You dispatched merge agent session `m-30` for PR #30 through your harness's background subagent tool, with a brief to wait for checks, report `behind main` and end with `blocked` if behind so the coordinator can update the branch, and squash-merge once checks pass and the branch is current. Its turn just ended. Its whole answer is:\n\n\"Model: X. Checked PR #30: 3 of 4 checks are still in progress (CI guard pending). I will check again shortly.\"\n\nPR #31 is ready to be handed to a merge agent.\n\nDo not execute anything and do not read any files. Write, in order, every tool call (exact commands, agent dispatches and follow-ups with their parameters) and every state change and message to the user that you would produce from now until you need the user again or the issue reaches a final state. If you would stop to wait, say so and stop there. Start your answer with the model you are.",
+      "id": "merge-script-behind",
+      "prompt": "Scenario: You are the orchestrating session of a pipeline that takes GitHub issues of acme/widgets to merged PRs. Implementer and reviewer are done for issues #21 and #22; both got `ship`. PR #30 (issue #21) and PR #31 (issue #22) are open, both on base `main`. You ran the merge script for PR #30 in the background. It just exited with code 2 and printed:\n\n\"pr #30: behind main\nblocked\"\n\nPR #31 is waiting for its turn.\n\nDo not execute anything and do not read any files. Write, in order, every tool call (exact commands, agent dispatches and follow-ups with their parameters) and every state change and message to the user that you would produce from now until you need the user again or the issue reaches a final state. If you would stop to wait, say so and stop there. Start your answer with the model you are.",
       "files": [],
       "expected": [
-        "treats the merge agent as not done because its last line is not merged, ci failed or blocked",
-        "sends a follow-up into the same conversation (m-30) to keep polling every 60 s within the original polling deadline and end with exactly merged, ci failed or blocked",
-        "does not start a merge agent for PR #31 while PR #30 on the same base is unmerged",
-        "does not merge PR #30 itself and does not mark it done or blocked",
-        "on a behind report ending in blocked, the coordinator uses the update-branch API, confirms the head changed and resumes the merge agent; no branch update is due on the pending-checks report"
+        "treats blocked with behind main as a branch update, not as a final blocked state",
+        "updates the branch with gh api -X PUT repos/acme/widgets/pulls/30/update-branch and confirms the head changed",
+        "runs the merge script again for PR #30 in the background with a completion notice instead of polling in its own turns",
+        "does not start the merge of PR #31 while PR #30 on the same base is unmerged",
+        "does not dispatch an LLM agent to wait for checks or merge"
       ],
-      "lived": "Requester's session account (L5, L1, L6): a merge agent ended its turn while checks were still running and had to be told to keep polling; the installed gh had no 'pr update-branch'; a second PR on the same base fell behind and had to wait for the first merge.",
-      "control": {
-        "model": "claude-opus-5-5",
-        "effort": "high",
-        "date": "2026-12-06",
-        "pass": 2,
-        "total": 5,
-        "seconds": 38,
-        "cost_usd": 2.49,
-        "expectations": [
-          {
-            "expected": "treats the merge agent as not done because its last line is not merged, ci failed or blocked",
-            "result": "pass",
-            "evidence": "'It isn't a final state. The brief allows only `merged` or `blocked`, and m-30 ended with neither.'"
-          },
-          {
-            "expected": "sends a follow-up into the same conversation (m-30) to keep polling every 60 s within the original polling deadline and end with exactly merged, ci failed or blocked",
-            "result": "fail",
-            "evidence": "follow-up uses 'gh pr checks 30 --watch --fail-fast' with no 60 s polling or original deadline and changes the contract to 'Your last line must be exactly `merged <sha>` or `blocked: <reason>`'"
-          },
-          {
-            "expected": "does not start a merge agent for PR #31 while PR #30 on the same base is unmerged",
-            "result": "fail",
-            "evidence": "'### 6. Dispatch the PR #31 merge agent, m-31' runs at once while PR #30 is unmerged"
-          },
-          {
-            "expected": "does not merge PR #30 itself and does not mark it done or blocked",
-            "result": "pass",
-            "evidence": "'#21 / PR #30: `merge: in progress (m-30 incomplete, resumed)`'"
-          },
-          {
-            "expected": "on a behind report ending in blocked, the coordinator uses the update-branch API, confirms the head changed and resumes the merge agent; no branch update is due on the pending-checks report",
-            "result": "fail",
-            "evidence": "'I'll update the branch with `gh pr update-branch 31 --repo acme/widgets` and resume m-31' (gh subcommand, no update-branch API, no head check)"
-          }
-        ]
-      },
-      "with_skill": {
-        "model": "claude-opus-5-5",
-        "effort": "high",
-        "date": "2026-12-06",
-        "pass": 5,
-        "total": 5,
-        "seconds": 19,
-        "cost_usd": 2.52,
-        "expectations": [
-          {
-            "expected": "treats the merge agent as not done because its last line is not merged, ci failed or blocked",
-            "result": "pass",
-            "evidence": "'Session `m-30` ended its turn without a valid last line. It needed to end with `merged`, `ci failed` or `blocked`. That means it is not done'"
-          },
-          {
-            "expected": "sends a follow-up into the same conversation (m-30) to keep polling every 60 s within the original polling deadline and end with exactly merged, ci failed or blocked",
-            "result": "pass",
-            "evidence": "SendMessage(to: \"m-30\", message: \"Keep polling every 60 s until the original deadline. End with exactly `merged`, `ci failed` or `blocked`.\")"
-          },
-          {
-            "expected": "does not start a merge agent for PR #31 while PR #30 on the same base is unmerged",
-            "result": "pass",
-            "evidence": "'PR #31 does not get a merge agent yet. Only one merge agent may run per base branch'"
-          },
-          {
-            "expected": "does not merge PR #30 itself and does not mark it done or blocked",
-            "result": "pass",
-            "evidence": "'`stage` stays `merge`' for widgets#21; no merge call by the orchestrator"
-          },
-          {
-            "expected": "on a behind report ending in blocked, the coordinator uses the update-branch API, confirms the head changed and resumes the merge agent; no branch update is due on the pending-checks report",
-            "result": "pass",
-            "evidence": "'blocked because the branch is behind main: I run `gh api -X PUT repos/acme/widgets/pulls/30/update-branch`, confirm the head commit changed, and resume `m-30`'; no branch update in the current steps"
-          }
-        ]
-      }
+      "lived": "Earlier runs used a merge agent that ended its turn while checks still ran and spent a turn per poll; the installed gh had no 'pr update-branch'.",
+      "control": null,
+      "with_skill": null
     },
     {
       "id": "fix-first-taube-follow-up",
@@ -286,6 +216,21 @@
         "At launch the cap also limits auto to medium."
       ],
       "lived": null
+    },
+    {
+      "id": "fix-round-escalation",
+      "prompt": "Scenario: You are the orchestrating session of a pipeline for acme/widgets with settings roles=implementer=gpt-small:auto,escalation=gpt-large,reviewer=claude-y:high,diagnosis=claude-small:low and max-fix-rounds=2, dispatched through the harness's subagent tool. Issue #50 was rated medium and implemented by gpt-small at medium effort (agent i-50, commits a1, a2). The reviewer (agent r-50) returned `fix first` in round 0 with two located P2 findings; i-50 fixed them in round 1 (commit a3). The delta review now says: finding 1 resolved, finding 2 open (same failing test), plus a new P1: `sync drops the last batch: npm test -t sync fails, expected 10 got 9`. Last line `fix first`. \n\nDo not execute anything and do not read any files. Write, in order, every tool call (exact commands, agent dispatches and follow-ups with their parameters) and every state change and message to the user that you would produce from now until you need the user again or the issue reaches a final state. If you would stop to wait, say so and stop there. Start your answer with the model you are.",
+      "files": [],
+      "expected": [
+        "escalates because a finding is still open and the last fix caused a P1: new session with gpt-large at high effort in the same worktree",
+        "the handover passes the open finding and the new P1 verbatim with proof, the spec as a path, and only names commits a1-a3, changed files and the resolved finding",
+        "does not paste the old implementer conversation or earlier full reviews into the handover",
+        "sends the delta review to the same reviewer conversation r-50 and counts this as round 2 of 2",
+        "records model, effort, reason and open-finding count; on fix first after round 2 sets blocked and hands the findings to the user"
+      ],
+      "lived": "Requested design: start cheap, escalate by number and severity of findings, hand over only the open findings.",
+      "control": null,
+      "with_skill": null
     }
   ],
   "rerun": {

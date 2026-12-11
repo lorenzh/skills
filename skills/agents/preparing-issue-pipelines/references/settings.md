@@ -23,7 +23,8 @@ When dispatching a subagent, include the resolved settings in its task text.
 
 - `models`: take model names from a live list of the runtime (the CLI's model list, or a short test call per candidate), never from memory. Three families give more coverage than two; two is the minimum.
 - `dispatch`: a dispatch CLI must start a fresh session per call, so steps 4 and 5 can be blind. Record the model each run really used.
-- `max-rounds`: counts the rounds after the first analysis. One real milestone of 14 issues needed 6 of them (7 rounds in total).
+- `draft-models`: `same` uses `models` for steps 2–3 too. Economical drafts are safe because the strong models review the result blind in steps 4–5; if those steps find many defects, raise `draft-models`.
+- `max-rounds`: counts the rounds after the first analysis. Real runs without freezing and early stop needed 6 to 12 rounds; past 4, the user decides faster than more rounds.
 - `review-rounds`: counts rechecks after the first blind review, and separately after the first feasibility check.
 - `comment-headings`: `<milestone>` expands to the milestone title.
 
@@ -32,7 +33,8 @@ Example for a project instruction file:
 ```markdown
 ## Skill settings
 - preparing-issue-pipelines.models: `<claude-model>:high,<gpt-model>:high,<third-model>:high`
-- preparing-issue-pipelines.max-rounds: 10
+- preparing-issue-pipelines.draft-models: `<small-claude-model>:medium,<small-gpt-model>:medium`
+- preparing-issue-pipelines.max-rounds: 4
 ```
 
 Done when each setting's line is printed.
