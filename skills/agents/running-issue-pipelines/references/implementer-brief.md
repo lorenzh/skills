@@ -37,3 +37,27 @@ Fix each one with a new commit and a test that fails on the old code. Do not ame
 Run <build command>, <check command> and <test command> again.
 Report in at most 120 words: the new commit SHAs, the test per finding and the command results.
 ```
+
+## Handover to a stronger model
+
+Use this when step 4 escalates. Start a new session with the `escalation` model at high effort in the same worktree. Pass only what it must work on in full; name the rest.
+
+```markdown
+First line of your answer: name the model that is actually answering.
+
+# Finish <owner>/<repo>#<n> in worktree <worktree>
+
+Work only in <worktree> on branch `<branch>`. Another agent implemented this issue; the review still finds defects. The specification is <spec file>; decision comments win over the body.
+
+Fix these open Needs-fix findings (with their proof):
+<each open finding, verbatim from the review>
+
+Already done and reviewed, do not change unless a finding needs it:
+- Commits: <SHAs with subjects>
+- Files: <changed files>
+- Resolved findings: <one line each>
+
+Read code only where a finding needs it. Each fix gets a new commit and a test that fails on the old code; no amend, no rebase, no push.
+Run <build command>, <check command> and <test command>.
+Report in at most 150 words: new commit SHAs, the test per finding and the command results.
+```

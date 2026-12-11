@@ -14,7 +14,7 @@ Inputs: the worktree <worktree> on branch `<branch>`; the specification <spec fi
 Do:
 1. Run `git -C <worktree> diff origin/<base>...HEAD`. Read surrounding code only where a hunk needs it to judge; do not read whole unchanged files.
 2. Check every acceptance criterion and every rule of the contract this issue owns against the code and the tests. Check that nothing assigned to another issue was implemented.
-3. Runtime verification (required): run <build command>, <check command> and <test command> in the worktree, plus the tests of this change. Where the change has CLI or UI behaviour, run it from the worktree build against a local fixture and show the output. Never touch production or shared systems.
+3. Runtime verification (required): run <build command> and the tests this change adds or touches. The implementer ran the full suite and CI runs it again before the merge. Where the change has CLI or UI behaviour, run it from the worktree build against a local fixture and show the output. Never touch production or shared systems.
 4. Check the repo rules from its instruction files: <for example no version or changelog edits, docs updated, conventional commit, no AI attribution>.
 
 Group findings:
