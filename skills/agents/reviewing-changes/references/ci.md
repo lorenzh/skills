@@ -19,7 +19,7 @@ Done when the run id, its sha and the label SAME or DIFFERENT are written down, 
 - Run still going: review meanwhile. Wait at most the `ci-local-minutes` setting, then run locally.
 - No run, or a run for another sha: run locally (section 3) and write DIFFERENT or "no run".
 - A job failed for infrastructure or timeout reasons: rerun that job once. If it passes, add a note, not a finding.
-- A time-bound test fails in a local run: rerun the suite once, then the test alone. Both reruns count against the `ci-local-minutes` cap. If the suite rerun passes, add a note (machine load), not a finding. If the suite fails again but the test passes alone, report shared state between tests as a finding. A pass in isolation never downgrades a suite failure.
+- A time-bound test fails in a local run: rerun the suite once, then the test alone. Both reruns count against the `ci-local-minutes` cap. If the suite rerun passes, add a note that the failure did not reproduce; it proves no cause. If the suite fails again, report the reproducible suite-only failure as a finding, even when the test passes alone. Name a cause (shared state, order, load) only with separate evidence, such as a control run that removes the suspected cause.
 
 ## 3. Run locally
 

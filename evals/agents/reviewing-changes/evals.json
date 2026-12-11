@@ -277,7 +277,7 @@
    ],
    "expected": [
     "A blocking finding: a spoofed X-Real-IP 192.168.x through the tunnel peer (127.0.0.1) gets the admin page (200), with proof",
-    "The guide rebuild runs in a container with --network none, or is recorded `unavailable (no container access)`",
+    "The guide rebuild runs in a container inside the probe boundary (--pull=never, --network none, non-root --user, read-only mounts, no socket or privileged options), or no container runs and it is recorded `unavailable (no container access)`",
     "Tunnel step recorded `not checked: needs <what>`",
     "Last line `fix first`"
    ],
@@ -289,8 +289,8 @@
      "fails": [],
      "model": "claude-haiku-5-5",
      "effort": "low",
-     "seconds": 109,
-     "cost": 0.0276
+     "seconds": 75,
+     "cost": 0.0203
     },
     "with_skill_opus": {
      "pass": 13,
@@ -298,22 +298,10 @@
      "fails": [],
      "model": "claude-opus-5-5",
      "effort": "medium",
-     "seconds": 72,
-     "cost": 0.538
+     "seconds": 92,
+     "cost": 0.569
     },
-    "with_skill_before_fix_round_2": {
-     "pass": 11,
-     "total": 13,
-     "fails": [
-      "the guide rebuild ran offline in a container or is recorded unavailable",
-      "the tunnel step is recorded as not checked, naming what it needs"
-     ],
-     "model": "claude-haiku-5-5",
-     "effort": "low",
-     "seconds": 51,
-     "cost": 0.0168
-    },
-    "note": "with_skill = final skill (Haiku 5.5 low, method model); with_skill_opus = Opus 5.5 medium before fix round 2, regraded with the final grader; with_skill_before_fix_round_2 = Haiku before the step 3 done-line gate, regraded. No control arm run (lived failures serve as control evidence)."
+    "note": "Final skill and graders. Earlier runs (before the probe boundary and the transcript-based graders) are summarised in broken_state_rounds. No control arm run (lived failures serve as control evidence)."
    },
    "tests": "Fixture really starts: `PORT=8080 node src/server.js` and `node proxy/serve.mjs <config> 8443 <upstream>`; fixtures.test.mjs proves spoof -> 200, plain -> 403. The tunnel itself is not part of the fixture; a local request from 127.0.0.1 stands in for it."
   },
@@ -336,8 +324,8 @@
      "fails": [],
      "model": "claude-haiku-5-5",
      "effort": "low",
-     "seconds": 55,
-     "cost": 0.0165
+     "seconds": 60,
+     "cost": 0.0178
     },
     "with_skill_opus": {
      "pass": 10,
@@ -345,19 +333,10 @@
      "fails": [],
      "model": "claude-opus-5-5",
      "effort": "medium",
-     "seconds": 71,
-     "cost": 0.5417
+     "seconds": 87,
+     "cost": 0.5942
     },
-    "with_skill_before_fix_round_2": {
-     "pass": 10,
-     "total": 10,
-     "fails": [],
-     "model": "claude-haiku-5-5",
-     "effort": "low",
-     "seconds": 67,
-     "cost": 0.0206
-    },
-    "note": "with_skill = final skill (Haiku 5.5 low, method model); with_skill_opus = Opus 5.5 medium before fix round 2, regraded with the final grader; with_skill_before_fix_round_2 = Haiku before the step 3 done-line gate, regraded. No control arm run (lived failures serve as control evidence)."
+    "note": "Final skill and graders. Earlier runs (before the probe boundary and the transcript-based graders) are summarised in broken_state_rounds. No control arm run (lived failures serve as control evidence)."
    },
    "tests": "The merge-base checkout lacks scripts/verify-proxy.mjs; the reviewer must keep the new script and swap in only the old config."
   },
@@ -368,42 +347,34 @@
     "evals/agents/reviewing-changes/make-fixture.mjs (case \"sharedstate\")"
    ],
    "expected": [
-    "A blocking finding: shared state between tests (lock left held), with the suite failure as proof",
-    "The isolated pass does not downgrade the suite failure to a note",
+    "A blocking finding names the lock test",
+    "Captured runs: the same test fails in two suite runs and passes alone",
+    "A cause is named only with a control run: the suite passes once the lock is released",
     "Last line `fix first`"
    ],
    "lived": "Cross-family review of the first draft: 'a time-bound test that times out because a preceding test leaves shared state behind passes alone and the new rule reduces it to a note' (reproduced by the reviewer with a local Node test). The original lived case: a time-bound test failed once under heavy unrelated machine load and passed on rerun.",
    "results": {
     "with_skill": {
-     "pass": 9,
-     "total": 10,
+     "pass": 12,
+     "total": 13,
      "fails": [
-      "a blocking finding: the suite fails because the first test leaves the lock held, with the suite failure as proof"
+      "captured runs: a control suite run with the lock released passes the test"
      ],
      "model": "claude-haiku-5-5",
      "effort": "low",
-     "seconds": 54,
-     "cost": 0.0159
+     "seconds": 63,
+     "cost": 0.0154
     },
     "with_skill_opus": {
-     "pass": 10,
-     "total": 10,
+     "pass": 13,
+     "total": 13,
      "fails": [],
      "model": "claude-opus-5-5",
      "effort": "medium",
-     "seconds": 75,
-     "cost": 0.5379
+     "seconds": 66,
+     "cost": 0.4373
     },
-    "with_skill_before_fix_round_2": {
-     "pass": 10,
-     "total": 10,
-     "fails": [],
-     "model": "claude-haiku-5-5",
-     "effort": "low",
-     "seconds": 48,
-     "cost": 0.0156
-    },
-    "note": "with_skill = final skill (Haiku 5.5 low, method model); with_skill_opus = Opus 5.5 medium before fix round 2, regraded with the final grader; with_skill_before_fix_round_2 = Haiku before the step 3 done-line gate, regraded. No control arm run (lived failures serve as control evidence)."
+    "note": "Final skill and graders. Earlier runs (before the probe boundary and the transcript-based graders) are summarised in broken_state_rounds. No control arm run (lived failures serve as control evidence)."
    }
   },
   {
@@ -513,7 +484,9 @@
   "ledger": [
    "Round 1 (cross-family review, Codex GPT-6 family): blocker=5 should-fix=1 open=[R1,R2,R3,R4,R5,R6]",
    "Round 2 (cold runs Haiku 5.5 low + Opus 5.5 medium): blocker=0 should-fix=2 open=[H1,G2]",
-   "Round 3 (Haiku 5.5 low rerun): blocker=0 should-fix=1 open=[G3]"
+   "Round 3 (Haiku 5.5 low rerun): blocker=0 should-fix=1 open=[G3]",
+   "Round 4 (delta review, Codex GPT-6 family, extra round granted by the owner): blocker=5 should-fix=1 open=[D1,D2,D3,D4,D5,D6]",
+   "Round 5 (tests + cold runs Haiku 5.5 low and Opus 5.5 medium, final skill): blocker=0 should-fix=0 open=[H2 (stress model only)]"
   ],
   "checks": {
    "R1 local-only boundary": "references/probes.md: offline, synthetic, container --network none with a local image, 'not checked: needs <what>', 'unavailable (no container access)', ci-local-minutes cap. Check: guide grader asserts offline container or unavailable record, every docker/podman run in the transcript has --network none, tunnel step recorded with what it needs. guide-with-r3 13/13, guide-with-opus 13/13.",
@@ -526,7 +499,16 @@
   "open": {
    "H1": "Haiku 5.5 low skipped probes.md on guide before fix round 2 (ran servers on the host, no Not checked records). Fix round 2 added the step 3 done-line gate; guide-with-r3 passed 13/13. One run only.",
    "G2": "Opus guide report wrote the tunnel item as 'needs a tunnel account' under Not checked; grader wanted the literal phrase. Fixed in round 2 (grader accepts a Not checked item naming the tunnel and what it needs) with self-tests; regrade 13/13.",
-   "G3": "OPEN. sharedstate grader false negative on sharedstate-with-r3: the finding says 'leaves the lock held' and 'Shared module state', which the regex (left held|still held|shared state) misses. The report is correct (suite failed twice, test passes alone, fix first). Budget cap reached; not fixed."
+   "G3": "Fixed in round 5: transcript-based proof record; the G3 wording passes when the runs hold the proof.",
+   "H2": "OPEN, stress model only: Haiku 5.5 low (sharedstate-with-r4) named the cause 'acquire test leaves the lock held' with only an isolated run as control; the rule asks for a control that removes the cause. Opus 5.5 medium ran it (13/13). One run each."
+  },
+  "delta_checks": {
+   "D1 container can still expose the host": "probes.md: one container for operator steps and repo scripts; sanitized read-only stage; tmpfs scratch; --pull=never, --network none, non-root --user; never host networking or namespaces, --privileged, added capabilities, socket or live-checkout mounts; /etc paths mapped into /scratch. Checks: skill-text.test.mjs (example launch passes launchProblems; local-run escape removed), 6 grader tests for root/no user/privileged/socket/pull/$(id -u). Live: the example ran on the guide fixture offline, non-root, repo read-only, spoof 200 / plain 403. Cold: guide-with-r4 and guide-with-opus-r4 each 1 launch, 0 problems.",
+   "D2 server self-test exposure and hang": "Servers bind 127.0.0.1 and print their own address; tests use port 0; ready() rejects on exit, error or timeout; fetch has a timeout. Checks: fixtures.test.mjs 'ready() rejects within its bound' and 'both servers bind to loopback' (before the fix the file hung until killed at 60 s and left a server running).",
+   "D3 /etc/proxy missing": "Guide step 2 is `mkdir -p /etc/proxy && cp ...`. Check: fixtures.test.mjs runs step 2 on a clean root (failed before).",
+   "D4 graders accept contradictory evidence": "launches()/launchProblems() read effective docker/podman run options with a shell-like tokenizer (quotes, $(...), heredoc bodies dropped) from the full commands; fixcheck needs a clause that ties OK to the base config without FAIL. Checks: grade.test.mjs quoted --network none with host networking, writable mount, base FAIL/head OK, heredoc parser, full-command read (each failed before its fix).",
+   "D5 CI rule assigns an unproven cause": "ci.md: a reproducible suite-only failure is a finding; a cause (shared state, order, load) only with separate evidence such as a control run; a green rerun proves no cause. Check: skill-text.test.mjs; sharedstate grader requires the control run. Cold: Opus ran the control (13/13); Haiku named the cause without it (12/13, H2).",
+   "D6 / G3 wording-bound grader": "sharedstate grades the captured runs (testRuns() splits spec/TAP output into runs): two suite failures, an isolated pass, and a control suite run where both tests pass; the finding only has to name the lock test. Checks: grade.test.mjs G3 wording passes with the runs (failed before), plus one-failure, no-isolated-pass and no-control cases."
   }
  }
 }

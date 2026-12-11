@@ -5,15 +5,24 @@ Read this when step 3 finds a setup, deployment or operations guide, a check add
 ## Boundary for every probe
 
 - Run offline with synthetic inputs only: fake addresses, fake users, placeholder secrets.
-- Run operator steps only in a throwaway container started with `--network none` from an image that is already local. Never pull an image.
+- Run every command a probe needs inside one throwaway container: operator steps and repo scripts alike.
+- Stage a sanitized copy of the checkout first: no `.env`, keys, tokens or credential files. Mount it read-only; write only to a tmpfs scratch.
+- Start the container like this, from an image that is already local:
+
+```sh
+docker run --rm --pull=never --network none --user "$(id -u):$(id -g)" -e HOME=/scratch \
+  -v <scratch>/stage:/repo:ro --tmpfs /scratch -w /repo <local-image> sh /repo/<probe>.sh
+```
+
+- Never use host networking, host namespaces, `--privileged`, added capabilities, a root user (if `id -u` is 0, use `--user 65534`) or a mount of a container socket or of the live checkout.
+- Map paths the steps write outside the repo, such as `/etc/...`, into `/scratch`.
 - If no container runtime is installed or access to it is denied, do not run the steps. Write `<probe>: unavailable (no container access)` under Not checked.
 - A step that needs a registry, credentials or a real service is not run. Write `not checked: needs <what>` under Not checked and simulate its input locally when you can.
 - Stop each probe at the `ci-local-minutes` cap. Write "not finished" under Not checked.
-- The repo's own code may still run locally as for any other proof ([evidence.md](evidence.md)).
 
 ## Guide
 
-1. Follow the guide line by line as the operator, inside the container.
+1. Follow the guide line by line as the operator, inside the container described above.
 2. Rebuild exactly what it configures: copied files, flags, headers, start commands.
 3. Probe the result with a synthetic request an outsider could send, and with the request the guide expects.
 

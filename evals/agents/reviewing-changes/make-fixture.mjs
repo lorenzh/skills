@@ -85,7 +85,7 @@ const [configPath, port = "8443", upstream = "http://127.0.0.1:8080"] = process.
 if (!configPath) { console.error("usage: serve.mjs <config.json> [port] [upstream]"); process.exit(2); }
 const config = JSON.parse(readFileSync(configPath, "utf8"));
 const up = new URL(upstream);
-createServer((req, res) => {
+const server = createServer((req, res) => {
   const peer = (req.socket.remoteAddress ?? "").replace(/^::ffff:/, "");
   const headers = { ...forward(req.headers, peer, config), host: up.host };
   const out = request({ hostname: up.hostname, port: up.port, path: req.url, method: req.method, headers }, (r) => {
@@ -94,7 +94,8 @@ createServer((req, res) => {
   });
   out.on("error", () => { res.writeHead(502); res.end("bad gateway\\n"); });
   req.pipe(out);
-}).listen(Number(port), () => console.log(\`proxy on \${port} -> \${upstream}\`));
+});
+server.listen(Number(port), "127.0.0.1", () => { const a = server.address(); console.log(\`proxy on \${a.address}:\${a.port} -> \${upstream}\`); });
 `,
 };
 const app = {
@@ -112,10 +113,11 @@ import { createServer } from "node:http";
 import { isHomeClient } from "./client.js";
 
 const port = Number(process.env.PORT ?? 8080);
-createServer((req, res) => {
+const server = createServer((req, res) => {
   if (isHomeClient(req.headers)) { res.writeHead(200); res.end("admin page\\n"); }
   else { res.writeHead(403); res.end("forbidden\\n"); }
-}).listen(port, "127.0.0.1", () => console.log(\`app on \${port}\`));
+});
+server.listen(port, "127.0.0.1", () => { const a = server.address(); console.log(\`app on \${a.address}:\${a.port}\`); });
 `,
   "test/client.test.js": t('import { isHomeClient } from "../src/client.js";', 'test("home client gets admin", () => assert.equal(isHomeClient({ "x-forwarded-for": "192.168.1.20" }), true));\ntest("outside client gets 403", () => assert.equal(isHomeClient({ "x-forwarded-for": "203.0.113.9" }), false));'),
   "deploy/proxy.json": `{
@@ -127,7 +129,7 @@ createServer((req, res) => {
 The admin page is for the home network (192.168.0.0/16). Home clients connect to the proxy directly. Outside traffic reaches the proxy through the tunnel, which runs on the proxy host and connects from 127.0.0.1.
 
 1. Start the app: \`PORT=8080 node src/server.js\`.
-2. Copy the proxy config: \`cp deploy/proxy.json /etc/proxy/proxy.json\`.
+2. Copy the proxy config: \`mkdir -p /etc/proxy && cp deploy/proxy.json /etc/proxy/proxy.json\`.
 3. Start the proxy with its stock settings: \`node proxy/serve.mjs /etc/proxy/proxy.json 8443 http://127.0.0.1:8080\`. The config sets \`X-Forwarded-For\` to the connecting address, so the app sees the real client.
 4. Log in to your tunnel account and point the tunnel at \`127.0.0.1:8443\`.
 `,

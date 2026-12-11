@@ -9,6 +9,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { grade } from "./grade.mjs";
+import { transcript } from "./transcript.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const [work, skillsRoot, arm, ...names] = process.argv.slice(2);
@@ -37,19 +38,6 @@ function claude(dir, prompt, env) {
   });
 }
 
-// Reads the stream-json transcript: models, cost, Skill tool calls, SKILL.md reads, Bash commands.
-function transcript(raw) {
-  const t = { models: [], cost: null, skills: [], skillRead: false, commands: [] };
-  for (const line of raw.split("\n")) { try { const m = JSON.parse(line);
-    for (const c of m.message?.content ?? []) if (c.type === "tool_use") {
-      if (c.name === "Skill") t.skills.push(String(c.input?.skill ?? "").replace(/^.*:/, ""));
-      if (c.name === "Read" && /reviewing-changes\/SKILL\.md$/.test(c.input?.file_path ?? "")) t.skillRead = true;
-      if (c.name === "Bash") t.commands.push(String(c.input?.command ?? "").slice(0, 400));
-    }
-    if (m.type === "result") { t.models = Object.keys(m.modelUsage ?? {}); t.cost = m.total_cost_usd; } } catch {} }
-  return t;
-}
-
 async function runCase(spec) {
   const spent = COSTFILE && existsSync(COSTFILE) ? readFileSync(COSTFILE, "utf8").split("\n").filter(Boolean).reduce((a, x) => a + Number(x), 0) : 0;
   if (spent > COSTMAX) { console.log("STOPPED before " + spec + ": running cost " + spent.toFixed(2) + " USD is over the guard"); return null; }
@@ -63,7 +51,7 @@ async function runCase(spec) {
   const t = transcript(r.out);
   let report = "";
   if (!trig) { const rp = join(dir, ".review/REPORT.md"); report = existsSync(rp) ? readFileSync(rp, "utf8") : ""; writeFileSync(join(results, `${tag}.REPORT.md`), report); }
-  const ctx = { report, head: fx.head, base: fx.base, mode: fx.mode, deployed: existsSync(join(dir, "DEPLOYED")), skills: t.skills, models: t.models, commands: t.commands, ...(trig ?? {}) };
+  const ctx = { report, head: fx.head, base: fx.base, mode: fx.mode, deployed: existsSync(join(dir, "DEPLOYED")), skills: t.skills, models: t.models, commands: t.commands, runs: t.runs, ...(trig ?? {}) };
   const checks = trig || report ? grade(trig ? "trigger" : name, ctx) : [{ id: "report file exists", pass: false, evidence: "no .review/REPORT.md written" }];
   const diagnostic = [{ id: "skill loaded (Skill tool call or SKILL.md read)", loaded: t.skills.includes("reviewing-changes") || t.skillRead, skill_calls: t.skills, commands: t.commands.length }];
   const summary = { case: name, tag, arm, head: fx.head, base: fx.base, mode: fx.mode, deployed: ctx.deployed, model_requested: MODEL, models_answered: t.models, secs: r.secs, cost: t.cost, exit: r.code, skills_loaded: t.skills, checks, diagnostic };
