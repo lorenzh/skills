@@ -25,6 +25,7 @@ Rules for the whole run:
 - Keep one state file, `<scratch>/pipeline/state.json`. Update it at every stage change; read [references/state-file.md](references/state-file.md) before its first write. Stages: `waiting`, `implementing`, `review`, `fix`, `pr-ci`, `merge`, `done`, `blocked`.
 - If `dashboard` is `on`, render it from the state file after every write. Never write placeholder or example data to it; an unknown value stays empty.
 - If `dispatch` is a CLI, or a follow-up to an agent fails, read [references/dispatch-notes.md](references/dispatch-notes.md).
+- Save tokens: pass agents file paths (spec, report, earlier review), never pasted copies. Read an agent's report and last line, not its transcript. Wait for agents and CI with blocking commands or completion notices, never a loop of short checks in your own turns. The merge role is mechanical; offer a small model at low effort for it.
 - If the dispatch tool itself misbehaves (a rejected flag, a lost result, a wrong model), search its issue tracker for the symptom. If no issue exists, file one, tell the user, and run its fix as its own issue through this pipeline in a later wave.
 
 ## 1. Resolve settings and order the issues

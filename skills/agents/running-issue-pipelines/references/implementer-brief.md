@@ -17,7 +17,7 @@ Rules (from the repo's instruction files; read them first):
 - <Repo rules that apply, for example: do not edit versions or the changelog; update user docs when behaviour changes.>
 - Commit once on branch `<branch>` with a conventional message (`type(scope): description`). <No AI attribution lines, if the repo forbids them.> Do not push and do not open a pull request.
 
-Report (at most 400 words):
+Report (at most 300 words; no code excerpts, the diff is in the commit):
 - the files you changed;
 - a table: acceptance criterion -> test that covers it;
 - the exact commands you ran, each with pass or fail;
@@ -35,5 +35,5 @@ After reassessing effort in step 4, send this into the original implementer conv
 The review found these Needs-fix findings: <findings with their proof>.
 Fix each one with a new commit and a test that fails on the old code. Do not amend or rebase.
 Run <build command>, <check command> and <test command> again.
-Report the new commit SHAs, the test per finding and the command results.
+Report in at most 120 words: the new commit SHAs, the test per finding and the command results.
 ```

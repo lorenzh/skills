@@ -39,7 +39,7 @@ Finding no blocker is a valid result. At most <1100> words.
 
 ## Recheck brief
 
-Save as `<work>/feas-recheck<N>.md`. Same file to every model.
+Save as `<work>/feas-recheck<N>.md`. Send it only to models that reported a blocker; prefer a follow-up in their own conversation. A fresh session needs the unchanged comments and the issue texts too.
 
 ~~~markdown
 Re-check after the feasibility review. <reviewers> reviewers got the same brief; <k> reported blockers. The specification was changed as follows:
@@ -53,8 +53,9 @@ Your task, read-only, against origin/main as before: check that each blocker you
 <per model: the "Blockers" section, verbatim>
 
 # Revised comments
-<all comments, revised>
+<only the comments the fixes changed; a fresh session also gets the unchanged ones>
 
+<Only if this is a fresh session:>
 # Original issue texts
 <full issue texts and comments>
 ~~~

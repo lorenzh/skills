@@ -36,7 +36,7 @@ Finding nothing is a valid result. Do not report matters of taste or naming. At 
 ## Recheck brief
 
 Save as `<work>/blind-recheck<N>.md`. Same file to every model that reported a "Needs fix"; a model that said `ready` may skip the recheck.
-A fresh session has no memory of its findings, so the brief quotes every model's findings verbatim and appends the original issue texts.
+Prefer a follow-up in the model's own conversation: it still has the issue texts and its findings. Only a fresh session needs every model's findings quoted, all comments and the original issue texts.
 
 ~~~markdown
 Re-review. <reviewers> reviewers got the same blind brief; <k> reported "Needs fix" findings. All of them were applied. Fixes applied: (1) <fix>; (2) <fix>; …
@@ -49,8 +49,9 @@ Report: "Fixed: …" (one line per own finding, or "none reported"), then "Needs
 <per model: the "Needs fix" section, verbatim>
 
 # Revised comments
-<all comments, revised>
+<only the comments the fixes changed; a fresh session also gets the unchanged ones>
 
+<Only if this is a fresh session:>
 # Original issue texts
 <full issue texts and comments>
 ~~~

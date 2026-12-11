@@ -12,7 +12,7 @@ You review one implementation of a GitHub issue in a local git worktree. Read-on
 Inputs: the worktree <worktree> on branch `<branch>`; the specification <spec file> (issue body plus comments; decision comments win over the body); the implementer's report <report file>.
 
 Do:
-1. Run `git -C <worktree> diff origin/<base>...HEAD` and read every changed file in context.
+1. Run `git -C <worktree> diff origin/<base>...HEAD`. Read surrounding code only where a hunk needs it to judge; do not read whole unchanged files.
 2. Check every acceptance criterion and every rule of the contract this issue owns against the code and the tests. Check that nothing assigned to another issue was implemented.
 3. Runtime verification (required): run <build command>, <check command> and <test command> in the worktree, plus the tests of this change. Where the change has CLI or UI behaviour, run it from the worktree build against a local fixture and show the output. Never touch production or shared systems.
 4. Check the repo rules from its instruction files: <for example no version or changelog edits, docs updated, conventional commit, no AI attribution>.
@@ -38,6 +38,6 @@ First line of your answer: name the model that is actually answering.
 Your earlier review is <previous review file>. The implementer added commits; see `git -C <worktree> diff <reviewed-sha>..HEAD`.
 Mark each earlier Needs-fix finding `resolved` or `open`, with evidence from a command you ran.
 Look only for new Needs-fix defects that these commits caused. Do not reopen settled code.
-Rerun <build command>, <check command> and <test command>.
+Rerun only the tests the fix commits touch, then <test command> once.
 Same format and groups as before. Last line exactly `ship` or `fix first`.
 ```

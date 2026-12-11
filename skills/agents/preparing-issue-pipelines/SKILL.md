@@ -26,7 +26,8 @@ For a deep multi-role review of one spec, use a spec-review skill (for example `
 
 Rules for every brief in steps 2–5:
 - One brief file per round in the work folder. Every model gets the same file.
-- The brief holds the full text of every issue and its comments, not only numbers. Name issues as `<repo>#<n>`, where `<repo>` is the full `owner/name` and `<n>` is the issue number.
+- The first brief a session gets holds the full text of every issue and its comments, not only numbers. Follow-up briefs to a session that has them (later agreement rounds, rechecks in the same conversation) do not repeat them. Name issues as `<repo>#<n>`, where `<repo>` is the full `owner/name` and `<n>` is the issue number.
+- Send each recheck only to models that reported a finding or blocker. Send it as a follow-up in their own conversation when the dispatch tool allows it. A model whose last line was `ready` or `feasible` is done.
 - The brief names the `origin/main` SHA per repo. If `origin/main` moved since step 1, record the new SHA and say so.
 - Agents read code only with `git show origin/main:<path>`, `git grep <pattern> origin/main` and `git ls-tree -r origin/main`. Local working trees can be stale. Every claim about code cites `file:line`.
 - The first line asks the model to name itself. Record the model from runtime evidence (CLI log, dispatch result, pinned agent), never from the answer text.
@@ -53,7 +54,7 @@ Done when `contracts.v1.md` has an owner per contract, an "Already in the code" 
 Run at most `max-rounds` rounds. Each round: fill [templates/agreement-brief.md.tmpl](templates/agreement-brief.md.tmpl) as `round<N>.md` with draft v<N-1> and its change list.
 Each model answers `AGREE`, or `OBJECT` with points that show a concrete failure, replacement wording and `file:line`. A preference is not an objection.
 Merge accepted objections into the next version. If models split on a matter of taste, decide by majority and mark it closed in the next brief.
-From the third round on, list closed sections and ask only about changed clauses, with a lower word cap.
+From the third round on, list closed sections, send only the changed clauses with their section names instead of the full draft, and lower the word cap. Ask only models that objected in the last round plus one that agreed; all models confirm the final version with a one-word `AGREE`.
 If the cap is reached with objections open, stop and give the user the open points with each model's position.
 Done when every model answered `AGREE` to the same version, and `contracts.md` holds that version.
 
