@@ -74,9 +74,9 @@ While checking you may meet a problem older than the branch. Record it as legacy
 
 ## Verdict
 
-- Any blocking finding, unmet required evidence, or open correction that project policy requires before handoff: `fix first`. State the exact blocker and the next required action.
-- Otherwise, with any open nonblocking finding, any `[CODE-ONLY]` or `[NOT-CHECKABLE]` criterion, or checks that could not run: `approve with suggestions`.
-- Otherwise: `approve`.
+- Use `fix first` for a blocking finding, a required correction, or missing evidence due at this review. State the exact blocker and the next required action.
+- If only later gates are pending at a clean source checkpoint, use `approve` for the source and name the outstanding gate in Not checked and Next. Final handoff still requires that evidence.
+- Otherwise, use `approve with suggestions` for open nonblocking findings, `[CODE-ONLY]` or `[NOT-CHECKABLE]` criteria, or other checks that could not run. Use `approve` when none apply.
 
 `approve with suggestions` requires a reported nonblocking finding, a `[CODE-ONLY]` or `[NOT-CHECKABLE]` criterion, or a check that could not run. A hint or tip without proof is written nowhere.
 

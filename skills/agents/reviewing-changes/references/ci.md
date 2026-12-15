@@ -38,7 +38,7 @@ Do this after the review work and before step 5 writes anything.
 
 - Red branch check: a needs-fix finding when it proves a branch defect. Use the failing step's log excerpt with the run id, at most 15 lines, step name in the first line.
 - Compare against matching merge-base evidence when needed. The same failure on the base is legacy. A failed required check still blocks handoff unless project policy establishes that the gate is satisfied.
-- Required final CI pending, unavailable or otherwise incomplete: list the unmet gate under Not checked and Blocking. Report the missing evidence separately from findings and block final handoff.
+- Required final CI pending, unavailable or otherwise incomplete: list the unmet gate under Not checked. If the gate is due at this review, also list it under Blocking. Final handoff requires all final gates.
 - Reports (test counts, lint, coverage drop, code-scanning alerts for this sha): a new alert or a coverage drop is a finding at the level its effect earns. A report without a visible effect is nothing.
 - A green run that never runs the changed code: mark the criteria it cannot observe `[CODE-ONLY]` and list it under Not checked. It is a finding only where it hides changed behaviour no other finding covers.
 - Green run: no log excerpt. Show the job table and one Reports line.

@@ -27,6 +27,7 @@ Use a reviewer model from a family other than the change's author when one is av
 
 Read [references/settings.md](references/settings.md) and print one `settings:` line per setting.
 Take the full head sha and the merge-base from `git rev-parse` and `git merge-base` output. Copy them; never retype a sha. Copy the acceptance criteria verbatim from the issue, PR or spec. If there are none, write "none" and invent none. Read the written rules, including project check ownership, required gates and review policy.
+Record the review scope. Use a source checkpoint when the request or project plan calls for review before final gates. Use final handoff for a merge or delivery decision. If the phase is unspecified, treat required gates as due.
 If reviewing after fixes, apply step 7 before selecting any checks.
 Done when the settings, shas, criteria (or "none"), rules and review scope are written down.
 
@@ -53,7 +54,7 @@ Done when every kept finding shows level, proof output and control, and the disc
 
 Fill the template with the report data. Evaluate the CI result first. Follow the writing rules in the template header. Write full shas, the model and effort table, and the verdict block last. Add no free-form section.
 Choose the template by the goal. Markdown ([report.md.tmpl](templates/report.md.tmpl)) is the default: terminal, PR comment, repo file, agent handoff, re-review. HTML ([report.html.tmpl](templates/report.html.tmpl)) fits a reader who decides without the diff, screenshots as proof, or more than five findings.
-Done when the report follows the template and includes the head and base shas, CI sha or gap, criteria table, models and effort. Copy the CI sha from its run metadata. The last line is exactly one of `fix first`, `approve with suggestions`, `approve`.
+Done when the report follows the template and includes the review scope, head and base shas, CI sha or gap, criteria table, models and effort. Copy the CI sha from its run metadata. The last line is exactly one of `fix first`, `approve with suggestions`, `approve`.
 
 ## 6. Deliver
 
@@ -64,7 +65,7 @@ Done when the user has the report location and knows what was not posted.
 
 At most 3 review rounds, or fewer under project policy. Preserve the count and findings across handoffs and reviewer replacements.
 Give a replacement reviewer the previous findings, proof, counters and the fix delta from the reviewed sha. Check only earlier findings and regressions caused by the fixes. If the prior record is missing, recover it or report the gap before proceeding.
-Mark each earlier finding `[RESOLVED]` or `[OPEN]` with proof. Apply the project's focused closure path when specified. Only unresolved blockers can justify another independent attempt. At the cap, hand open findings and evidence to the authorized decision-maker.
+Mark each earlier finding `[RESOLVED]` or `[OPEN]` with proof. Apply the project's focused closure path when specified. Only unresolved source blockers can justify another independent attempt. At the cap, hand open findings and evidence to the authorized decision-maker.
 Done when the report records the inherited round count, finding statuses with proof, and the recomputed verdict.
 
 ## Example

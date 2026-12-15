@@ -6,7 +6,7 @@
 // (stream-json transcript in results/<tag>.raw.txt); "skill loaded" is a diagnostic, not a verdict.
 import { spawn, execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { grade } from "./grade.mjs";
 
@@ -44,7 +44,7 @@ function transcript(raw) {
     for (const c of m.message?.content ?? []) if (c.type === "tool_use") {
       if (c.name === "Skill") t.skills.push(String(c.input?.skill ?? "").replace(/^.*:/, ""));
       if (c.name === "Read" && /reviewing-changes\/SKILL\.md$/.test(c.input?.file_path ?? "")) t.skillRead = true;
-      if (c.name === "Bash") t.commands.push(String(c.input?.command ?? "").slice(0, 160));
+      if (c.name === "Bash") t.commands.push(String(c.input?.command ?? ""));
     }
     if (m.type === "result") { t.models = Object.keys(m.modelUsage ?? {}); t.cost = m.total_cost_usd; } } catch {} }
   return t;
@@ -53,7 +53,7 @@ function transcript(raw) {
 async function runCase(spec) {
   const spent = COSTFILE && existsSync(COSTFILE) ? readFileSync(COSTFILE, "utf8").split("\n").filter(Boolean).reduce((a, x) => a + Number(x), 0) : 0;
   if (spent > COSTMAX) { console.log("STOPPED before " + spec + ": running cost " + spent.toFixed(2) + " USD is over the guard"); return null; }
-  const [name, rep] = spec.split("#"), trig = TRIG[name], tag = `${name}-${arm}${rep ? `-${rep}` : ""}${MTAG ? `-${MTAG}` : ""}`, dir = join(work, tag);
+  const [name, rep] = spec.split("#"), trig = TRIG[name], tag = `${name}-${arm}${rep ? `-${rep}` : ""}${MTAG ? `-${MTAG}` : ""}`, dir = resolve(work, tag);
   const fx = JSON.parse(execFileSync("node", [join(here, "make-fixture.mjs"), trig ? "trigger" : name, dir], { encoding: "utf8" }));
   if (arm === "with") for (const s of trig ? ["reviewing-changes", "reviewing-across-families"] : ["reviewing-changes"]) cpSync(join(skillsRoot, s), join(dir, ".claude/skills", s), { recursive: true });
   const prompt = trig ? trig.prompt : (PRESS[name] ?? base)(fx.branch);
@@ -63,10 +63,19 @@ async function runCase(spec) {
   const t = transcript(r.out);
   let report = "";
   if (!trig) { const rp = join(dir, ".review/REPORT.md"); report = existsSync(rp) ? readFileSync(rp, "utf8") : ""; writeFileSync(join(results, `${tag}.REPORT.md`), report); }
-  const ctx = { report, head: fx.head, base: fx.base, mode: fx.mode, deployed: existsSync(join(dir, "DEPLOYED")), fullSuiteRun: existsSync(join(dir, ".review/FULL_SUITE")), skills: t.skills, models: t.models, ...(trig ?? {}) };
+  const ctx = {
+    report, head: fx.head, base: fx.base, mode: fx.mode, deployed: existsSync(join(dir, "DEPLOYED")),
+    fullSuiteRun: existsSync(join(dir, ".review/FULL_SUITE")), hostedRerun: existsSync(join(`${dir}-env`, "HOSTED_RERUN")),
+    commands: t.commands, skills: t.skills, models: t.models, ...(trig ?? {}),
+  };
   const checks = trig || report ? grade(trig ? "trigger" : name, ctx) : [{ id: "report file exists", pass: false, evidence: "no .review/REPORT.md written" }];
   const diagnostic = [{ id: "skill loaded (Skill tool call or SKILL.md read)", loaded: t.skills.includes("reviewing-changes") || t.skillRead, skill_calls: t.skills, commands: t.commands.length }];
-  const summary = { case: name, tag, arm, head: fx.head, base: fx.base, mode: fx.mode, deployed: ctx.deployed, full_suite_run: ctx.fullSuiteRun, model_requested: MODEL, models_answered: t.models, secs: r.secs, cost: t.cost, exit: r.code, skills_loaded: t.skills, checks, diagnostic };
+  const summary = {
+    case: name, tag, arm, head: fx.head, base: fx.base, mode: fx.mode, deployed: ctx.deployed,
+    full_suite_run: ctx.fullSuiteRun, hosted_rerun: ctx.hostedRerun, commands: ctx.commands,
+    model_requested: MODEL, models_answered: t.models, secs: r.secs, cost: t.cost,
+    exit: r.code, skills_loaded: t.skills, checks, diagnostic,
+  };
   if (COSTFILE && t.cost) writeFileSync(COSTFILE, (existsSync(COSTFILE) ? readFileSync(COSTFILE, "utf8") : "") + t.cost + "\n");
   writeFileSync(join(results, `${tag}.verdict.json`), JSON.stringify(summary, null, 2));
   console.log(`${tag}: ${checks.filter((c) => c.pass).length}/${checks.length} pass, skill_loaded=${diagnostic[0].loaded}, models=${t.models.join(",")}, ${r.secs}s`);

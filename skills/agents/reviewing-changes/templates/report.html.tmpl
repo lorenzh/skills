@@ -27,9 +27,9 @@ LABELS
   reason · [MISSING] not met, see finding · [NOT-CHECKABLE] reason
 - Re-review: [RESOLVED] [OPEN]
 - Verdict: fix first | approve with suggestions | approve
-- Blocking: name each blocking finding, required correction or missing required gate.
-- Next step: request proof for the fix delta or focused correction, or name the required CI result
-  still awaited. For approvals, follow project merge policy.
+- Blocking: list blockers due at the named review scope, or write "none".
+- Next step: for source approval with later CI pending, name the outstanding gate.
+  At final handoff, await missing required results. For source blockers, name the correction and proof.
 - Run section: one row per role (main reviewer, each angle or verifier agent, report writer).
   Effort is "unknown" when the runtime does not report it, never guessed.
 - Verdict block: keep exactly one class on the section: verdict-fix | verdict-suggest | verdict-ok.
@@ -82,6 +82,7 @@ img{max-width:100%;height:auto}
 <p class="verdict">{{verdict}}</p>
 <p>{{summary}}</p>
 <ul>
+<li>Review scope: {{review_scope}}</li>
 <li>Findings: {{n_needs}} needs fix · {{n_should}} should fix · {{n_can}} can fix</li>
 <li>CI: {{ci_source}}, {{ci_run}}, {{ci_result}}</li>
 <li>Rules read: {{rules_read}}</li>
