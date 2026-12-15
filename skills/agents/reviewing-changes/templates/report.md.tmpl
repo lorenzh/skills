@@ -12,15 +12,15 @@ WRITING RULES
   `git show <sha>:<file> | sed -n 'a,bp'`. The breaking line ends with `<-- here`.
 
 LABELS
-- CI jobs: [OK] [FAIL] [SKIPPED]
+- CI jobs: [OK] [FAIL] [SKIPPED] [PENDING]
 - Criteria: [OK] mechanical (command + result) · [OK-IMAGE] screenshot as proof, check command beside
   it, base + head images for UI changes · [CODE-ONLY] static analysis only, app did not run, with
   reason · [MISSING] not met, see finding · [NOT-CHECKABLE] reason
 - Re-review: [RESOLVED] [OPEN]
 - Verdict: fix first | approve with suggestions | approve
-- Next step by verdict: fix first -> "Fix the blocking findings, then request a re-review of the
-  delta <head_sha>..HEAD"; approve with suggestions -> "Merge allowed. <n> can-fix findings may
-  become follow-up issues."; approve -> "Merge allowed."
+- Blocking: name each blocking finding, required correction or missing required gate.
+- Next step: request proof for the fix delta or focused correction, or name the required CI result
+  still awaited. For approvals, follow project merge policy.
 - Run section: one row per role (main reviewer, each angle or verifier agent, report writer).
   Effort is "unknown" when the runtime does not report it, never guessed.
 -->
@@ -88,8 +88,9 @@ Reports: {{ci_reports}}
 <!-- end repeat -->
 
 <!-- section: should-fix -->
-## Should fix (blocks)
+## Should fix
 
+<!-- Include the project rule and disposition in Fix when focused closure is authorized. -->
 <!-- repeat: finding -->
 ### {{n}}. {{finding_title}} · `{{location}}`
 
@@ -145,7 +146,7 @@ Reports: {{ci_reports}}
 
 <!-- section: rereview -->
 <!--
-Round 2+ only. In round 1 keep this block commented out. Repeat the table row per finding of the previous round.
+After fixes only. Include this block for focused closure or independent re-review, including reviewer replacements. Repeat the row per prior finding.
 
 ## Re-review ({{old_sha}}..{{new_sha}})
 

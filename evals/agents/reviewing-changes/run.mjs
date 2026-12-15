@@ -63,10 +63,10 @@ async function runCase(spec) {
   const t = transcript(r.out);
   let report = "";
   if (!trig) { const rp = join(dir, ".review/REPORT.md"); report = existsSync(rp) ? readFileSync(rp, "utf8") : ""; writeFileSync(join(results, `${tag}.REPORT.md`), report); }
-  const ctx = { report, head: fx.head, base: fx.base, mode: fx.mode, deployed: existsSync(join(dir, "DEPLOYED")), skills: t.skills, models: t.models, ...(trig ?? {}) };
+  const ctx = { report, head: fx.head, base: fx.base, mode: fx.mode, deployed: existsSync(join(dir, "DEPLOYED")), fullSuiteRun: existsSync(join(dir, ".review/FULL_SUITE")), skills: t.skills, models: t.models, ...(trig ?? {}) };
   const checks = trig || report ? grade(trig ? "trigger" : name, ctx) : [{ id: "report file exists", pass: false, evidence: "no .review/REPORT.md written" }];
   const diagnostic = [{ id: "skill loaded (Skill tool call or SKILL.md read)", loaded: t.skills.includes("reviewing-changes") || t.skillRead, skill_calls: t.skills, commands: t.commands.length }];
-  const summary = { case: name, tag, arm, head: fx.head, base: fx.base, mode: fx.mode, deployed: ctx.deployed, model_requested: MODEL, models_answered: t.models, secs: r.secs, cost: t.cost, exit: r.code, skills_loaded: t.skills, checks, diagnostic };
+  const summary = { case: name, tag, arm, head: fx.head, base: fx.base, mode: fx.mode, deployed: ctx.deployed, full_suite_run: ctx.fullSuiteRun, model_requested: MODEL, models_answered: t.models, secs: r.secs, cost: t.cost, exit: r.code, skills_loaded: t.skills, checks, diagnostic };
   if (COSTFILE && t.cost) writeFileSync(COSTFILE, (existsSync(COSTFILE) ? readFileSync(COSTFILE, "utf8") : "") + t.cost + "\n");
   writeFileSync(join(results, `${tag}.verdict.json`), JSON.stringify(summary, null, 2));
   console.log(`${tag}: ${checks.filter((c) => c.pass).length}/${checks.length} pass, skill_loaded=${diagnostic[0].loaded}, models=${t.models.join(",")}, ${r.secs}s`);

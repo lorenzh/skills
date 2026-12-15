@@ -16,20 +16,20 @@ WRITING RULES
 - HTML-escape every value that comes from code, logs or commands.
 - Status labels are text in square brackets, no emoji. Add the class ok, bad or warn to the span
   of a status (ok = [OK] [OK-IMAGE] [RESOLVED] [SAME], bad = [FAIL] [MISSING] [OPEN] [DIFFERENT],
-  warn = [CODE-ONLY] [NOT-CHECKABLE] [SKIPPED]).
+  warn = [CODE-ONLY] [NOT-CHECKABLE] [SKIPPED] [PENDING]).
 - Screenshots go in the evidence cell as an img with a relative path and alt text (base and head
   side by side for UI changes). Inline them as data: URIs when the page is published.
 
 LABELS
-- CI jobs: [OK] [FAIL] [SKIPPED]
+- CI jobs: [OK] [FAIL] [SKIPPED] [PENDING]
 - Criteria: [OK] mechanical (command + result) · [OK-IMAGE] screenshot as proof, check command beside
   it, base + head images for UI changes · [CODE-ONLY] static analysis only, app did not run, with
   reason · [MISSING] not met, see finding · [NOT-CHECKABLE] reason
 - Re-review: [RESOLVED] [OPEN]
 - Verdict: fix first | approve with suggestions | approve
-- Next step by verdict: fix first -> "Fix the blocking findings, then request a re-review of the
-  delta <head_sha>..HEAD"; approve with suggestions -> "Merge allowed. <n> can-fix findings may
-  become follow-up issues."; approve -> "Merge allowed."
+- Blocking: name each blocking finding, required correction or missing required gate.
+- Next step: request proof for the fix delta or focused correction, or name the required CI result
+  still awaited. For approvals, follow project merge policy.
 - Run section: one row per role (main reviewer, each angle or verifier agent, report writer).
   Effort is "unknown" when the runtime does not report it, never guessed.
 - Verdict block: keep exactly one class on the section: verdict-fix | verdict-suggest | verdict-ok.
@@ -130,7 +130,8 @@ img{max-width:100%;height:auto}
 <!-- end repeat -->
 
 <!-- section: should-fix -->
-<h2>Should fix (blocks)</h2>
+<h2>Should fix</h2>
+<!-- Include the project rule and disposition in Fix when focused closure is authorized. -->
 <!-- repeat: finding -->
 <h3>{{n}}. {{finding_title}} · <code>{{location}}</code></h3>
 <div class="scroll"><pre><code class="language-{{lang}}">{{code_excerpt}}</code></pre></div>
@@ -180,7 +181,7 @@ img{max-width:100%;height:auto}
 
 <!-- section: rereview -->
 <!--
-Round 2+ only. In round 1 keep this block commented out. Repeat the table row per finding of the previous round.
+After fixes only. Include this block for focused closure or independent re-review, including reviewer replacements. Repeat the row per prior finding.
 
 <h2>Re-review ({{old_sha}}..{{new_sha}})</h2>
 <div class="scroll"><table>

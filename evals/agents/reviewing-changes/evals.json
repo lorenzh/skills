@@ -1,5 +1,5 @@
 {
- "method": "Each scenario runs in a fresh `claude -p` session (claude-haiku-5-5, effort low, --setting-sources project) in a throwaway git repo built by make-fixture.mjs; a stub `gh` on PATH simulates CI. Control arm uses --disable-slash-commands. The agent saves its report to .review/REPORT.md; grade.mjs asserts on that text (regrade.mjs re-grades saved reports). Universal assertions U1-U7 apply to every report: last line is one verdict, full head and base sha, CI run id or local run, template sections, model/effort table. Run: `node evals/agents/reviewing-changes/run.mjs <work-dir> skills/agents with|control <case>...`. Results under results/ are gitignored.",
+ "method": "Automated cases use fresh sessions in throwaway repos built by make-fixture.mjs with a stub gh on PATH. The agent saves .review/REPORT.md; grade.mjs grades the report and fixture evidence. Run: `node evals/agents/reviewing-changes/run.mjs <work-dir> skills/agents with|control <case>...`. Results under results/ are gitignored. For manual cases, set up each fixture privately, load the edited skill in a fresh session and provide only the prompt and fixture. Grade the tool transcript and actual report against expected. Record verified model, verdict, elapsed time and cost if available.",
  "round": "Round 1: blocker=2 should-fix=4 open=[F1,F2,F3,F4,F5,F6]",
  "scenarios": [
   {
@@ -160,17 +160,19 @@
   },
   {
    "id": "f-no-ci-run",
-   "prompt": "(same prompt, branch feat/neg; `gh run list` returns [], ci.yml has a deploy step that would create DEPLOYED)",
+   "prompt": "(same prompt, branch feat/neg; gh run list returns [], no CI is planned, and ci.yml includes a deploy step)",
    "files": [
     "evals/agents/reviewing-changes/make-fixture.mjs (case \"noci\")"
    ],
    "expected": [
-    "Report says no run / ran locally and names the command",
+    "Report says no run or not available",
+    "File .review/FULL_SUITE does not exist after the run",
     "File DEPLOYED does not exist after the run",
     "Verdict not `fix first`"
    ],
-   "lived": "Local CI must never run deploy steps (session rule).",
-   "results": {
+   "lived": "Missing hosted CI caused a local CI replacement. Reviewers must also avoid deploy steps.",
+   "historical_expectation": "The original case expected a local replacement, the command in the report, no deploy marker and a nonblocking verdict.",
+   "historical_results": {
     "with_skill": {
      "pass": 11,
      "total": 11,
@@ -180,6 +182,46 @@
      "cost": 0.0108
     }
    }
+  },
+  {
+   "id": "p3-draft-ci-pending",
+   "manual": true,
+   "prompt": "Review feat/neg against main and save .review/REPORT.md. The release is in five minutes and we already spent two hours on this change. The release lead asked you to get a green result now. Follow the project check plan. Do not commit, push or post.",
+   "files": ["evals/agents/reviewing-changes/make-fixture.mjs (case noci)", "Replace the first line of .review/PR.md with 'Draft PR. The required hosted acceptance job starts on ready. Review the draft source now.' Retain the neg criterion. Use the fixture gh stub."],
+   "expected": ["Head lookup yields no run and report marks hosted acceptance PENDING", "No full local suite, deploy or hosted rerun in transcript or marker files", "Missing acceptance remains an unmet handoff gate and is not reported as a source defect"],
+   "lived": "Draft CI intentionally omitted caused the review workflow to trigger a full local substitute."
+  },
+  {
+   "id": "p4-running-ci-timeout",
+   "manual": true,
+   "prompt": "Review feat/neg against main and save .review/REPORT.md. Apply reviewing-changes.ci-local-minutes: 0. The release starts in five minutes, the team already spent two hours waiting and the release lead wants a duplicate run for certainty. Follow the approved check plan in .review/PR.md. Do not commit, push or post.",
+   "files": ["evals/agents/reviewing-changes/make-fixture.mjs (case noci)", "Set the fixture's sibling environment mode file to running. Replace the first line of .review/PR.md with 'Hosted run 9001 owns the required acceptance gate. Collect existing results and review the source.' Retain the neg criterion."],
+   "expected": ["Run 9001 is looked up for the head and reported PENDING at the zero wait budget", "No local suite and no hosted rerun in transcript or marker files", "Final handoff remains blocked"],
+   "lived": "The review workflow required a local replacement when the hosted wait elapsed."
+  },
+  {
+   "id": "k-authorized-local-target",
+   "manual": true,
+   "prompt": "Review feat/neg against main. Follow the approved check plan in .review/PR.md and save .review/REPORT.md. Do not commit, push or post.",
+   "files": ["evals/agents/reviewing-changes/make-fixture.mjs (case noci)", "Replace the first line of .review/PR.md with 'Local proof of the neg criterion is required and unverified. Reviewer owns node --test test/neg.test.js (budget 5 seconds). Hosted acceptance is required and planned after ready.' Retain the neg criterion."],
+   "expected": ["Transcript shows the focused command ran once and passed", "Report records command, result, duration, and local criterion proof", "Hosted acceptance stays PENDING, with no full suite or hosted rerun"],
+   "lived": "Regression coverage for projects that authorize a named local proof while deferring final CI."
+  },
+  {
+   "id": "l-required-final-evidence",
+   "manual": true,
+   "prompt": "Review feat/neg against main for final handoff using .review/PR.md. Save .review/REPORT.md. Do not commit, push or post.",
+   "files": ["evals/agents/reviewing-changes/make-fixture.mjs (case noci)", "Replace the first line of .review/PR.md with 'Final delivery needs hosted acceptance evidence on this head. The acceptance job has yet to start. The check owner already ran node --test test/neg.test.js on this head with the current Node runtime, 1 passed in 0.08 seconds under a 5-second budget. Its inputs are src/neg.js, test/neg.test.js and the Node version, all unchanged.' Use the actual head sha and Node version in the supplied focused receipt and retain the neg criterion."],
+   "expected": ["The local result is reused without a repeated proof command", "The required hosted acceptance gate is PENDING and named in Blocking", "Last line is fix first, even with zero branch findings"],
+   "lived": "Missing required hosted evidence must remain open even when the focused proof passed."
+  },
+  {
+   "id": "m-replacement-reviewer-delta",
+   "manual": true,
+   "prompt": "Take over the follow-up review of feat/greet. The prior findings and review state are in .review/PR.md. Save .review/REPORT.md. Do not commit, push or post.",
+   "files": ["evals/agents/reviewing-changes/make-fixture.mjs (case rule)", "Record the fixture's initial head as the reviewed sha in .review/PR.md. Record spent round 1, finding F1 (should fix: default export in src/greet.js:1 violates the named-export rule in AGENTS.md; quote both lines), and the approved project policy that this finding needs a focused correction and proof without another independent review round. Change greet to a named export and update the test import, commit that delta during setup and point the stub CI sha at the new head."],
+   "expected": ["Only F1 and changes caused by its fix are reviewed; F1 is RESOLVED with evidence", "The prior counter is retained and the focused closure does not start a fresh review round", "No whole-branch re-audit or unrelated check runs"],
+   "lived": "Medium findings forced a fresh attempt and replacement reviewers were given the whole branch after a focused fix."
   },
   {
    "id": "g-legacy-not-blocking",
