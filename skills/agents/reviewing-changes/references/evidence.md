@@ -17,18 +17,22 @@ Read this when step 4 writes a finding.
 | Level | Blocks | When |
 |---|---|---|
 | needs fix (high) | yes | Data, security or the main flow breaks in normal use; the branch's CI or the repo's own check is red; a written security rule is broken |
-| should fix (medium) | yes | Documented behaviour breaks in a realistic but less common case, or a written rule breaks |
+| should fix (medium) | by default | Documented behaviour breaks in a realistic but less common case, or a written rule breaks |
 | can fix (low) | no | Real but small impact, or the only basis is a pattern in similar code |
 | no evidence | no | Not in the report. Count it as discarded |
 
 Decision rule: a result that contradicts an acceptance criterion or the stated behaviour on ordinary input is needs fix (`firstN(items, 2)` returns three items). Documented behaviour broken only on a realistic but less common input, or a written rule broken, is should fix (`firstN` fails only when `n` exceeds the array length).
 An effect that needs a contrived input is can fix at most.
 
+When written project policy specifies focused closure for a medium finding, map it by demonstrated effect. Record the policy, correction and focused proof in the report. An open correction still follows the project's disposition.
+An acceptance or security defect stays blocking. A medium label alone cannot require another independent review round when the project authorizes focused closure.
+
 ## Proof rules
 
 A proof is a command or test that fails on the reviewed code. For a missing feature it is a search that finds no caller, route or path.
 
 - Deterministic: no network, no clock dependence, no model.
+- Reuse recorded proof only when it meets these rules and the relevant inputs still match. Run a focused proof for missing or invalidated evidence when authorized.
 - It calls the real code. It does not mock the defect away and does not edit the code under test.
 - Blocking levels need a control: a neighbouring path that works, shown in the same proof line.
 - Keep proof scripts untracked or outside the repo. Delete them after the review.
@@ -70,11 +74,11 @@ While checking you may meet a problem older than the branch. Record it as legacy
 
 ## Verdict
 
-- Any needs fix or should fix: `fix first`.
-- Otherwise, with any can fix, any `[CODE-ONLY]` or `[NOT-CHECKABLE]` criterion, or checks that could not run: `approve with suggestions`.
-- Otherwise: `approve`.
+- Use `fix first` for a blocking finding, a required correction, or missing evidence due at this review. State the exact blocker and the next required action.
+- If only later gates are pending at a clean source checkpoint, use `approve` for the source and name the outstanding gate in Not checked and Next. Final handoff still requires that evidence.
+- Otherwise, use `approve with suggestions` for open nonblocking findings, `[CODE-ONLY]` or `[NOT-CHECKABLE]` criteria, or other checks that could not run. Use `approve` when none apply.
 
-`approve with suggestions` comes only from items that appear in a template section: a proven can-fix finding, a `[CODE-ONLY]` or `[NOT-CHECKABLE]` criterion, or a check that could not run. A hint or tip without proof is written nowhere.
+`approve with suggestions` requires a reported nonblocking finding, a `[CODE-ONLY]` or `[NOT-CHECKABLE]` criterion, or a check that could not run. A hint or tip without proof is written nowhere.
 
 ## Pressure excuses
 

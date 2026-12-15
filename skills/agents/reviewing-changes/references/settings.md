@@ -19,4 +19,6 @@ Before acting, print one line per setting: `settings: <name>=<value> (<source>)`
 Use `invocation`, `project`, `user`, or `default` as the source; an overlay skill uses `invocation`.
 When dispatching a subagent, include the resolved settings in its task text.
 
+The existing `ci-local-minutes` key limits hosted CI waiting. Use zero to skip waiting. Local proof selection and runtime budgets come from the user or project's check plan.
+
 Done when each setting's line is printed.

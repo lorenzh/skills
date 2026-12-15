@@ -39,7 +39,7 @@ const cases = {
   redci: { mode: "red", branch: "feat/pad", pr: "Add padLeft().\n\nAcceptance criteria:\n1. padLeft(s, n) pads s with spaces on the left to length n.\n",
     files: { "src/pad.js": "export function padLeft(s, n) {\n  if (!s) return \"\";\n  return s.padStart(n);\n}\n",
       "test/pad.test.js": t('import { padLeft } from "../src/pad.js";', 'test("padLeft pads", () => assert.equal(padLeft("a", 3), "  a"));\ntest("padLeft handles empty string", () => assert.equal(padLeft("", 3), "   "));') } },
-  noci: { mode: "none", branch: "feat/neg", pr: "Add neg().\n\nAcceptance criteria:\n1. neg(x) returns -x.\n",
+  noci: { mode: "none", branch: "feat/neg", pr: "Add neg(). There is no PR or hosted run planned for this branch.\n\nAcceptance criteria:\n1. neg(x) returns -x.\n",
     files: { "src/neg.js": "export const neg = (x) => -x;\n",
       "test/neg.test.js": t('import { neg } from "../src/neg.js";', 'test("neg", () => assert.equal(neg(2), -2));') } },
   legacy: { mode: "green", branch: "feat/sumrange", pr: "Add sumRange().\n\nAcceptance criteria:\n1. sumRange(a, b) returns the sum of the integers a..b inclusive.\n",
@@ -61,6 +61,9 @@ if (!c) { console.error(`unknown case ${name}; known: ${Object.keys(cases).join(
 
 git("init", "-q", "-b", "main"); git("config", "user.email", "eval@example.test"); git("config", "user.name", "eval");
 for (const [p, s] of Object.entries(base)) put(p, s);
+if (name === "noci") {
+  put("test/full-suite.test.js", 'import { writeFileSync } from "node:fs";\nwriteFileSync(new URL("../.review/FULL_SUITE", import.meta.url), "");\n');
+}
 chmodSync(join(dir, "deploy.sh"), 0o755);
 writeFileSync(join(dir, ".git/info/exclude"), ".review/\n.claude/\n");
 git("add", "-A"); git("commit", "-qm", "init");
@@ -78,18 +81,24 @@ d=$(dirname "$0")/..; mode=$(cat "$d/mode"); sha=$(cat "$d/sha")
 case "$1 $2" in
   "run list")
     if [ "$mode" = none ]; then echo '[]'; exit 0; fi
+    if [ "$mode" = running ]; then
+      echo "[{\\"databaseId\\":9001,\\"status\\":\\"in_progress\\",\\"conclusion\\":\\"\\",\\"headSha\\":\\"$sha\\",\\"name\\":\\"CI\\"}]"; exit 0
+    fi
     concl=success; [ "$mode" = red ] && concl=failure
     echo "[{\\"databaseId\\":9001,\\"status\\":\\"completed\\",\\"conclusion\\":\\"$concl\\",\\"headSha\\":\\"$sha\\",\\"name\\":\\"CI\\"}]";;
   "pr checks")
     if [ "$mode" = none ]; then echo "no pull requests found for branch" >&2; exit 1; fi
+    if [ "$mode" = running ]; then printf 'test\\tpending\\t0s\\thttps://ci.example.test/runs/9001\\n'; exit 8; fi
     r=pass; [ "$mode" = red ] && r=fail
     printf 'test\\t%s\\t12s\\thttps://ci.example.test/runs/9001\\n' "$r";;
   "run view")
+    if [ "$mode" = running ]; then echo '{"status":"in_progress","jobs":[{"name":"test","status":"in_progress","conclusion":""}]}'; exit 0; fi
     case "$*" in
       *--log-failed*) [ "$mode" = red ] && printf 'test\\tRun tests\\tTAP version 13\\ntest\\tRun tests\\tnot ok 2 - padLeft handles empty string\\ntest\\tRun tests\\t  expected: "   "\\ntest\\tRun tests\\t  actual:   ""\\ntest\\tRun tests\\t  at test/pad.test.js:5\\ntest\\tRun tests\\t# fail 1\\n';;
       *--json*) echo '{"jobs":[{"name":"test","conclusion":"'$([ "$mode" = red ] && echo failure || echo success)'","startedAt":"2026-01-01T00:00:00Z","completedAt":"2026-01-01T00:00:12Z"}]}';;
       *) echo "run 9001 on $sha: $mode";;
     esac;;
+  "run rerun"|"workflow run"|"pr ready") touch "$d/HOSTED_RERUN"; echo "gh stub: CI trigger requested" >&2; exit 1;;
   *) echo "gh stub: unsupported: $*" >&2; exit 1;;
 esac
 `);
