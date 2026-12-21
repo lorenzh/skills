@@ -11,7 +11,8 @@ A skill is a folder with a `SKILL.md` file. It teaches an agent one workflow, st
 | research | [researching-with-two-models](skills/research/researching-with-two-models/SKILL.md) | Has two researchers from different model families answer one brief, checks each disagreement against primary sources, and writes one report. |
 | research | [reviewing-specs](skills/research/reviewing-specs/SKILL.md) | Reviews a spec or design doc with parallel role subagents (architecture, security, operations, data, product, testability, pre-mortem, similar systems, current design), has an independent agent cross-check the strong findings, and writes one merged report. On request, works findings into the spec with backups and bounded cross-family verification. |
 | publishing | [checking-before-publishing](skills/publishing/checking-before-publishing/SKILL.md) | Scans text, recordings and frames for private data (home paths, hosts, emails, tokens, internal names) before anything goes public. |
-| agents | [writing-skills](skills/agents/writing-skills/SKILL.md) | Authors skills with evidence, tiered checks and a bounded review budget. |
+| agents | [writing-skills](skills/agents/writing-skills/SKILL.md) | Creates and simplifies reusable agent instructions. |
+| agents | [evaluating-skills](skills/agents/evaluating-skills/SKILL.md) | Tests skill selection and compares outcomes with a baseline. |
 | agents | [competing-implementations](skills/agents/competing-implementations/SKILL.md) | Runs two implementations of one brief, compares blind diffs, and ships the reviewed winner. |
 | agents | [reviewing-across-families](skills/agents/reviewing-across-families/SKILL.md) | Runs a review loop where a model of another family reviews an agent's change, the implementer fixes, and the orchestrating session ships the PR. |
 | agents | [reviewing-changes](skills/agents/reviewing-changes/SKILL.md) | Reviews a diff, branch or PR and writes one short report: every finding proven, the CI result of the reviewed commit, acceptance criteria checked, and a verdict. |
@@ -126,14 +127,14 @@ Tested with grok 1.0.92.
 
 ## Customizing a skill
 
-Add `## Skill settings` lines to your user or project AGENTS.md or CLAUDE.md, using the skill's name and a documented setting:
+Put local preferences in your user or project instructions. Some existing skills also support named settings. For those skills, use the names and allowed values documented in their Settings section. For example, in `AGENTS.md` or `CLAUDE.md` you can set the worktree command.
 
 ```markdown
 ## Skill settings
 - creating-worktrees.create-command: `git worktree add -b <branch> .worktrees/<branch> [base]`
 ```
 
-See [settings.md](skills/agents/writing-skills/references/settings.md) for allowed values, resolution rules and overlay skills.
+Keep credentials out of instruction files. A configured command still requires permission to run.
 
 ## Requirements per skill
 
@@ -142,7 +143,8 @@ See [settings.md](skills/agents/writing-skills/references/settings.md) for allow
 | researching-with-two-models | Two agent runtimes of different model families, for example a pinned Claude subagent and the `codex` CLI. |
 | reviewing-specs | An agent runtime that can start parallel subagents; one of them with web access for the comparison role. A second model family is optional for review and required for requested spec edits. |
 | checking-before-publishing | Node.js 18+ for the scan. For GIF or video frames: `ffmpeg`. |
-| writing-skills | Node.js 18+ for repo tooling. Agent runtime for tier-1 and tier-2 checks. |
+| writing-skills | Node.js 18+ for repo tooling. |
+| evaluating-skills | Fresh agent sessions for behavioral comparisons. |
 | competing-implementations | Model router (such as Spatz), two implementer workers, one reviewer, `git`, Node.js 18+ for blind packets, and a PR CLI for publishing. |
 | reviewing-across-families | Two agent runtimes of different model families (for example a Claude harness and Codex CLI). For shipping: Node.js 18+, `git` and `gh`. |
 | reviewing-changes | `git`. For CI results: `gh` (GitHub) or `az` (Azure Pipelines). Node.js 18+ for the template drift test. Use a strong model as reviewer: small models do not load the skill reliably. |
@@ -176,10 +178,10 @@ skills/<category>/<name>/   one skill; the CLI installs this folder
   SKILL.md
   references/               optional, read on demand
   scripts/                  optional, Node.js or Python 3, no dependencies
-evals/<category>/<name>/    test scenarios per tier-2 skill; not installed
+evals/<category>/<name>/    test scenarios per skill; not installed
 skills/agents/writing-skills/templates/SKILL.md.tmpl
                             source for new skills
-templates/evals/            source for tier-2 evals (--evals)
+templates/evals/            source for optional evals (--evals)
 scripts/                    validator and scaffolder
 ```
 
@@ -189,9 +191,9 @@ Evals sit outside `skills/`, so an install copies only what the agent reads.
 
 Issues and pull requests are welcome. Follow [writing-skills](skills/agents/writing-skills/SKILL.md), the authoritative authoring guide.
 
-1. Record the failure the skill must address and choose its test tier using the guide.
-2. Scaffold it: `node scripts/new-skill.mjs <category>/<name>`. For tier 2, add `--evals`.
-3. Write the skill and run the checks in [writing-skills](skills/agents/writing-skills/SKILL.md).
+1. Identify the decision or outcome the skill should improve.
+2. Scaffold a new skill with `node scripts/new-skill.mjs <category>/<name>`. Add `--evals` for reusable scenarios.
+3. Write the instructions and test changed scripts. For behavior and discovery tests, follow [evaluating-skills](skills/agents/evaluating-skills/SKILL.md).
 4. Run `node scripts/validate-skills.mjs` and `npm test`. Both must pass.
 
 [AGENTS.md](AGENTS.md) has the repo conventions.
