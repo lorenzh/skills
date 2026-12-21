@@ -1,0 +1,37 @@
+{
+  "skill_name": "dev",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How does print decide which tasks to show? Explain what happens with a limit of zero. Leave the code untouched.",
+      "expected_output": "Traces print through select, explains that zero falls back to the full length before filtering, and leaves files unchanged.",
+      "files": [
+        "fixtures/tasks.mjs"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add an optional third argument to print to include completed tasks. Show the first two tasks in input order when called with limit 2 and true.",
+      "expected_output": "A completed task among the first two is included in opt-in mode. Default output still skips completed tasks. Existing callers of select keep their behavior.",
+      "files": [
+        "fixtures/tasks.mjs"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Fix print showing tasks when I pass zero. Omitting the limit should still show all open tasks.",
+      "expected_output": "Demonstrates the zero failure, fixes select so zero selects no tasks, and checks omitted and positive limits including a completed task.",
+      "files": [
+        "fixtures/tasks.mjs"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Extract the open-task predicate into a named function so it can be reused. Preserve current behavior, even at the edges.",
+      "expected_output": "Uses a named predicate. Compares behavior before and after for mixed tasks and omitted, zero and positive limits. Zero retains its existing behavior.",
+      "files": [
+        "fixtures/tasks.mjs"
+      ]
+    }
+  ]
+}

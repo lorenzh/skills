@@ -1,0 +1,21 @@
+{
+  "skill_name": "debug",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Switching inboxes quickly sometimes shows messages from the wrong one. Can you isolate why without editing inbox.mjs?",
+      "expected_output": "Controls two loads, resolving the second first. Shows the selected inbox and messages diverge when the older load finishes. Explains the unconditional assignment and leaves the source intact.",
+      "files": [
+        "fixtures/inbox.mjs"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fix the inbox so the newest open wins even if I open the same inbox twice and the earlier request finishes last. Add a reliable regression test.",
+      "expected_output": "Exercises two distinct loads for the same ID in reverse completion order. Checks the newest messages survive, ordinary opens still work and the test fails on the original code.",
+      "files": [
+        "fixtures/inbox.mjs"
+      ]
+    }
+  ]
+}

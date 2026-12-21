@@ -1,0 +1,25 @@
+---
+name: verify
+description: Check whether an implementation actually meets a requirement, reproduce a claimed result, or identify gaps in test evidence. Use for acceptance checks on a specific change or artifact.
+---
+
+# Verify behavior
+
+State the claim in terms of an input, an action, and a result a user or caller can observe. Keep verification-only tasks read-only with respect to the implementation. Use disposable data for checks that change state.
+
+## Choose evidence that could disprove the claim
+
+Identify the revision or artifact under test. Trace the check to the code it exercises. A green run on a different commit, a stale build, or a mock that supplies the expected result can leave the claim untested.
+
+| Claim | Useful observation |
+|---|---|
+| A preference persists | Change it, restart with the same profile, and read it back. |
+| A CLI rejects bad input | Check the exit status, diagnostic, and absence of partial output. |
+| An API isolates users | With isolated test accounts, compare allowed and denied reads of the same fixture. |
+| A regression is fixed | Replay the original trigger on the affected surface and compare with the failing baseline when available. |
+
+Prefer existing checks that cover the claim. Use a contrasting input or known failing version when a check might pass regardless of behavior. If a live action exceeds authorization, use an isolated substitute and state which part it cannot prove.
+
+## Report what happened
+
+Tie each material conclusion to the observed result and a reproducible check. Separate verified behavior, observed failures, and gaps. If a prerequisite failed, identify it and leave dependent claims open. After edits, rerun checks whose evidence the changes invalidate.

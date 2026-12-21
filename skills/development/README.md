@@ -1,6 +1,14 @@
 # Development stack
 
-This collection starts empty. Each development skill lives in its own folder here and can be installed independently. Keep shared agent tooling in the agents category.
+Each skill works independently. Choose by the result you need.
+
+| Skill | Example request |
+|---|---|
+| [dev](dev/SKILL.md) | Add a limit to the task list and keep the existing default. |
+| [debug](debug/SKILL.md) | Why do older messages sometimes appear after I switch inboxes? |
+| [verify](verify/SKILL.md) | Check whether invalid input produces a nonzero exit code and empty stdout. |
+
+For a behavioral check, start each case from a fresh copy of the files listed in `evals/development/<skill>/evals.json` in the repository. Give the agent only the prompt and fixtures. Compare the observed actions and outputs with the expected result.
 
 ## Add a skill
 
@@ -20,7 +28,7 @@ npx skills add ./skills/development --list
 
 ## Install the collection
 
-Once the first skill is available, run this from a local checkout to install the development skills for your user.
+Run this from a local checkout to install the development skills for your user.
 
 ```sh
 npx skills add ./skills/development --skill '*' -g

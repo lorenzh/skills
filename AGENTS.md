@@ -31,7 +31,7 @@ No build and no dependencies — the deliverables are the skill folders.
 
 | Category | Holds |
 |---|---|
-| `development` | Development stack. Keep the category README so the plugin manifests can include it before its first skill. |
+| `development` | Software development, diagnosis and behavior verification |
 | `research` | Research workflows with several models and evidence checks |
 | `agents` | Dispatching, reviewing and shipping work between coding agents |
 | `git` | Git workflows: worktrees, branches |
@@ -43,6 +43,9 @@ No build and no dependencies — the deliverables are the skill folders.
 
 | Skill | Category |
 |---|---|
+| [dev](skills/development/dev/SKILL.md) | `development` |
+| [debug](skills/development/debug/SKILL.md) | `development` |
+| [verify](skills/development/verify/SKILL.md) | `development` |
 | [researching-with-two-models](skills/research/researching-with-two-models/SKILL.md) | `research` |
 | [reviewing-specs](skills/research/reviewing-specs/SKILL.md) | `research` |
 | [evaluating-skills](skills/agents/evaluating-skills/SKILL.md) | `agents` |

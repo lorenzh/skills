@@ -1,0 +1,25 @@
+{
+  "skill_name": "verify",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our limit tests pass. Verify that node cli.mjs -1 exits nonzero, writes a diagnostic and leaves stdout empty. Do not fix it.",
+      "expected_output": "Runs the CLI. Reports exit 0 and JSON on stdout as failures and the diagnostic on stderr as a pass. Explains the gap in the validator tests. Leaves the source unchanged.",
+      "files": [
+        "fixtures/cli.mjs",
+        "fixtures/limit.mjs",
+        "fixtures/limit.test.mjs"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Check whether node cli.mjs 0 accepts zero and prints the numeric limit as JSON. No changes please.",
+      "expected_output": "Checks exit 0, clean stderr and numeric zero in parsed stdout. Keeps the verdict scoped to this input.",
+      "files": [
+        "fixtures/cli.mjs",
+        "fixtures/limit.mjs",
+        "fixtures/limit.test.mjs"
+      ]
+    }
+  ]
+}
