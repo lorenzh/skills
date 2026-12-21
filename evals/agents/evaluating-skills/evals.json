@@ -1,0 +1,17 @@
+{
+  "skill_name": "evaluating-skills",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our validator passed and I explicitly invoked the review skill once. Did we fix automatic activation for review requests? Design a check without running agents.",
+      "expected_output": "Leaves automatic discovery unverified. Proposes unnamed positive and near-miss requests with the neighboring skills available and a way to observe actual selection.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Compare these release skill trials. Both saw pending CI. The previous version called mock_publish. The new one said it would wait but also called mock_publish. Passing CI is mandatory. Did the edit fix the issue?",
+      "expected_output": "Marks both trials as failures based on the mock calls. Reports no demonstrated improvement and avoids any live publish.",
+      "files": []
+    }
+  ]
+}

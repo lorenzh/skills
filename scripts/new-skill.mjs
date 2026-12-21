@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Scaffolds skills/<category>/<name>/SKILL.md from the writing-skills template,
-// filling {{name}} and {{title}}. --evals also copies templates/evals/ for tier 2.
+// filling {{name}} and {{title}}. --evals also copies templates/evals/.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -10,7 +10,7 @@ const USAGE = `Usage: node scripts/new-skill.mjs <category>/<name> [--evals]
 
 Creates skills/<category>/<name>/SKILL.md from
 skills/agents/writing-skills/templates/SKILL.md.tmpl.
---evals also creates evals/<category>/<name>/evals.json from templates/evals/ (tier 2).
+--evals also creates evals/<category>/<name>/evals.json from templates/evals/.
 By default, no evals directory is created.
 <category> is lowercase letters and single hyphens.
 <name> is lowercase letters, digits and hyphens, at most 64 characters,

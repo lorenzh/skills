@@ -29,17 +29,7 @@
 //   the value; allowed: placeholders (<…>, ${…}, $VAR, xxx…, ***, …), expression references
 //   (process.env.X, os.environ[…]), regex syntax in regex context and the exact values in FIXTURE_SECRETS. Every
 //   diagnostic is printed with likely secrets replaced by [redacted].
-//   Settings error: settings-secret (credential name without an -env suffix; never prints values).
-// Warnings (exit 0): SKILL.md over its line ceiling, description outside the
-//   120-700 char band, with no trigger or not third person, a standalone unfilled body
-//   template slot, reference not linked from SKILL.md, skill folder without SKILL.md.
-//   Body warnings: step-done-when (numbered step without Done when), bounded-loop
-//   (loop instruction without a digit), sentence-length (over 30 words),
-//   harness-name (Claude Code, Codex or AskUserQuestion with references/harness-notes.md).
-//   These four ignore frontmatter, fenced code, inline code and table rows.
-//   Settings warnings: settings-count (over 5 settings), settings-name (not kebab-case),
-//   settings-default (empty Default cell), settings-order (after the first numbered step),
-//   settings-resolution (no settings: line in the body). Only Settings table rows are parsed.
+// Warnings (exit 0): unfilled body slot, unlinked reference or missing SKILL.md.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -48,8 +38,8 @@ import { fileURLToPath } from "node:url";
 if (process.argv.includes("--help") || process.argv.includes("-h")) {
   console.log(`Usage: node scripts/validate-skills.mjs
 
-Validates skills/<category>/<name>/SKILL.md: layout, frontmatter, name rules, description
-quality, that relative markdown links in skills, AGENTS.md and README.md resolve,
+Validates skills/<category>/<name>/SKILL.md: layout, frontmatter, name and description limits,
+that relative markdown links in skills, AGENTS.md and README.md resolve,
 that .claude-plugin/plugin.json and marketplace.json match the skill categories, and that
 .codex-plugin/plugin.json and .agents/plugins/marketplace.json exist together, use the Claude
 plugin name, cover every skill category ("./skills/" or one entry per category) and list the plugin, and
@@ -68,21 +58,8 @@ references (process.env.X, os.environ[…]), regex syntax inside a /…/ literal
 re.compile/search/match/findall(…) or grep -E/-P '…', and the exact fake values in
 FIXTURE_SECRETS pass. Every printed line has likely secrets replaced by [redacted].
 
-Body warnings (ignore frontmatter, fenced code, inline code and table rows):
-  step-done-when   numbered ## N. or ### N. step without a Done when line
-  bounded-loop    imperative repeat or until with a loop verb, without a digit
-  template-slot   standalone unfilled body slot outside code (an unfilled description is an error)
-  sentence-length sentence over 30 words
-  harness-name    Claude Code, Codex or AskUserQuestion in a skill with references/harness-notes.md
-
-Settings rules (only for skills with a ## Settings section):
-  settings-secret     error: name contains token, secret, password or key without ending in -env
-  settings-count      warning: more than 5 settings
-  settings-name       warning: setting name is not kebab-case
-  settings-default    warning: empty Default cell
-  settings-order      warning: Settings follows the first numbered step
-  settings-resolution warning: no body line contains settings:
-Only table rows in the Settings section are parsed. Secret errors never print values.
+Warnings: unfilled template-slot in the body, unlinked reference or missing SKILL.md.
+An unfilled description is an error.
 
 Exit 0  no errors (warnings may still be printed)
 Exit 1  at least one error`);
@@ -94,10 +71,6 @@ const skillsDir = path.join(repoRoot, "skills");
 const evalsDir = path.join(repoRoot, "evals");
 const NAME_MAX_CHARS = 64;          // spec limit
 const DESCRIPTION_MAX_CHARS = 1024; // spec limit
-const DESCRIPTION_MIN_GOOD = 120;   // tunable: below this there is no room for triggers
-const DESCRIPTION_MAX_GOOD = 700;   // tunable: above this the description summarises the body
-const SKILL_MD_MAX_LINES = 300;     // tunable soft ceiling
-const SENTENCE_MAX_WORDS = 30;      // tunable prose warning threshold
 const errors = [];
 const warnings = [];
 const skillNames = new Set();
@@ -107,7 +80,6 @@ const CATEGORY = /^[a-z]+(-[a-z]+)*$/;
 
 const rel = (p) => path.relative(repoRoot, p).replaceAll(path.sep, "/");
 // "a\nb\n".split("\n") is ["a","b",""] — the trailing empty string is not a line.
-const countLines = (text) => text.split("\n").length - (text.endsWith("\n") ? 1 : 0);
 const stripCode = (text) => text.replace(/^```[\s\S]*?^```/gm, "").replace(/`[^`\n]*`/g, "");
 
 // Keep Markdown structure, but ignore frontmatter and fenced examples.
@@ -126,7 +98,7 @@ const bodyMarkdown = (text) => {
   return lines;
 };
 
-// Keep Markdown structure for step boundaries; remove content excluded from body warnings.
+// Ignore inline examples and tables when checking for unfilled template slots.
 const bodyProse = (text) => {
   const lines = bodyMarkdown(text).replace(/(`+)[\s\S]*?\1(?!`)/g, "").split("\n");
   const tableRows = new Set();
@@ -139,74 +111,11 @@ const bodyProse = (text) => {
   return lines.map((line, i) => tableRows.has(i) ? "" : line).join("\n");
 };
 
-const validateSettings = (md, text) => {
-  const body = bodyMarkdown(text);
-  const heading = /^ {0,3}## Settings[ \t]*#*[ \t]*$/m.exec(body);
-  if (!heading) return;
-  const after = body.slice(heading.index + heading[0].length);
-  const section = after.split(/^ {0,3}#{1,2}\s+/m)[0];
-  const step = /^ {0,3}(?:#{2,3}\s+)?\d+\.\s/m.exec(body);
-  if (step && step.index < heading.index)
-    warnings.push(`${rel(md)}: [settings-order] Settings follows the first numbered step`);
-  if (!text.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "").includes("settings:"))
-    warnings.push(`${rel(md)}: [settings-resolution] body has no settings: resolution line`);
-
-  const cells = (line) => line.trim().replace(/^\|/, "").replace(/\|$/, "")
-    .split(/(?<!\\)\|/).map((cell) => cell.trim());
-  const lines = section.split("\n");
-  let count = 0;
-  for (let i = 1; i < lines.length; i++) {
-    if (!/^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[i])) continue;
-    const header = cells(lines[i - 1]);
-    const nameColumn = header.indexOf("Setting");
-    const defaultColumn = header.indexOf("Default");
-    if (nameColumn < 0 || defaultColumn < 0) continue;
-    while (i + 1 < lines.length && lines[i + 1].includes("|")) {
-      const row = cells(lines[++i]);
-      const name = (row[nameColumn] ?? "").replace(/^`+|`+$/g, "");
-      count++;
-      if (/(^|-)(token|secret|password|passphrase|api-key|private-key|credentials?)(-|$)/i.test(name) && !name.endsWith("-env"))
-        errors.push(`${rel(md)}: [settings-secret] credential setting name must end in -env`);
-      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name))
-        warnings.push(`${rel(md)}: [settings-name] setting name must be kebab-case`);
-      if (!row[defaultColumn])
-        warnings.push(`${rel(md)}: [settings-default] setting has an empty Default cell`);
-    }
-  }
-  if (count > 5)
-    warnings.push(`${rel(md)}: [settings-count] ${count} settings (max 5)`);
-};
-
-const validateBody = (md, text, skillPath) => {
+const validateBody = (md, text) => {
   const prose = bodyProse(text);
   for (const line of prose.split("\n"))
     if (/^\s*(?:Done when\s+)?<[^>]+>\s*$/.test(line))
       warnings.push(`${rel(md)}: [template-slot] unfilled template slot: ${line.trim()}`);
-  const headings = [...prose.matchAll(/^ {0,3}(#{1,6})\s+(.+)$/gm)];
-  for (let i = 0; i < headings.length; i++) {
-    const heading = headings[i];
-    if (!/^#{2,3}$/.test(heading[1]) || !/^\d+\.\s/.test(heading[2])) continue;
-    const next = headings.slice(i + 1).find((h) => h[1].length <= heading[1].length);
-    const section = prose.slice(heading.index + heading[0].length, next?.index ?? prose.length);
-    if (!/^Done when\b/m.test(section))
-      warnings.push(`${rel(md)}: [step-done-when] ${heading[0].trim()} has no Done when line`);
-  }
-
-  // shortcut: sentence boundaries use punctuation and Markdown blocks, refine if real prose needs a language parser.
-  const paragraphs = prose.replace(/^ {0,3}#{1,6}\s+.*$/gm, "")
-    .replace(/^\s*(?:[-*+] |\d+\. )/gm, "\n").split(/\n\s*\n/);
-  for (const paragraph of paragraphs)
-    for (const sentence of paragraph.trim().split(/[.!?]+["'’”*_)\]]*(?:\s+|$)/).filter(Boolean)) {
-      const words = sentence.trim().split(/\s+/).filter(Boolean).length;
-      if ((/(?:^|:)\s*repeat\b/i.test(sentence) || (/\buntil\b/i.test(sentence) && /\b(?:repeat|retry|rerun|re-run|poll|wait|keep|loop|iterate)\b/i.test(sentence))) && !/\d/.test(sentence))
-        warnings.push(`${rel(md)}: [bounded-loop] until/repeat sentence has no digit: ${sentence.trim().replace(/\s+/g, " ")}`);
-      if (words > SENTENCE_MAX_WORDS)
-        warnings.push(`${rel(md)}: [sentence-length] sentence has ${words} words (max ${SENTENCE_MAX_WORDS}): ${sentence.trim().replace(/\s+/g, " ")}`);
-    }
-
-  if (fs.existsSync(path.join(skillPath, "references", "harness-notes.md")))
-    for (const hit of prose.matchAll(/\b(?:Claude Code|Codex|AskUserQuestion)\b/g))
-      warnings.push(`${rel(md)}: [harness-name] ${hit[0]} belongs in references/harness-notes.md`);
 };
 
 const readFrontmatter = (fmBlock) => {
@@ -225,22 +134,11 @@ const readFrontmatter = (fmBlock) => {
   return { name, description: description?.replace(/^["']|["']$/g, "") };
 };
 
-const validateDescription = (md, d, fmBlock) => {
+const validateDescription = (md, d) => {
   if (d.length > DESCRIPTION_MAX_CHARS)
     errors.push(`${rel(md)}: description is ${d.length} chars (max ${DESCRIPTION_MAX_CHARS})`);
   if (/^<[^>]+>$/.test(d)) errors.push(`${rel(md)}: [template-slot] unfilled template slot in description`);
   else if (/<[a-z][^>]*>/i.test(d)) errors.push(`${rel(md)}: description contains an XML tag`);
-
-  // A hand-invoked skill is not discovered from its description.
-  if (/^disable-model-invocation:\s*true\s*$/m.test(fmBlock)) return;
-  if (d.length < DESCRIPTION_MIN_GOOD)
-    warnings.push(`${rel(md)}: description is ${d.length} chars — too short to carry identity plus triggers (aim ${DESCRIPTION_MIN_GOOD}-${DESCRIPTION_MAX_GOOD})`);
-  else if (d.length > DESCRIPTION_MAX_GOOD)
-    warnings.push(`${rel(md)}: description is ${d.length} chars — it has started summarising the body (aim ${DESCRIPTION_MIN_GOOD}-${DESCRIPTION_MAX_GOOD})`);
-  if (!/\b(use when|use this when|trigger)/i.test(d))
-    warnings.push(`${rel(md)}: description states no trigger ("Use when …") — agents cannot tell when to load it`);
-  if (/\b(I can|I will|you can use this|you should use)\b/i.test(d))
-    warnings.push(`${rel(md)}: description is not third person — mixed point-of-view degrades matching`);
 };
 
 // Resolve relative links from the markdown file's folder.
@@ -285,15 +183,10 @@ const validateSkill = (skillPath, folderName) => {
     if (/anthropic|claude/i.test(folderName))
       errors.push(`${rel(md)}: name contains the reserved word "anthropic" or "claude"`);
     if (!description) errors.push(`${rel(md)}: missing or empty description`);
-    else validateDescription(md, description, fm[1]);
+    else validateDescription(md, description);
   }
 
-  validateBody(md, text, skillPath);
-  validateSettings(md, text);
-
-  const lines = countLines(text);
-  if (lines > SKILL_MD_MAX_LINES)
-    warnings.push(`${rel(md)}: ${lines} lines (soft ceiling ${SKILL_MD_MAX_LINES}) — push run-specific material to references/ or prune`);
+  validateBody(md, text);
 
   for (const file of walkFiles(skillPath)) {
     if (file.endsWith(".md")) validateLinks(file);
@@ -321,6 +214,12 @@ for (const category of fs.existsSync(skillsDir) ? fs.readdirSync(skillsDir, { wi
   const categoryPath = path.join(skillsDir, category.name);
   if (!CATEGORY.test(category.name))
     errors.push(`${rel(categoryPath)}: category must be lowercase letters and single hyphens`);
+  // A collection README reserves a plugin category before its first skill ships.
+  const readme = path.join(categoryPath, "README.md");
+  if (fs.existsSync(readme)) {
+    skillCategories.add(category.name);
+    validateLinks(readme);
+  }
   for (const file of walkFiles(categoryPath)) {
     if (path.basename(file) !== "SKILL.md") continue;
     const depth = path.relative(skillsDir, path.dirname(file)).split(path.sep).length;
@@ -440,7 +339,7 @@ if (plugin) {
   const missing = expected.filter((d) => !listed.includes(d));
   const extra = listed.filter((d) => !expected.includes(d));
   if (missing.length || extra.length || listed.length !== new Set(listed).size)
-    errors.push(`${rel(pluginFile)}: "skills" must list each category folder that holds skills once` +
+    errors.push(`${rel(pluginFile)}: "skills" must list each category with skills or a README once` +
       (missing.length ? `; missing ${missing.map((d) => `./${d}`).join(", ")}` : "") +
       (extra.length ? `; not a skill category: ${extra.join(", ")}` : ""));
 }

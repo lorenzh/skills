@@ -162,15 +162,13 @@ test('rejects likely secrets by file:line and rule, never printing the value', (
   }
 });
 
-test('allows secret placeholders and the checking-before-publishing scanner and fixtures', (t) => {
-  const { root, write, run } = fixture(t);
+test('allows secret placeholders and short values', (t) => {
+  const { write, run } = fixture(t);
   write('skills/agents/sample/SKILL.md', markdown() + [
     'API_KEY=<your-api-key-goes-here>', 'token: ${{ secrets.GITHUB_TOKEN }}', 'export SECRET=$MY_LONG_SECRET_VARIABLE',
     'password = "xxxxxxxxxxxxxxxxxxxx"', 'api_key: ****************', 'TOKEN=…', 'TOKEN=...........................',
     'secret: short', 'Rotate the token: it may sit in git history.', 'gh' + 'p_tooShort', '',
   ].join('\n'));
-  fs.cpSync(new URL('../skills/publishing/checking-before-publishing/', import.meta.url),
-    path.join(root, 'skills/publishing/checking-before-publishing'), { recursive: true });
   const r = run();
   assert.doesNotMatch(r.stdout, /likely secret/, r.stdout);
   assert.equal(r.status, 0, r.stdout);
@@ -183,13 +181,13 @@ const scanSecret = (t, line) => {
   return run();
 };
 
-test('redacts a secret in a sentence-length warning (R4-01)', (t) => {
+test('redacts a secret in a template warning (R4-01)', (t) => {
   const { write, run } = fixture(t);
   const value = 'Zq9Xw8Vu7Ts6' + 'Rr5Qp4Oo3Nn2';
-  write('skills/agents/sample/SKILL.md', markdown() + Array(30).fill('word').join(' ') + ' to' + 'ken=' + value + '.\n');
+  write('skills/agents/sample/SKILL.md', markdown() + '<token=' + value + '>\n');
   const r = run();
   assert.equal(r.status, 1, r.stdout);
-  assert.match(r.stdout, /\[sentence-length\].*\[redacted\]/, r.stdout);
+  assert.match(r.stdout, /\[template-slot\].*\[redacted\]/, r.stdout);
   assert.ok(!r.stdout.includes(value), r.stdout);
 });
 
@@ -223,10 +221,10 @@ test('reads an unquoted value through a backslash and redacts all of it (R5-01)'
   assert.equal(r.status, 1, r.stdout);
   assert.match(r.stdout, /x\.txt:1: \[secret-assignment\] likely secret/);
   const { write, run } = fixture(t);
-  write('skills/agents/sample/SKILL.md', markdown() + Array(30).fill('word').join(' ') + ' to' + 'ken=Zq9Xw8Vu7Ts6' +
-    'Rr5Qp4\\!Secret' + 'Suffix.\n');
+  write('skills/agents/sample/SKILL.md', markdown() + '<token=Zq9Xw8Vu7Ts6' +
+    'Rr5Qp4\\!Secret' + 'Suffix>\n');
   const w = run();
-  assert.match(w.stdout, /\[sentence-length\].*\[redacted\]/, w.stdout);
+  assert.match(w.stdout, /\[template-slot\].*\[redacted\]/, w.stdout);
   assert.ok(!w.stdout.includes('Suffix'), w.stdout);
 });
 
@@ -258,10 +256,10 @@ test('reads an unquoted value through literal \\r and \\n escapes and redacts al
   assert.equal(r.status, 1, r.stdout);
   assert.match(r.stdout, /x\.txt:1: \[secret-assignment\] likely secret/);
   const { write, run } = fixture(t);
-  write('skills/agents/sample/SKILL.md', markdown() + Array(30).fill('word').join(' ') + ' to' + 'ken=Zq9Xw8Vu7Ts6' +
-    'Rr5Qp4\\nSecret' + 'Suffix.\n');
+  write('skills/agents/sample/SKILL.md', markdown() + '<token=Zq9Xw8Vu7Ts6' +
+    'Rr5Qp4\\nSecret' + 'Suffix>\n');
   const w = run();
-  assert.match(w.stdout, /\[sentence-length\].*\[redacted\]/, w.stdout);
+  assert.match(w.stdout, /\[template-slot\].*\[redacted\]/, w.stdout);
   assert.ok(!w.stdout.includes('Suffix'), w.stdout);
 });
 
@@ -322,48 +320,34 @@ test('keeps name constraints', (t) => {
 
 test('warnings still exit zero', (t) => {
   const { write, run } = fixture(t);
-  write('skills/agents/sample/SKILL.md', markdown('sample', 'I can help.') + '\n'.repeat(301));
+  write('skills/agents/sample/SKILL.md', markdown());
   write('skills/agents/sample/references/unlinked.md', '# Reference');
   write('skills/agents/empty/.gitkeep');
   const r = run();
   assert.equal(r.status, 0, r.stderr);
-  for (const warning of [/too short/, /no trigger/, /not third person/, /soft ceiling/, /not linked/, /has no SKILL.md/])
+  for (const warning of [/not linked/, /has no SKILL.md/])
     assert.match(r.stdout, warning);
 });
 
 const ignoredBody = (text) => `\n\`\`\`md\n${text}\n\`\`\`\n~~~md\n${text}\n~~~\n` +
   text.split('\n').map((line) => `\`\`${line}\`\`\n| ${line} | ignored |\n`).join('');
 
-for (const [rule, positive, negative] of [
-  ['step-done-when', '## 1. First\nRead it.\n### Detail\nNo outcome.\n## 2. Next\nDone when saved.\n### 3. Third\nRead it.\n## End\nDone when saved.',
-    '## 1. First\n### Detail\nDone when saved.\n## 2. Next\nDone when saved.\n### 3. Third\nDone when saved.'],
-  ['bounded-loop', 'Repeat the check.\nWait UNTIL ready.\nRepeat `a | b` then stop.\nOn failure: repeat the check.',
-    'Repeat at most 3 times. Wait until 2 checks pass. Repeated checks are fine. Until now, 1 check passed. The summary does not repeat them. Leave it empty until the workflow starts.'],
-  ['sentence-length', Array(31).fill('word').join(' ') + '.', '**' + Array(30).fill('word').join(' ') + '.** A short sentence.'],
-  ['harness-name', 'Claude Code, Codex and AskUserQuestion.', 'Read the harness notes.'],
-]) {
-  test(`${rule} warns on prose and ignores excluded content`, (t) => {
-    const { write, run } = fixture(t);
-    if (rule === 'harness-name') {
-      write('skills/agents/sample/references/harness-notes.md', positive);
-    }
-    // Frontmatter is excluded even when it contains warning candidates.
-    const doc = markdown('sample', description + ' Repeat until ready. Codex. ' + Array(31).fill('word').join(' ') + '.');
-    write('skills/agents/sample/SKILL.md', doc + positive + '\n');
-    const hit = run();
-    assert.equal(hit.status, 0, hit.stdout + hit.stderr);
-    const count = { 'step-done-when': 2, 'bounded-loop': 4, 'sentence-length': 1, 'harness-name': 3 }[rule];
-    assert.equal(hit.stdout.split(`[${rule}]`).length - 1, count, hit.stdout);
-    write('skills/agents/sample/SKILL.md', doc + negative + ignoredBody(positive) + '\nExample | Notes\n--- | ---\n' + positive.split('\n').map((line) => `${line} | ignored`).join('\n'));
-    const clean = run();
-    assert.equal(clean.status, 0, clean.stdout + clean.stderr);
-    assert.ok(!clean.stdout.includes(`[${rule}]`), clean.stdout);
-    if (rule === 'harness-name') {
-      write('skills/agents/other/SKILL.md', markdown('other') + positive);
-      assert.ok(!run().stdout.includes('[harness-name]'), 'harness names need a harness-notes reference');
-    }
-  });
-}
+test('accepts free-form skills without imposing style or settings conventions', (t) => {
+  const { write, run } = fixture(t);
+  write('skills/agents/sample/SKILL.md', markdown('sample', 'I can review changes.') + `
+## 1. Review
+Repeat until the diff is clear. ${'word '.repeat(35)}.
+## Settings
+| Setting | Default |
+| --- | --- |
+| api-key | environment |
+| customMode | |
+` + '\n'.repeat(301));
+  write('skills/agents/long/SKILL.md', markdown('long', 'a'.repeat(1024)));
+  const r = run();
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.doesNotMatch(r.stdout, /WARN/);
+});
 
 test('flags unfilled template slots outside code; an unfilled description fails instead of reading as XML', (t) => {
   const { write, run } = fixture(t);
@@ -375,74 +359,6 @@ test('flags unfilled template slots outside code; an unfilled description fails 
   assert.doesNotMatch(r.stdout, /XML tag/);
 });
 
-const settingsTable = (rows) => '## Settings\n\n| Setting | Controls | Allowed values | Default |\n' +
-  '| --- | --- | --- | --- |\n' + rows.map(([name, value = 'auto']) => `| ${name} | Behavior | auto | ${value} |`).join('\n') + '\n';
-const resolutionStep = '## 1. Resolve settings\nPrint `settings: mode=auto (default)`.\nDone when printed.\n';
-
-for (const [rule, positive, negative, status] of [
-  ['settings-secret', settingsTable(['token', 'client-secret', 'password', 'api-key'].map((name) => [name, 'sensitive-cell-value'])) + resolutionStep,
-    settingsTable(['token-env', 'client-secret-env', 'password-env', 'api-key-env', 'prefix-key'].map((name) => [name])) + resolutionStep, 1],
-  ['settings-count', settingsTable(Array.from({ length: 6 }, (_, i) => [`mode-${i}`])) + resolutionStep,
-    settingsTable(Array.from({ length: 5 }, (_, i) => [`mode-${i}`])) + resolutionStep, 0],
-  ['settings-name', settingsTable([['Bad_Name']]) + resolutionStep,
-    settingsTable([['`run-mode`']]) + resolutionStep, 0],
-  ['settings-default', settingsTable([['mode', '   ']]) + resolutionStep,
-    settingsTable([['mode', 'auto']]) + resolutionStep, 0],
-  ['settings-order', resolutionStep + settingsTable([['mode']]),
-    settingsTable([['mode']]) + resolutionStep, 0],
-  ['settings-resolution', settingsTable([['mode']]) + '## 1. Resolve\nRead settings.\nDone when resolved.\n',
-    settingsTable([['mode']]) + resolutionStep, 0],
-]) {
-  test(`${rule} detects a violation`, (t) => {
-    const { write, run } = fixture(t);
-    write('skills/agents/sample/SKILL.md', markdown() + positive);
-    const r = run();
-    assert.equal(r.status, status, r.stdout + r.stderr);
-    assert.ok(r.stdout.includes(`[${rule}]`), r.stdout);
-    assert.ok(!r.stdout.includes('sensitive-cell-value'), r.stdout);
-  });
-
-  test(`${rule} accepts a valid setting`, (t) => {
-    const { write, run } = fixture(t);
-    write('skills/agents/sample/SKILL.md', markdown() + negative);
-    const r = run();
-    assert.equal(r.status, 0, r.stdout + r.stderr);
-    assert.doesNotMatch(r.stdout, /\[settings-/);
-  });
-}
-
-test('settings checks ignore tables outside Settings and fenced Settings examples', (t) => {
-  const { write, run } = fixture(t);
-  const invalid = settingsTable(Array.from({ length: 6 }, () => ['Secret_Key', '']));
-  write('skills/agents/sample/SKILL.md', markdown() + settingsTable([['mode']]) + resolutionStep +
-    '## Other\n' + invalid.replace('## Settings\n', '') + '\n```md\n' + invalid + '\n```\n');
-  const r = run();
-  assert.equal(r.status, 0, r.stdout + r.stderr);
-  assert.doesNotMatch(r.stdout, /\[settings-/);
-  write('skills/agents/sample/SKILL.md', markdown() + '```md\n' + invalid + '\n```\n');
-  assert.doesNotMatch(run().stdout, /\[settings-/);
-});
-
-test('settings parser accepts reordered columns, optional border pipes and escaped pipes', (t) => {
-  const { write, run } = fixture(t);
-  write('skills/agents/sample/SKILL.md', markdown() + '## Settings\n\n' +
-    'Default | Allowed values | Setting | Controls\n' +
-    '--- | --- | --- | ---\n' +
-    'auto | auto \\| manual | run-mode | Behavior\n\n' + resolutionStep);
-  const r = run();
-  assert.equal(r.status, 0, r.stdout + r.stderr);
-  assert.doesNotMatch(r.stdout, /\[settings-/);
-});
-
-test('settings resolution must occur in the body, not frontmatter', (t) => {
-  const { write, run } = fixture(t);
-  write('skills/agents/sample/SKILL.md', markdown('sample', description + ' settings: mode=auto') + settingsTable([['mode']]));
-  assert.match(run().stdout, /\[settings-resolution\]/);
-  write('skills/agents/sample/SKILL.md', markdown() + settingsTable([['mode']]) +
-    '```text\nsettings: mode=auto (default)\n```\n');
-  assert.doesNotMatch(run().stdout, /\[settings-resolution\]/);
-});
-
 test('help exits zero without inspecting layout', (t) => {
   const { write, run } = fixture(t);
   write('skills/SKILL.md', 'invalid');
@@ -451,9 +367,7 @@ test('help exits zero without inspecting layout', (t) => {
     assert.equal(r.status, 0);
     assert.match(r.stdout, /Usage: node scripts\/validate-skills.mjs/);
     assert.doesNotMatch(r.stdout, /ERROR/);
-    for (const rule of ['step-done-when', 'bounded-loop', 'sentence-length', 'harness-name',
-      'settings-secret', 'settings-count', 'settings-name', 'settings-default', 'settings-order', 'settings-resolution'])
-      assert.ok(r.stdout.includes(rule), r.stdout);
+    assert.match(r.stdout, /template-slot/);
   }
 });
 
@@ -520,10 +434,22 @@ test('accepts plugin manifests that match the skill categories', (t) => {
   assert.equal(r.status, 0, r.stdout);
 });
 
+test('a documented collection can ship its first skill without manifest changes', (t) => {
+  const f = pluginFixture(t, { skills: ['./skills/agents', './skills/terminal', './skills/development'] });
+  f.write('skills/development/README.md', '# Development');
+  const empty = f.run();
+  assert.equal(empty.status, 0, empty.stdout);
+  assert.match(empty.stdout, /2 skill\(s\) checked: 0 error\(s\), 0 warning/);
+  f.write('skills/development/debug/SKILL.md', markdown('debug'));
+  const populated = f.run();
+  assert.equal(populated.status, 0, populated.stdout);
+  assert.match(populated.stdout, /3 skill\(s\) checked: 0 error\(s\), 0 warning/);
+});
+
 for (const [label, skills, error] of [
   ['missing category', ['./skills/agents'], /missing \.\/skills\/terminal/],
   ['category without skills', ['./skills/agents', './skills/terminal', './skills/empty'], /not a skill category: skills\/empty/],
-  ['duplicate entry', ['./skills/agents', './skills/terminal', 'skills/agents/'], /must list each category folder that holds skills once/],
+  ['duplicate entry', ['./skills/agents', './skills/terminal', 'skills/agents/'], /must list each category with skills or a README once/],
 ]) {
   test(`plugin.json skills must equal the skill categories: ${label}`, (t) => {
     const r = pluginFixture(t, { skills }).run();

@@ -8,7 +8,7 @@ No build and no dependencies — the deliverables are the skill folders.
 | Task | Command |
 |---|---|
 | Scaffold a skill | `node scripts/new-skill.mjs <category>/<name>` |
-| Scaffold a tier-2 skill with evals | `node scripts/new-skill.mjs <category>/<name> --evals` |
+| Scaffold a skill with evals | `node scripts/new-skill.mjs <category>/<name> --evals` |
 | Validate all skills | `node scripts/validate-skills.mjs` |
 | Run script tests | `npm test` |
 | List what the CLI discovers | `npx skills add ./ --list` |
@@ -19,9 +19,9 @@ No build and no dependencies — the deliverables are the skill folders.
 | Path | Holds |
 |---|---|
 | `skills/<category>/<name>/` | One skill: `SKILL.md`, optional `references/`, `scripts/`, `tests/`, `templates/` |
-| `evals/<category>/<name>/` | Eval scenarios (`evals.json`) and inputs per tier-2 skill in the same category; not installed |
+| `evals/<category>/<name>/` | Eval scenarios (`evals.json`) and inputs per skill in the same category; not installed |
 | `skills/agents/writing-skills/templates/SKILL.md.tmpl` | Authoritative skill skeleton for `new-skill.mjs` |
-| `templates/evals/` | Tier-2 eval scaffold source for `new-skill.mjs --evals` |
+| `templates/evals/` | Behavioral eval scaffold source for `new-skill.mjs --evals` |
 | `scripts/` | Repo tooling (Node, no dependencies) |
 | `.claude-plugin/` | Claude plugin manifest (`plugin.json`, one `skills` entry per category) and marketplace (`marketplace.json`) |
 | `.codex-plugin/`, `.agents/plugins/` | Codex plugin manifest (`plugin.json`, `skills` is `./skills/`; Codex scans it recursively) and Codex marketplace (`marketplace.json`) |
@@ -31,24 +31,21 @@ No build and no dependencies — the deliverables are the skill folders.
 
 | Category | Holds |
 |---|---|
-| `publishing` | Getting a project listed and checking content before it goes public |
+| `development` | Development stack. Keep the category README so the plugin manifests can include it before its first skill. |
 | `research` | Research workflows with several models and evidence checks |
 | `agents` | Dispatching, reviewing and shipping work between coding agents |
 | `git` | Git workflows: worktrees, branches |
 | `github` | GitHub issue and milestone work |
 | `terminal` | Terminal app control, captures and recordings |
 | `shipping` | Releases, CI waits and landing pull requests |
-| `audio` | Voice cloning and speech generation |
-| `video` | Video planning, scripting, pacing, coverage checks and editing |
 
 ## Skills
 
 | Skill | Category |
 |---|---|
-| [listing-a-project](skills/publishing/listing-a-project/SKILL.md) | `publishing` |
 | [researching-with-two-models](skills/research/researching-with-two-models/SKILL.md) | `research` |
 | [reviewing-specs](skills/research/reviewing-specs/SKILL.md) | `research` |
-| [checking-before-publishing](skills/publishing/checking-before-publishing/SKILL.md) | `publishing` |
+| [evaluating-skills](skills/agents/evaluating-skills/SKILL.md) | `agents` |
 | [writing-skills](skills/agents/writing-skills/SKILL.md) | `agents` |
 | [competing-implementations](skills/agents/competing-implementations/SKILL.md) | `agents` |
 | [reviewing-across-families](skills/agents/reviewing-across-families/SKILL.md) | `agents` |
@@ -57,8 +54,6 @@ No build and no dependencies — the deliverables are the skill folders.
 | [creating-worktrees](skills/git/creating-worktrees/SKILL.md) | `git` |
 | [extracting-repos-from-monorepo](skills/git/extracting-repos-from-monorepo/SKILL.md) | `git` |
 | [driving-terminal-apps](skills/terminal/driving-terminal-apps/SKILL.md) | `terminal` |
-| [directing-videos](skills/video/directing-videos/SKILL.md) | `video` |
-| [editing-videos](skills/video/editing-videos/SKILL.md) | `video` |
 | [suggesting-skills](skills/agents/suggesting-skills/SKILL.md) | `agents` |
 | [orchestrating-agents](skills/agents/orchestrating-agents/SKILL.md) | `agents` |
 | [preparing-issue-pipelines](skills/agents/preparing-issue-pipelines/SKILL.md) | `agents` |
@@ -72,12 +67,10 @@ No build and no dependencies — the deliverables are the skill folders.
 | [planning-milestones](skills/github/planning-milestones/SKILL.md) | `github` |
 | [filing-issues](skills/github/filing-issues/SKILL.md) | `github` |
 | [using-gh-rest](skills/github/using-gh-rest/SKILL.md) | `github` |
-| [cloning-voices-with-kittentts](skills/audio/cloning-voices-with-kittentts/SKILL.md) | `audio` |
-| [mixing-audio](skills/audio/mixing-audio/SKILL.md) | `audio` |
 
 ## Conventions
 
-- Keep skills generic; values that differ per user or project become settings; see [settings.md](skills/agents/writing-skills/references/settings.md).
+- Keep skills generic. Put local preferences in user or project rules and use sensible defaults.
 - `name` in frontmatter equals the folder name: lowercase letters, digits, hyphens, max. 64 characters, never "anthropic" or "claude".
 - Keep skills exactly two levels deep: `skills/<category>/<name>/`. Category names use lowercase letters and single hyphens.
 - Keep skill names unique across categories. The frontmatter name equals the leaf folder name.
@@ -91,9 +84,9 @@ No build and no dependencies — the deliverables are the skill folders.
 
 ## Writing a skill
 
-[writing-skills](skills/agents/writing-skills/SKILL.md) is the authoritative guide for authoring and testing skills.
+[writing-skills](skills/agents/writing-skills/SKILL.md) guides authoring. Use [evaluating-skills](skills/agents/evaluating-skills/SKILL.md) for behavioral comparisons and discovery tests.
 
-- Tier-2 evals live in `evals/<category>/<name>/evals.json`.
+- Behavioral evals live in `evals/<category>/<name>/evals.json`.
 - Before a commit that touches `skills/`, run `node scripts/validate-skills.mjs`. It must exit 0.
 
 ## Git
