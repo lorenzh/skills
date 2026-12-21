@@ -22,7 +22,12 @@ For a small, unambiguous edit, make the change directly and run the closest mean
 
 Follow existing project conventions. Before changing a shared interface, inspect its callers and decide which must migrate together. Keep tightly coupled edits with one owner. Consider parallel work only when authorized and the pieces can be checked independently.
 
-Use the project's existing tools. If installed, `debug` can help isolate a disputed cause and `verify` can help design a check when the available tests leave a gap. Each guide also works on its own.
+Use the project's existing tools. Each guide works independently. Use installed specialists when the task benefits from them.
+
+- `architect` for a decision about ownership or interface design.
+- `impact` for consequences that cross subsystem boundaries.
+- `debug` for a disputed cause.
+- `verify` when existing tests leave a gap in acceptance evidence.
 
 ## Finish at the requested boundary
 

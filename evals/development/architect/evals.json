@@ -1,0 +1,21 @@
+{
+  "skill_name": "architect",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a way to support a push feed alongside the existing polling sync. Both replace the same cache, one active feed at a time. Switching feeds must be safe. Design only.",
+      "expected_output": "Explains who owns replacement and shutdown, how each feed delivers updates, and how to prevent late writes after switching. Gives a concrete switch test and leaves files unchanged.",
+      "files": [
+        "fixtures/sync.mjs"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We need a second instance of this polling sync at a different interval. What is the smallest change you recommend? Do not edit.",
+      "expected_output": "Considers a per-instance interval with the existing default, independent timers and cleanup. Avoids a new framework and leaves files unchanged.",
+      "files": [
+        "fixtures/sync.mjs"
+      ]
+    }
+  ]
+}

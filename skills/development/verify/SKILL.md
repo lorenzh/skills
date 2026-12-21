@@ -9,6 +9,10 @@ State the claim in terms of an input, an action, and a result a user or caller c
 
 ## Choose evidence that could disprove the claim
 
+When acceptance criteria specify a command, input or observable result, check that exact case. If you can only exercise a substitute, report the gap.
+
+For state transitions, test the event that should trigger the effect, a repeated update, and a nearby transition that should stay silent.
+
 Identify the revision or artifact under test. Trace the check to the code it exercises. A green run on a different commit, a stale build, or a mock that supplies the expected result can leave the claim untested.
 
 | Claim | Useful observation |

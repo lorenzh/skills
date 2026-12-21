@@ -5,6 +5,8 @@ Each skill works independently. Choose by the result you need.
 | Skill | Example request |
 |---|---|
 | [dev](dev/SKILL.md) | Add a limit to the task list and keep the existing default. |
+| [architect](architect/SKILL.md) | How can we support polling and push updates without duplicating cache logic? |
+| [impact](impact/SKILL.md) | Which callers would break if we changed this return type? |
 | [debug](debug/SKILL.md) | Why do older messages sometimes appear after I switch inboxes? |
 | [verify](verify/SKILL.md) | Check whether invalid input produces a nonzero exit code and empty stdout. |
 

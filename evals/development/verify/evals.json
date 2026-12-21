@@ -20,6 +20,14 @@
         "fixtures/limit.mjs",
         "fixtures/limit.test.mjs"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Check notify without changing it. It should fire only when an existing queued or running task becomes done.",
+      "expected_output": "Exercises both valid transitions, a repeated update, a first sighting and a nearby silent transition. Reports the incorrect notification when queued becomes running.",
+      "files": [
+        "fixtures/notify.mjs"
+      ]
     }
   ]
 }
