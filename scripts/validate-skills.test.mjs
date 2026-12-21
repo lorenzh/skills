@@ -162,15 +162,13 @@ test('rejects likely secrets by file:line and rule, never printing the value', (
   }
 });
 
-test('allows secret placeholders and the checking-before-publishing scanner and fixtures', (t) => {
-  const { root, write, run } = fixture(t);
+test('allows secret placeholders and short values', (t) => {
+  const { write, run } = fixture(t);
   write('skills/agents/sample/SKILL.md', markdown() + [
     'API_KEY=<your-api-key-goes-here>', 'token: ${{ secrets.GITHUB_TOKEN }}', 'export SECRET=$MY_LONG_SECRET_VARIABLE',
     'password = "xxxxxxxxxxxxxxxxxxxx"', 'api_key: ****************', 'TOKEN=…', 'TOKEN=...........................',
     'secret: short', 'Rotate the token: it may sit in git history.', 'gh' + 'p_tooShort', '',
   ].join('\n'));
-  fs.cpSync(new URL('../skills/publishing/checking-before-publishing/', import.meta.url),
-    path.join(root, 'skills/publishing/checking-before-publishing'), { recursive: true });
   const r = run();
   assert.doesNotMatch(r.stdout, /likely secret/, r.stdout);
   assert.equal(r.status, 0, r.stdout);
@@ -436,10 +434,22 @@ test('accepts plugin manifests that match the skill categories', (t) => {
   assert.equal(r.status, 0, r.stdout);
 });
 
+test('a documented collection can ship its first skill without manifest changes', (t) => {
+  const f = pluginFixture(t, { skills: ['./skills/agents', './skills/terminal', './skills/development'] });
+  f.write('skills/development/README.md', '# Development');
+  const empty = f.run();
+  assert.equal(empty.status, 0, empty.stdout);
+  assert.match(empty.stdout, /2 skill\(s\) checked: 0 error\(s\), 0 warning/);
+  f.write('skills/development/debug/SKILL.md', markdown('debug'));
+  const populated = f.run();
+  assert.equal(populated.status, 0, populated.stdout);
+  assert.match(populated.stdout, /3 skill\(s\) checked: 0 error\(s\), 0 warning/);
+});
+
 for (const [label, skills, error] of [
   ['missing category', ['./skills/agents'], /missing \.\/skills\/terminal/],
   ['category without skills', ['./skills/agents', './skills/terminal', './skills/empty'], /not a skill category: skills\/empty/],
-  ['duplicate entry', ['./skills/agents', './skills/terminal', 'skills/agents/'], /must list each category folder that holds skills once/],
+  ['duplicate entry', ['./skills/agents', './skills/terminal', 'skills/agents/'], /must list each category with skills or a README once/],
 ]) {
   test(`plugin.json skills must equal the skill categories: ${label}`, (t) => {
     const r = pluginFixture(t, { skills }).run();

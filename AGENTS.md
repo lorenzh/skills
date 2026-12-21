@@ -31,24 +31,20 @@ No build and no dependencies — the deliverables are the skill folders.
 
 | Category | Holds |
 |---|---|
-| `publishing` | Getting a project listed and checking content before it goes public |
+| `development` | Development stack. Keep the category README so the plugin manifests can include it before its first skill. |
 | `research` | Research workflows with several models and evidence checks |
 | `agents` | Dispatching, reviewing and shipping work between coding agents |
 | `git` | Git workflows: worktrees, branches |
 | `github` | GitHub issue and milestone work |
 | `terminal` | Terminal app control, captures and recordings |
 | `shipping` | Releases, CI waits and landing pull requests |
-| `audio` | Voice cloning and speech generation |
-| `video` | Video planning, scripting, pacing, coverage checks and editing |
 
 ## Skills
 
 | Skill | Category |
 |---|---|
-| [listing-a-project](skills/publishing/listing-a-project/SKILL.md) | `publishing` |
 | [researching-with-two-models](skills/research/researching-with-two-models/SKILL.md) | `research` |
 | [reviewing-specs](skills/research/reviewing-specs/SKILL.md) | `research` |
-| [checking-before-publishing](skills/publishing/checking-before-publishing/SKILL.md) | `publishing` |
 | [evaluating-skills](skills/agents/evaluating-skills/SKILL.md) | `agents` |
 | [writing-skills](skills/agents/writing-skills/SKILL.md) | `agents` |
 | [competing-implementations](skills/agents/competing-implementations/SKILL.md) | `agents` |
@@ -58,8 +54,6 @@ No build and no dependencies — the deliverables are the skill folders.
 | [creating-worktrees](skills/git/creating-worktrees/SKILL.md) | `git` |
 | [extracting-repos-from-monorepo](skills/git/extracting-repos-from-monorepo/SKILL.md) | `git` |
 | [driving-terminal-apps](skills/terminal/driving-terminal-apps/SKILL.md) | `terminal` |
-| [directing-videos](skills/video/directing-videos/SKILL.md) | `video` |
-| [editing-videos](skills/video/editing-videos/SKILL.md) | `video` |
 | [suggesting-skills](skills/agents/suggesting-skills/SKILL.md) | `agents` |
 | [orchestrating-agents](skills/agents/orchestrating-agents/SKILL.md) | `agents` |
 | [preparing-issue-pipelines](skills/agents/preparing-issue-pipelines/SKILL.md) | `agents` |
@@ -73,8 +67,6 @@ No build and no dependencies — the deliverables are the skill folders.
 | [planning-milestones](skills/github/planning-milestones/SKILL.md) | `github` |
 | [filing-issues](skills/github/filing-issues/SKILL.md) | `github` |
 | [using-gh-rest](skills/github/using-gh-rest/SKILL.md) | `github` |
-| [cloning-voices-with-kittentts](skills/audio/cloning-voices-with-kittentts/SKILL.md) | `audio` |
-| [mixing-audio](skills/audio/mixing-audio/SKILL.md) | `audio` |
 
 ## Conventions
 

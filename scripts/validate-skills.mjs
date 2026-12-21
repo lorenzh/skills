@@ -214,6 +214,12 @@ for (const category of fs.existsSync(skillsDir) ? fs.readdirSync(skillsDir, { wi
   const categoryPath = path.join(skillsDir, category.name);
   if (!CATEGORY.test(category.name))
     errors.push(`${rel(categoryPath)}: category must be lowercase letters and single hyphens`);
+  // A collection README reserves a plugin category before its first skill ships.
+  const readme = path.join(categoryPath, "README.md");
+  if (fs.existsSync(readme)) {
+    skillCategories.add(category.name);
+    validateLinks(readme);
+  }
   for (const file of walkFiles(categoryPath)) {
     if (path.basename(file) !== "SKILL.md") continue;
     const depth = path.relative(skillsDir, path.dirname(file)).split(path.sep).length;
@@ -333,7 +339,7 @@ if (plugin) {
   const missing = expected.filter((d) => !listed.includes(d));
   const extra = listed.filter((d) => !expected.includes(d));
   if (missing.length || extra.length || listed.length !== new Set(listed).size)
-    errors.push(`${rel(pluginFile)}: "skills" must list each category folder that holds skills once` +
+    errors.push(`${rel(pluginFile)}: "skills" must list each category with skills or a README once` +
       (missing.length ? `; missing ${missing.map((d) => `./${d}`).join(", ")}` : "") +
       (extra.length ? `; not a skill category: ${extra.join(", ")}` : ""));
 }

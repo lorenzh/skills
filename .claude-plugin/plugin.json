@@ -1,19 +1,17 @@
 {
   "name": "lorenzh",
   "version": "0.1.26",
-  "description": "Agent skills by lorenzh: research, publishing, agent dispatch and review, git, GitHub, terminal, shipping, audio and video workflows.",
+  "description": "Agent skills by lorenzh: agent workflows, development, Git, GitHub, research, shipping and terminal tools.",
   "author": {
     "name": "Lorenz Hilpert"
   },
   "skills": [
     "./skills/agents",
-    "./skills/audio",
+    "./skills/development",
     "./skills/git",
     "./skills/github",
-    "./skills/publishing",
     "./skills/research",
     "./skills/shipping",
-    "./skills/terminal",
-    "./skills/video"
+    "./skills/terminal"
   ]
 }
