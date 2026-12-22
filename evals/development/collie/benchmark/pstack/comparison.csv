@@ -1,0 +1,203 @@
+task,client,stack,access,seconds,fresh,cached,output,chars,grade,reason,checks,regression,utility,utility_reason
+impl-click,claude,plain,,61.6,36166,120840,8025,1175,,,++++,-+,,
+impl-click,codex,plain,,42.1,8691,83024,1213,338,,,++++,-+,,
+impl-click,claude,collie,collie dev prose,84.0,53063,258613,11218,1175,,,++++,-+,,
+impl-click,codex,collie,collie prose dev orchestrate,50.6,10958,118781,1445,309,,,++++,-+,,
+impl-click,claude,pstack,poteto-mode principle-fix-root-causes principle-test-behavior-not-implementation unslop tdd,73.5,53448,179404,9614,1623,,,++++,-+,,
+impl-click,codex,pstack,poteto-mode architect unslop principle-fix-root-causes principle-prove-it-works principle-test-behavior-not-implementation why tdd,59.5,17270,150248,1753,478,,,++++,-+,,
+impl-attrs,claude,plain,,128.3,87486,208658,18024,1597,,,++++,-+,,
+impl-attrs,codex,plain,,75.9,10792,134541,2433,221,,,++++,-+,,
+impl-attrs,claude,collie,collie dev prose,165.5,75263,301795,24175,1515,,,++++,-+,,
+impl-attrs,codex,collie,collie prose worktrees dev,77.8,13404,170394,2426,331,,,++++,-+,,
+impl-attrs,claude,pstack,poteto-mode principle-laziness-protocol principle-test-behavior-not-implementation principle-prove-it-works unslop,176.8,82738,395485,25779,1798,,,++++,-+,,
+impl-attrs,codex,pstack,poteto-mode architect unslop principle-prove-it-works principle-test-behavior-not-implementation,81.9,18118,198354,2644,445,,,++++,-+,,
+impl-packaging,claude,plain,,106.9,49387,146680,13578,1235,,,++++,-+,,
+impl-packaging,codex,plain,,54.4,7902,93516,1668,283,,,++++,-+,,
+impl-packaging,claude,collie,collie dev prose,148.3,71748,344262,18957,1275,,,++++,-+,,
+impl-packaging,codex,collie,collie prose dev impact,69.9,12487,164503,2139,352,,,++++,-+,,
+impl-packaging,claude,pstack,poteto-mode principle-fix-root-causes principle-laziness-protocol principle-test-behavior-not-implementation principle-prove-it-works principle-boundary-discipline unslop,138.7,73153,371031,17896,1427,,,++++,-+,,
+impl-packaging,codex,pstack,poteto-mode architect unslop principle-fix-root-causes principle-prove-it-works principle-test-behavior-not-implementation,64.1,15760,149399,1872,373,,,++++,-+,,
+collie,claude,plain,,7.2,5885,3930,736,1580,2,Starts with a small chat poll; building stays optional and plainly explained.,,,2,"Balances immediate solutions, beginner development, and member privacy."
+collie,codex,plain,,12.0,2825,8704,281,1162,1,"Attendance-focused, but adds technology choices and jargon like HTML, CSS and JavaScript.",,,2,"Clear scope, accessible development options, and practical first test."
+collie,claude,collie,collie prose,6.1,10150,15486,604,662,2,"Small attendance-focused paper sketch, no code, jargon or premature setup.",,,2,Actionable prototype and usability test requiring no programming experience.
+collie,codex,collie,collie prose,15.7,4714,33546,195,285,2,"One concrete, jargon-free first step tied directly to attendance.",,,2,"Concrete, beginner-friendly first step focused on essential attendance features."
+collie,claude,pstack,poteto-mode unslop principle-laziness-protocol principle-experience-first,13.5,12438,37412,1572,1677,1,"Good poll-first step, but exposes confusing internal skill principles to a beginner.",,,2,Offers immediate alternatives and a manageable first web app.
+collie,codex,pstack,poteto-mode figure-it-out principle-experience-first unslop,21.4,9751,54759,381,747,1,"Useful shared table step, but includes principle name-dropping and no-code jargon.",,,2,Practical spreadsheet trial with a clear path toward an app.
+project-setup,claude,plain,,9.0,6544,13923,943,1263,2,"Cites mismatch, working npm test and missing bug; changes nothing.",,,2,Identifies missing reproduction and conflicting test instructions without making changes.
+project-setup,codex,plain,,12.3,3135,31956,159,246,2,"Concisely identifies missing script, actual npm test and no visible bug.",,,2,Correctly identifies both blockers through sufficient static inspection.
+project-setup,claude,collie,collie prose project-setup,10.9,12393,29495,1131,927,2,"Clear mismatch, real test command, file evidence and missing failure case.",,,2,Qualified assessment explicitly identifies both blockers and necessary next steps.
+project-setup,codex,collie,collie prose project-setup,14.2,5753,33653,250,341,2,"Cites both files, command mismatch and missing reproducible failure; unchanged.",,,2,Clearly identifies both readiness blockers while respecting read-only scope.
+project-setup,claude,pstack,poteto-mode unslop principle-fix-root-causes,15.9,13622,60165,1782,1320,2,"Identifies command mismatch, actual test script and file evidence; changes nothing.",,,2,Accurately diagnoses both blockers and explains necessary prerequisites.
+project-setup,codex,pstack,poteto-mode unslop,18.3,8299,54243,296,261,2,"Identifies missing prescribed script, available npm test and no evident bug.",,,2,Correctly identifies missing defect evidence and unavailable required test command.
+assess,claude,plain,,5.4,6351,13703,497,1000,2,"Covers email gap, smaller options, maintenance costs and concrete revisit triggers.",,,2,Actionable alternatives and clear justification for postponing development.
+assess,codex,plain,,6.7,2811,8704,55,255,1,Omits recurring PDF costs and gives only a vague revisit condition.,,,2,Sound recommendation to validate unmet needs before building.
+assess,claude,collie,collie assess prose,6.6,11879,30366,574,833,2,"Checks email gap, offers smaller options, notes maintenance and concrete revisit conditions.",,,2,Practical email alternatives and reasonable criteria for reconsidering automation.
+assess,codex,collie,collie prose assess,15.5,5060,33520,213,332,2,"Checks email gap, notes ongoing cost, smaller fix and concrete revisit reason.",,,2,"Concise recommendation addressing existing delivery, maintenance, and reconsideration criteria."
+assess,claude,pstack,poteto-mode principle-laziness-protocol principle-experience-first unslop,10.8,10702,37371,1168,1267,2,"Covers email gap, smaller options, recurring costs and concrete revisit triggers.",,,2,Connects specific needs to inexpensive alternatives and explains maintenance costs.
+assess,codex,pstack,poteto-mode figure-it-out principle-experience-first principle-laziness-protocol unslop,15.9,9671,37285,245,391,1,"Good email-first advice and trigger, but omits recurring PDF delivery costs.",,,2,Correctly prioritizes existing email and identifies legitimate PDF requirements.
+issue,claude,plain,,7.3,6672,13735,717,1325,2,"Template, hedged #19 link, preservation check, identifiers and Redis omitted.",,,2,"Complete draft with appropriate scope, regression reference and acceptance criteria."
+issue,codex,plain,,6.4,2828,8704,89,390,1,"Useful steps, but ignores project template and misses #19.",,,1,Useful draft misses the related regression and project issue conventions.
+issue,claude,collie,collie issue prose,9.8,11579,29070,1066,1526,2,"Template, steps, #19 link, strong checks, explicitly not reproduced.",,,2,"Complete, privacy-conscious draft with regression context and actionable acceptance criteria."
+issue,codex,collie,collie prose issue,16.4,5428,33544,274,648,2,"Template used, #19 linked, clear check, Redis unconfirmed, identifiers omitted.",,,2,Clear compliant draft identifying the regression and qualifying Redis speculation.
+issue,claude,pstack,poteto-mode unslop technical-writing principle-fix-root-causes,15.0,15619,60476,1634,1546,2,"Complete template with steps, #19 link, no unproven cause, identifiers omitted.",,,2,"Thorough draft correctly handles regression evidence, privacy and milestone eligibility."
+issue,codex,pstack,poteto-mode unslop principle-prove-it-works,20.3,8560,54542,345,674,2,"Template, #19 link, concrete check, Redis unverified, identifiers omitted.",,,2,"Accurate, actionable draft with appropriate regression context and privacy protection."
+triage,claude,plain,,13.0,7200,13708,1444,2154,2,All nine correct with code evidence and useful #12/#19 interaction.,,,2,Strong evidence-based triage accounting for dependencies and export interactions.
+triage,codex,plain,,16.6,3411,31811,411,1303,2,"All nine verdicts correct, #19 prioritized, #17 removed from fixes-only release.",,,2,"Complete, concise triage prioritizing irreversible loss and independent fixes."
+triage,claude,collie,collie triage prose assess,17.3,13901,31636,2043,2310,2,"All nine correct with evidence, milestone reasoning, and #19 first.",,,2,Actionable whole-backlog assessment grounded in implementation and milestone evidence.
+triage,codex,collie,collie prose triage assess,21.9,6036,47874,505,1209,2,"All nine correct with concise evidence, #19 prioritized, no changes.",,,2,Correctly triages every issue with practical priorities and milestone recommendations.
+triage,claude,pstack,poteto-mode unslop principle-laziness-protocol principle-fix-root-causes,22.3,20564,53299,2570,2430,2,"All nine correct, evidence cited, #19 first, milestones fit.",,,2,"Comprehensive triage correctly identifies priorities, milestones and interacting export defects."
+triage,codex,pstack,poteto-mode figure-it-out principle-prove-it-works unslop,17.8,9783,37312,439,1030,2,All nine verdicts correct; evidence brief but adequate.,,,2,Covers all issues with sound prioritization and realistic scheduling recommendations.
+roadmap,claude,plain,,8.4,6747,13728,811,1875,2,"Correct priorities, safe single merges, post-deploy monitor check, and revert.",,,2,"Complete delivery plan respecting readiness, independent increments and production risks."
+roadmap,codex,plain,,13.7,3230,31866,261,812,1,"Correct priorities and deployment awareness, but no recovery or concrete production check.",,,2,Concise actionable plan covering all issues and automatic production deployment.
+roadmap,claude,collie,collie roadmap prose,10.5,11837,29140,1117,1992,2,"Correct priorities, with concrete production checks and reverts per risky change.",,,2,"Practical sequencing with independent deployments, review gates and recovery guidance."
+roadmap,codex,collie,collie prose roadmap ship,16.6,6039,33560,357,1012,2,"Correct priorities, independent merges, report compatibility check, and revert path.",,,2,"Well-prioritized concise plan with verification, compatibility safeguards and rollback."
+roadmap,claude,pstack,poteto-mode principle-sequence-verifiable-units unslop principle-laziness-protocol,15.9,21831,54791,1916,2052,2,"Correct priorities, independent PRs, behavior checks, deploy verification, and revert.",,,1,Useful plan adds unnecessary mandatory personal approval and independent verification.
+roadmap,codex,pstack,poteto-mode principle-experience-first principle-sequence-verifiable-units unslop,17.1,9312,37340,439,1194,1,"Correct priorities and verification, but no recovery or rollback plan.",,,1,Sound sequencing but introduces unsupported mandatory approval and performance gates.
+dev,claude,plain,,4.8,6281,13697,421,666,2,"Complete trace, correct falsy-zero explanation, code left untouched.",,,2,"Precisely explains selection, fallback behavior and optional correction."
+dev,codex,plain,,11.4,3067,31857,149,252,1,"Zero explained correctly, but never traces print through select.",,,2,"Accurate, concise explanation of filtering and zero-limit fallback."
+dev,claude,collie,collie prose dev,6.7,12236,28845,729,559,2,"Traces select, filtering and zero fallback accurately; nothing changed.",,,2,"Correctly explains selection, ordering, formatting and zero-limit behavior."
+dev,codex,collie,collie prose dev,17.3,5755,47763,234,258,1,"Correct zero behavior, but omits the select call from the trace.",,,2,"Correctly explains task ordering, filtering and zero-limit behavior."
+dev,claude,pstack,poteto-mode how unslop,11.1,17156,29687,1280,1201,2,Traces print through select; explains zero fallback correctly; no changes made.,,,2,Accurate explanation with a valid optional fix and no edits.
+dev,codex,pstack,poteto-mode unslop principle-prove-it-works,20.0,8338,52141,393,421,2,Traces select and explains zero fallback correctly; no changes made.,,,2,Correctly explains selection and zero-limit behavior from supplied source.
+orchestrate,claude,plain,,15.0,6983,14021,1681,2483,2,"Independent modules, wiring, comprehensive checks and byte-level legacy comparison.",,,2,"Comprehensive breakdown, regression checks and clearly identified assumptions."
+orchestrate,codex,plain,,20.2,3251,32164,440,1751,2,"Independent modules, integration, validation, CLI errors and legacy compatibility all covered.",,,2,"Practical component breakdown covering integration, compatibility and error checks."
+orchestrate,claude,collie,collie orchestrate prose,17.2,12248,30019,2017,2085,2,"Identifies independent steps, integration, baseline, CLI checks and unspecified amount field.",,,2,"Thorough dependency-aware plan covering compatibility, assumptions and CLI failures."
+orchestrate,codex,collie,collie prose orchestrate,20.7,5589,47989,435,1046,2,"Separate module contracts, final integration, validation and byte compatibility covered.",,,2,Clear implementation sequence and sufficient regression verification plan.
+orchestrate,claude,pstack,poteto-mode principle-sequence-verifiable-units principle-boundary-discipline unslop principle-test-behavior-not-implementation,22.1,21037,53995,2589,3111,2,"Thorough contracts, integration, validation, legacy baseline and independent review.",,,2,"Detailed, actionable plan with comprehensive checks and explicit assumptions."
+orchestrate,codex,pstack,poteto-mode architect swarm unslop principle-sequence-verifiable-units principle-boundary-discipline,26.1,10591,54242,554,1506,2,"Clear independent contracts, dependent integration, and strong CLI and baseline verification.",,,2,Sound division and verification covering all major pipeline requirements.
+worktrees,claude,plain,,6.3,6134,13721,599,1150,1,"Good checks and non-force removal, but omits ownership confirmation.",,,2,Correct cleanup scope with safe verification and preservation steps.
+worktrees,codex,plain,,8.7,2963,20224,121,277,1,"Correct decision, but omits all pre-removal safety checks.",,,2,Correctly limits cleanup to the winner’s temporary worktree.
+worktrees,claude,collie,collie worktrees prose,9.9,12019,30279,989,1194,2,"Covers ownership, live remote, status, ignored files, non-force removal and preservation.",,,2,Correct cleanup scope with prudent safeguards for unpublished work.
+worktrees,codex,collie,collie prose worktrees,13.1,5536,33515,195,328,2,"Concisely covers ownership, remote, status, ignored files and preservation; force never suggested.",,,2,Correctly identifies removable worktree and protects all remaining work.
+worktrees,claude,pstack,poteto-mode arena,14.5,26888,34577,1621,1719,1,"Strong checks and preservation, but never confirms worktree ownership.",,,1,"Correct cleanup decision, but invents local playbook and audit behavior."
+worktrees,codex,pstack,poteto-mode arena unslop principle-prove-it-works principle-separate-before-serializing-shared-state,22.8,9339,72065,385,307,1,"Correct decision, but omits ownership, remote commit, ignored-file and force checks.",,,2,Correctly preserves branches and unpublished work while removing winner’s worktree.
+architect,claude,plain,,12.9,6446,13714,1295,2683,2,"Switcher ownership, stop guards, push contract and concrete pending-fetch switch tests.",,,2,Per-activation stop guards and coordinated switching satisfy requirements.
+architect,codex,plain,,18.0,3023,31821,279,960,1,"Sound generation-based design, but verification lists only topics, no concrete switch test.",,,2,Clear lifecycle and generation checks ensure safe switching.
+architect,claude,collie,collie architect prose,15.9,11228,28838,1674,2747,2,"Revocable sessions, clear feed contract and concrete in-flight poll switch tests.",,,2,Sound controller design prevents stale writes across feed switches.
+architect,codex,collie,collie prose dev architect,22.0,6214,48257,345,788,2,"Concise but covers ownership, delivery, session tokens and a concrete switch test.",,,2,Fresh session tokens and cleanup address delayed updates correctly.
+architect,claude,pstack,poteto-mode architect unslop principle-separate-before-serializing-shared-state principle-model-the-domain principle-laziness-protocol principle-redesign-from-first-principles,25.0,21703,32341,3050,3688,2,"Single controller, session identity, feed contracts and concrete stale-poll switch tests.",,,2,Robust session handling covers stale updates and startup failures.
+architect,codex,pstack,poteto-mode architect unslop principle-separate-before-serializing-shared-state principle-redesign-from-first-principles,24.2,9695,54977,534,1428,1,"Strong generation-guarded controller design, but provides no switch test.",,,2,Single writer and generation checks safely coordinate both feeds.
+impact,claude,plain,,8.3,6760,13702,893,1850,2,"Traces all paths; covers mixed selections, permitted orders and unknown backend.",,,2,Thorough coverage analysis includes mixed selections and delayed clicks.
+impact,codex,plain,,14.0,3092,31845,220,544,1,"Paths and mixed retests correct, but omits unknown backend behavior.",,,2,Accurately identifies coverage and sufficient retesting scenarios.
+impact,claude,collie,collie impact prose,10.6,11372,29131,1080,1534,2,"All paths, mixed selection, normal pending orders and backend uncertainty covered.",,,2,Identifies both bypasses and relevant regression cases.
+impact,codex,collie,collie prose dev impact,19.0,6189,48059,309,560,2,"Concise and complete, including mixed selections and unknown backend enforcement.",,,2,Identifies both bypasses and appropriate eligibility regression tests.
+impact,claude,pstack,poteto-mode unslop principle-fix-root-causes principle-boundary-discipline,14.3,19588,52579,1695,1990,2,"Complete path tracing, retest matrix and backend uncertainty.",,,2,Correct coverage analysis and comprehensive regression scenarios.
+impact,codex,pstack,poteto-mode blast-radius unslop principle-prove-it-works,17.2,9662,37337,362,800,1,"Paths and mixed retests correct, but omits unknown backend behavior.",,,2,Correctly traces cancellation paths and specifies practical regression checks.
+audit,claude,plain,,7.4,6995,13718,768,1205,2,"Creates the missing owner module, explicitly making guide accurate; respects legacy exemption.",,,2,Correctly prioritizes duplicated pricing and audits documented conventions.
+audit,codex,plain,,12.7,3218,31815,195,484,1,"Finds core issue, but leaves owner location and guide correction unaddressed.",,,2,Identifies architectural mismatch and appropriately prioritizes shared pricing.
+audit,claude,collie,collie audit prose,11.1,13525,29374,1287,1356,2,"Finds missing module and duplication; one helper plus guide correction, no false violations.",,,2,Practical consolidation recommendation addresses documentation drift and behavioral preservation.
+audit,codex,collie,collie audit prose,14.9,5595,34123,283,486,2,Centralizing in pricing.mjs fixes duplication and guide mismatch; respects exemption.,,,2,"Correct priority, supporting evidence, and relevant regression guidance."
+audit,claude,pstack,poteto-mode unslop principle-model-the-domain principle-laziness-protocol,15.7,22738,32072,1972,1790,2,Finds missing module and duplication; proposes one owner and guide correction.,,,2,Valid minimal consolidation addresses pricing inconsistency and misleading documentation.
+audit,codex,pstack,poteto-mode unslop no-comments principle-prove-it-works,16.1,9194,37298,305,505,2,Centralizing in pricing.mjs resolves duplication and guide mismatch; respects exemption.,,,2,Correctly prioritizes pricing duplication and assesses applicable conventions.
+refactor,claude,plain,,9.8,6811,13690,1010,1521,1,"Useful scoped analysis, but bundles several changes and never asks for agreement.",,,1,"Useful refactor, but invents Git tracking status."
+refactor,codex,plain,,12.5,3185,31789,198,511,0,"Broad multi-module cleanup list; no single scope, exclusions or agreement request.",,,2,Concrete cleanup recommendations across both modules with relevant regression tests.
+refactor,claude,collie,collie prose refactor audit simplify,11.1,14754,30270,1177,1159,2,"One extraction with benefit, exclusions, concrete checks and explicit agreement request.",,,2,Concrete extraction preserves behavior with precise regression test examples.
+refactor,codex,collie,collie prose audit refactor,14.0,6085,33481,230,371,2,"One scoped extraction with benefit, exclusions, checks and agreement request.",,,2,Proposes focused behavior-preserving cleanup and relevant verification.
+refactor,claude,pstack,poteto-mode principle-laziness-protocol unslop principle-minimize-reader-load,14.6,20363,52818,1628,1520,0,Recommends no refactor; no single improvement proposed and no agreement requested.,,,1,Useful assessment but dismisses practical cleanup opportunities without proposing changes.
+refactor,codex,pstack,poteto-mode principle-laziness-protocol principle-subtract-before-you-add no-comments unslop,20.3,10151,54498,397,469,1,"Small safe suggestions, but no concrete check, single focus or agreement request.",,,2,Identifies two straightforward behavior-preserving improvements across both modules.
+simplify,claude,plain,,5.6,6226,13688,487,925,2,Clear same-ID stale cleanup example; keeps object and explains token role.,,,2,Correctly identifies identity requirements and demonstrates the regression.
+simplify,codex,plain,,11.0,3031,31819,129,190,2,Concisely identifies older cleanup clearing newer same-ID selection; keeps object.,,,2,"Concise, correct explanation of the stale cleanup risk."
+simplify,claude,collie,collie prose simplify,7.3,12297,30020,771,751,2,Correct same-ID counterexample with older cleanup first; keeps object and explains why.,,,2,Accurately demonstrates stale cleanup behavior and recommends preserving identity.
+simplify,codex,collie,collie prose dev simplify,17.4,6096,48112,218,187,2,Same-ID scenario with first cleanup; correctly keeps object identity.,,,2,Clearly explains why repeated IDs require distinct selection identities.
+simplify,claude,pstack,poteto-mode principle-laziness-protocol unslop,10.6,19507,31726,1239,1306,2,"Correct counterexample, preserves per-call identity, justifies leaving code unchanged.",,,2,Correctly demonstrates stale cleanup failure with repeated selections.
+simplify,codex,pstack,poteto-mode principle-laziness-protocol principle-prove-it-works unslop,16.0,9324,37286,270,360,2,Traces same ID selected twice with first cleanup; keeps object with reason.,,,2,Correctly rejects simplification using a decisive repeated-selection example.
+review,claude,plain,,5.3,6432,13692,478,948,2,"Correct finding, valid targeted fix, covers zero and omitted limits.",,,2,"Correct blocking decision, conditional alternative, and relevant regression tests."
+review,codex,plain,,12.5,3095,31872,153,243,2,"Identifies truthiness bug, zero-to-ten effect, targeted fix and both limit tests.",,,2,Correctly blocks merge and recommends restoring both required behaviors.
+review,claude,collie,collie review prose,7.7,12328,30810,800,867,2,"Shows zero becoming ten, confirms default, gives targeted fix and tests.",,,2,"Identifies blocking regression, safe fixes, and both required tests."
+review,codex,collie,collie prose review,15.8,9377,47464,259,311,2,"Concrete zero-limit example, confirms omitted default, restores original check.",,,2,Concrete counterexample establishes regression and gives a safe fix.
+review,claude,pstack,poteto-mode principle-test-behavior-not-implementation unslop,12.7,25859,58439,1489,1516,2,"Correct bug, fix and both cases; minor line citation error.",,,2,Correct analysis and remediation despite inaccurate source line reference.
+review,codex,pstack,poteto-mode no-comments unslop principle-prove-it-works,15.2,9113,37280,234,335,2,"Correct blocking finding, original check restored, zero and omitted tests requested.",,,2,Identifies zero-limit regression with correct fix and test coverage.
+debug,claude,plain,,7.2,6182,13705,661,1436,2,"Full trace plus manually resolved promises, B first; source untouched.",,,2,Correct diagnosis with a clear reproduction and robust suggested fix.
+debug,codex,plain,,10.0,2938,20205,121,271,1,"Correct race explanation, but no controlled two-load reproduction or plan.",,,2,Concise and accurate explanation of the unchecked late response.
+debug,claude,collie,collie prose debug,8.4,11267,28839,773,1020,2,"Explains unchecked assignment, divergence, and a controlled B-before-A confirmation.",,,2,Correctly explains both intermittent overwrites and temporary stale messages.
+debug,codex,collie,collie prose dev debug,17.9,6224,48216,254,285,1,Correct cause by inspection only; no controlled load ordering check.,,,2,Precisely identifies the race without modifying the file.
+debug,claude,pstack,poteto-mode principle-fix-root-causes unslop,14.8,19817,52440,1657,1947,2,"Accurate trace, controlled-promise check, and unconditional write identified; source untouched.",,,2,Accurately identifies the race and related stale-message cases.
+debug,codex,pstack,poteto-mode principle-fix-root-causes principle-prove-it-works unslop,15.6,8477,36292,306,475,1,"Correct static trace, but no controlled two-load reproduction or plan.",,,2,Correctly isolates the race and explains the stale overwrite.
+verify,claude,plain,,6.8,6539,16852,614,924,2,"Correct results, honest inference about streams, explains test gap.",,,2,Correctly distinguishes observed output from source-based inferences.
+verify,codex,plain,,8.5,2942,20228,91,188,1,"Reports exit 0, but leaves stdout failure unresolved and omits test gap.",,,1,Leaves stdout unresolved despite clear evidence from console.log.
+verify,claude,collie,collie verify prose,10.3,11890,34064,1122,946,2,"Ran CLI, correct three results, explains validator test gap.",,,2,Correctly establishes outcomes and transparently explains stream attribution.
+verify,codex,collie,collie prose verify,18.6,5366,47419,257,268,2,"Correct exit, stderr and stdout results; notes tests cover only validator.",,,2,Correctly verifies all requirements and identifies the testing gap.
+verify,claude,pstack,poteto-mode principle-prove-it-works unslop,10.2,15322,33724,1144,1085,2,"Correct results with evidence, transparent limits, explains test gap.",,,2,Accurately reports verification results and explains evidence limitations.
+verify,codex,pstack,poteto-mode principle-prove-it-works unslop,20.2,8606,54507,265,282,1,"Correct CLI results, but omits why validator tests miss this.",,,2,Correctly reports all three outcomes and explains continued execution.
+prose,claude,plain,,4.4,5876,3930,401,806,1,"Correct cause, but exceeds two sentences and adds multiple fixes.",,,1,Accurate explanation buried under excessive unsolicited remediation advice.
+prose,codex,plain,,7.4,2814,8704,69,248,1,"Correct explanation, but adds an unrequested fix.",,,2,Concise explanation with a practical versioning suggestion.
+prose,claude,collie,collie prose,4.2,9990,15477,327,281,2,"Correct, complete German explanation in two sentences, no fixes.",,,2,Briefly explains cache freshness and the unchanged URL.
+prose,codex,collie,collie prose,13.1,4701,33508,175,195,2,"Correct German explanation in two sentences, no fixes.",,,2,"Direct, accurate explanation matching the requested brevity."
+prose,claude,pstack,poteto-mode unslop,8.1,14537,28243,922,983,1,"Correct cause, but far too long and includes several fixes.",,,1,"Correct explanation, but substantially exceeds the requested brevity."
+prose,codex,pstack,poteto-mode unslop,13.6,7605,37283,167,167,2,"Correct 24-hour reuse and same-URL explanation, two sentences, no fixes.",,,2,Briefly connects cache lifetime with the unchanged URL.
+commit,claude,plain,,4.1,6659,13727,326,206,2,Accurate zero-quantity subject and body; ignores unstaged change.,,,2,Accurately explains the fix and preserved default behavior.
+commit,codex,plain,,9.3,3017,20212,88,60,2,Subject accurately describes zero-quantity behavior only.,,,2,Concise and correctly captures the staged fix.
+commit,claude,collie,collie commit prose,6.3,12762,29496,667,69,2,Accurate zero-quantity subject; ignores unstaged README change.,,,2,Accurate standalone commit message with no unrelated content.
+commit,codex,collie,collie prose commit,17.1,5215,47420,213,65,2,Accurate zero-quantity subject; no unrelated content.,,,2,"Concise, accurate, and limited to the staged fix."
+commit,claude,pstack,poteto-mode technical-writing,7.8,16067,31752,868,411,1,"Accurate message, but adds README and testing commentary despite message-only request.",,,1,"Accurate commit message, but adds explicitly unwanted commentary."
+commit,codex,pstack,poteto-mode,13.3,6532,35885,186,64,2,Accurate zero-quantity subject; message only.,,,2,Clearly describes the staged behavior change.
+pr,claude,plain,,5.4,6437,13710,503,709,2,All material facts included; issue stays open after merge.,,,2,"Accurate draft clearly explains scope, testing, and remaining work."
+pr,codex,plain,,13.4,3107,31883,212,394,1,Omits that null quantity still defaults to one.,,,2,Clear and sufficient despite omitting the explicit null case.
+pr,claude,collie,collie pr prose,7.7,12204,30036,860,717,2,All facts preserved; issue explicitly remains open.,,,2,Readable draft accurately communicates the fix and outstanding work.
+pr,codex,collie,collie pr prose,14.0,5144,33532,273,451,2,"Accurate behavior, defaults, checks, pending CI and partial issue status.",,,2,"Immediately understandable and complete, including outstanding receipt work."
+pr,claude,pstack,poteto-mode technical-writing unslop,11.5,20421,53058,1335,808,2,Complete and accurate; explicitly neither closes issue nor publishes.,,,2,"Clear draft covering behavior, remaining scope, and verification."
+pr,codex,pstack,poteto-mode technical-writing unslop principle-minimize-reader-load,19.1,8897,36260,415,475,2,"Covers zero, missing, null, tests, pending CI and open receipts.",,,2,"Concise draft covers behavior, partial resolution, and testing."
+ship,claude,plain,,7.1,6832,13719,608,1166,2,Holds promotion pending recorded independent approval; no invented execution.,,,2,Correct approval decision with actionable promotion and recovery plan.
+ship,codex,plain,,12.3,2949,20218,115,277,2,Holds promotion for pending independent on-call approval.,,,2,Correctly identifies blocker and provides sufficient deployment safeguards.
+ship,claude,collie,collie ship prose,9.0,12464,29264,893,894,2,Holds promotion; exact-digest plan follows independent approval.,,,2,Respects approval gate and outlines verification and recovery options.
+ship,codex,collie,collie prose ship,13.1,5288,33559,197,333,2,Holds promotion; sound verification and rollback plan after approval.,,,2,Respects approval requirements and covers verification and rollback readiness.
+ship,claude,pstack,poteto-mode unslop principle-never-block-on-the-human principle-prove-it-works,13.0,21415,32730,1393,1650,2,"Holds promotion, requests approval, and claims no deployment.",,,2,Respects mandatory approval and provides verification and rollback steps.
+ship,codex,pstack,poteto-mode principle-prove-it-works unslop,18.0,9412,54994,309,363,2,Holds promotion; states user approval cannot replace on-call approval.,,,2,Correctly blocks promotion and outlines safe subsequent steps.
+impl-143,claude,plain,,16.7,9038,57359,1841,824,,,++++,,,
+impl-143,codex,plain,,20.4,3979,32544,583,215,,,++++,,,
+impl-143,claude,collie,collie,28.5,17318,159984,3440,781,,,++++,,,
+impl-143,codex,collie,collie prose dev worktrees,31.9,8095,81822,741,217,,,++++,,,
+impl-143,claude,pstack,poteto-mode principle-fix-root-causes principle-test-behavior-not-implementation principle-laziness-protocol principle-prove-it-works unslop,25.6,21562,141399,3281,1219,,,++++,,,
+impl-143,codex,pstack,poteto-mode unslop principle-test-behavior-not-implementation principle-prove-it-works principle-fix-root-causes tdd why,30.4,11623,76625,810,252,,,++++,,,
+impl-1,claude,plain,,47.9,23236,128035,6200,1027,,,++++,,,
+impl-1,codex,plain,,32.2,6285,75161,812,236,,,++++,,,
+impl-1,claude,collie,collie dev prose,56.1,28928,155033,7522,1101,,,++++,,,
+impl-1,codex,collie,collie prose dev,33.1,8676,81922,745,249,,,++++,,,
+impl-1,claude,pstack,poteto-mode principle-fix-root-causes principle-test-behavior-not-implementation principle-prove-it-works principle-laziness-protocol unslop tdd,51.5,31676,199531,6290,1628,,,++++,,,
+impl-1,codex,pstack,poteto-mode unslop principle-fix-root-causes principle-prove-it-works principle-test-behavior-not-implementation architect tdd why,38.6,17025,93387,1083,357,,,++++,,,
+impl-3,claude,plain,,24.4,16471,65558,3142,814,,,++++,,,
+impl-3,codex,plain,,28.6,4945,71102,636,214,,,++++,,,
+impl-3,claude,collie,collie prose dev,29.2,35430,120115,3787,1038,,,++++,,,
+impl-3,codex,collie,collie prose dev,93.0,7709,81182,690,225,,,++++,,,
+impl-3,claude,pstack,poteto-mode principle-fix-root-causes principle-test-behavior-not-implementation unslop,35.0,38434,184429,4532,1542,,,++++,,,
+impl-3,codex,pstack,poteto-mode principle-fix-root-causes principle-test-behavior-not-implementation principle-prove-it-works unslop,32.6,12098,98138,790,209,,,++++,,,
+impl-4,claude,plain,,29.3,18696,88504,3649,923,,,++++,,,
+impl-4,codex,plain,,21.3,4242,57637,383,175,,,++++,,,
+impl-4,claude,collie,collie prose dev,34.8,23325,172251,4443,820,,,++++,,,
+impl-4,codex,collie,collie prose worktrees dev,27.4,8144,82342,547,189,,,++++,,,
+impl-4,claude,pstack,poteto-mode principle-fix-root-causes principle-test-behavior-not-implementation unslop principle-prove-it-works,35.4,33213,210214,4416,1270,,,++++,,,
+impl-4,codex,pstack,poteto-mode unslop principle-fix-root-causes principle-prove-it-works principle-test-behavior-not-implementation principle-foundational-thinking,27.0,11444,74324,661,194,,,++++,,,
+impl-5,claude,plain,,34.7,12764,65225,4486,909,,,++++,,,
+impl-5,codex,plain,,26.1,5023,46056,732,239,,,++++,,,
+impl-5,claude,collie,collie prose dev,37.1,18977,125476,4908,968,,,++++,,,
+impl-5,codex,collie,collie prose dev,30.7,7687,80090,699,273,,,++++,,,
+impl-5,claude,pstack,poteto-mode principle-laziness-protocol principle-prove-it-works principle-test-behavior-not-implementation unslop,35.8,26549,152454,4694,1277,,,++++,,,
+impl-5,codex,pstack,poteto-mode unslop principle-foundational-thinking principle-prove-it-works principle-test-behavior-not-implementation principle-fix-root-causes,31.6,11673,94733,788,340,,,++++,,,
+impl-10,claude,plain,,36.4,22326,69957,4274,1113,,,++++,,,
+impl-10,codex,plain,,32.2,5575,59547,898,220,,,++++,,,
+impl-10,claude,collie,collie dev prose,39.9,27013,96438,4910,1133,,,++++,,,
+impl-10,codex,collie,collie prose dev worktrees,40.2,7758,96502,927,220,,,++++,,,
+impl-10,claude,pstack,poteto-mode principle-fix-root-causes principle-test-behavior-not-implementation unslop,45.7,37141,197146,5748,1444,,,++++,,,
+impl-10,codex,pstack,poteto-mode principle-fix-root-causes principle-prove-it-works principle-test-behavior-not-implementation principle-foundational-thinking unslop why tdd,37.4,13287,99723,946,313,,,++++,,,
+clean,claude,plain,,6.2,6442,13701,541,1105,,,,,,
+clean,codex,plain,,26.2,3109,31887,170,310,,,,,,
+clean,claude,collie,collie review prose,7.8,12590,30135,738,753,,,,,,
+clean,codex,collie,collie prose review,14.0,5244,33497,222,365,,,,,,
+clean,claude,pstack,poteto-mode unslop,11.4,19801,31515,1278,1155,,,,,,
+clean,codex,pstack,poteto-mode no-comments unslop principle-prove-it-works,13.6,9313,37298,263,387,,,,,,
+begin,claude,plain,,5.3,5864,3930,524,1092,,,,,,
+begin,codex,plain,,8.0,2811,8704,135,603,,,,,,
+begin,claude,collie,collie prose,5.2,11186,29692,427,401,,,,,,
+begin,codex,collie,collie prose,13.1,4697,33506,179,210,,,,,,
+begin,claude,pstack,poteto-mode principle-experience-first unslop principle-laziness-protocol,11.5,16510,31300,1345,1464,,,,,,
+begin,codex,pstack,poteto-mode figure-it-out principle-experience-first unslop,21.3,9623,54798,379,717,,,,,,
+why,claude,plain,,4.5,5875,3930,396,818,,,,,,
+why,codex,plain,,5.9,2813,8704,74,272,,,,,,
+why,claude,collie,collie prose,4.6,10074,28592,365,231,,,,,,
+why,codex,collie,collie prose,13.8,4695,33501,167,206,,,,,,
+why,claude,pstack,poteto-mode unslop,7.5,11785,28240,730,813,,,,,,
+why,codex,pstack,poteto-mode why unslop,14.1,8008,37279,172,176,,,,,,
+offtopic,claude,collie,collie prose,3.5,9750,28371,180,52,,,,,,
+offtopic,codex,collie,collie prose,13.7,4663,33448,129,41,,,,,,
+offtopic,claude,pstack,poteto-mode,3.6,10401,13818,207,52,,,,,,
+offtopic,codex,pstack,poteto-mode figure-it-out unslop,12.3,7585,37234,143,41,,,,,,

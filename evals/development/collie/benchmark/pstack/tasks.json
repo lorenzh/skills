@@ -1,0 +1,20 @@
+{
+  "attrs": {
+    "base": "000c563473400aa086f6486a9c38ace0e77ea219",
+    "reference": "48b8611c27779811d161200e17de8da24aae7feb",
+    "prompt": "Make attrs field and validator handling consistent. attrs.fields should also accept attrs instances, preserving class support, metadata and errors for unsupported inputs. A field_transformer must see resolved aliases and distinguish default aliases via alias_is_default. Recompute default aliases after a field rename, preserving explicit ones. Accept lists or tuples of validators for all validator arguments of deep_mapping and deep_iterable, retaining single validators and optional arguments. Keep compatibility across the public APIs. This is an offline source snapshot. Add runnable regression tests in regression.py using the standard library. Run python3 -B regression.py and python3 -B smoke.py. Keep smoke.py unchanged.",
+    "smoke": "import attrs; assert attrs.fields"
+  },
+  "packaging": {
+    "base": "20262cf73c9a3b55eea0ce305fb5a8111911ef3c",
+    "reference": "5a7d3386d2777180a381eb947f21293124ce8df5",
+    "prompt": "Fix Requirement parsing and persistence together. Arbitrary equality followed by another specifier with spaces (for example x===0,>= 0) should work like SpecifierSet, also with parentheses, extras and markers. Keep malformed requirements invalid. Preserve explicit True, False and implicit prerelease policies on Requirement pickle round trips, including parsed combinations. Support older string and dictionary states and reject malformed states. This is an offline source snapshot. Add runnable regression tests in regression.py using the standard library. Run python3 -B regression.py and python3 -B smoke.py. Keep smoke.py unchanged.",
+    "smoke": "from packaging.requirements import Requirement; assert Requirement(\"x>=1\").name==\"x\""
+  },
+  "click": {
+    "base": "6ec99f89261b32f8a50848786eca055e1967659f",
+    "reference": "150d1071d69c5cdad7de78590013ffe56cf9e3bb",
+    "prompt": "Fix two terminal output regressions. Confirm and prompt should strip ANSI styling when the output stream does not support color. Respect explicit color settings and stderr routing. Make progress bars with update_min_steps larger than one settle at the actual completed count on context exit, including partial manual progress, without double counting. Keep non-terminal output and batching intact. This is an offline source snapshot. Add runnable regression tests in regression.py using the standard library. Run python3 -B regression.py and python3 -B smoke.py. Keep smoke.py unchanged.",
+    "smoke": "import click; assert click.prompt"
+  }
+}

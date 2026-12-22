@@ -2,6 +2,8 @@
 
 Collie helped most with choosing a small scope and explaining decisions. All four configurations solved the six small coding exercises. Those tasks were too easy to establish a coding advantage.
 
+The [follow-up comparison with pstack](pstack/README.md) adds explicit stack entry, a second judge and three multi-issue tasks.
+
 [Scores for each skill](scores.md) · [Prompts and criteria](cases.json) · [300 run records](runs.csv)
 
 ## What changed
