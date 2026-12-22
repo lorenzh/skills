@@ -17,7 +17,7 @@ Once selected, Collie asks the agent to load `prose` once per conversation when 
 To install just Collie Stack from this checkout, run the following command at the repository root.
 
 ```sh
-npx skills add ./ --skill collie collie-help collie-setup project-setup assess issue triage roadmap dev orchestrate architect impact audit refactor simplify review debug verify prose docs commit pr ship
+npx skills add ./ --skill collie collie-help collie-setup project-setup assess issue triage roadmap dev orchestrate worktrees architect impact audit refactor simplify review debug verify prose docs commit pr ship
 ```
 
 The full plugin includes the stack. The [development collection](skills/development/README.md) includes both entry points and the coding skills. The smaller collection omits product planning, commits, pull requests and shipping.
@@ -25,6 +25,15 @@ The full plugin includes the stack. The [development collection](skills/developm
 ### Preparing a repository
 
 Ask [project-setup](skills/development/project-setup/SKILL.md) to check whether an agent can make and test a first change. Ask for a readiness check to leave files untouched or request setup to fill gaps in the project guidelines.
+
+### Isolating work
+
+[worktrees](skills/development/worktrees/SKILL.md) replaces `creating-worktrees`. Ask `project-setup` to record one policy in the project rules.
+
+- `worktrees.mode: parallel` (default) gives concurrent writers and competing implementations separate checkouts. Solo work can stay in place.
+- `worktrees.mode: always` keeps the primary checkout untouched even for small edits. Each new checkout may need a dependency install.
+
+Read-only checks need no new worktree. Once work is complete and its push is verified, Collie removes its own clean temporary checkout. It keeps branches and reports any checkout left for safety.
 
 ### Starting Collie automatically
 
@@ -86,6 +95,7 @@ Start with `dev` for a code change. For work with several independent outcomes, 
 | development | [prose](skills/development/prose/SKILL.md) | Rewrites wordy text while preserving meaning, limits and evidence. |
 | development | [dev](skills/development/dev/SKILL.md) | Traces code, implements features, fixes bugs and refactors existing behavior. |
 | development | [orchestrate](skills/development/orchestrate/SKILL.md) | Splits complex implementations into checkable outcomes and coordinates independent work when useful. |
+| development | [worktrees](skills/development/worktrees/SKILL.md) | Isolates parallel changes and cleans up finished checkouts after verifying the push. |
 | development | [architect](skills/development/architect/SKILL.md) | Compares designs and identifies who owns data and operations. |
 | development | [impact](skills/development/impact/SKILL.md) | Traces a change to affected consumers and identifies focused checks. |
 | development | [audit](skills/development/audit/SKILL.md) | Assesses code quality and defensive checks, then prioritizes focused refactorings. |
@@ -101,7 +111,6 @@ Start with `dev` for a code change. For work with several independent outcomes, 
 | agents | [competing-implementations](skills/agents/competing-implementations/SKILL.md) | Runs two implementations of one brief, compares blind diffs and optionally ships the reviewed winner. |
 | agents | [reviewing-across-families](skills/agents/reviewing-across-families/SKILL.md) | Gets a second model family to review a change. Fixes and PR delivery are optional. |
 | agents | [dispatching-codex](skills/agents/dispatching-codex/SKILL.md) | Starts `codex exec` runs so the completion notice means Codex finished, checks each run's answer file, process and runtime model, and runs parallel jobs without `nohup` wrappers. |
-| git | [creating-worktrees](skills/git/creating-worktrees/SKILL.md) | Sets up git worktrees that are really isolated: in-repo placement, dependencies installed and resolving inside the worktree, local files copied only with consent, and safe cleanup. |
 | git | [commit](skills/git/commit/SKILL.md) | Drafts a message for the intended diff or creates a requested local commit. |
 | git | [extracting-repos-from-monorepo](skills/git/extracting-repos-from-monorepo/SKILL.md) | Moves packages out of a monorepo into their own repository with history through a rerunnable `git filter-repo` script, prepares registry access, and switches the monorepo to the published versions. |
 | terminal | [driving-terminal-apps](skills/terminal/driving-terminal-apps/SKILL.md) | Drives, tests, screenshots and records terminal apps (CLIs, TUIs, REPLs) through tmux, like a person at the keyboard. |
@@ -207,7 +216,7 @@ Put local preferences in your user or project instructions. Some existing skills
 
 ```markdown
 ## Skill settings
-- creating-worktrees.create-command: `git worktree add -b <branch> .worktrees/<branch> [base]`
+- worktrees.create-command: `git worktree add -b <branch> .worktrees/<branch> [base]`
 ```
 
 Keep credentials out of instruction files. A configured command still requires permission to run.
@@ -235,7 +244,7 @@ Keep credentials out of instruction files. A configured command still requires p
 | competing-implementations | Model router (such as Spatz), two implementer workers, one reviewer, `git`, Node.js 18+ for blind packets, and a PR CLI for publishing. |
 | reviewing-across-families | Two agent runtimes of different model families (for example a Claude harness and Codex CLI). For shipping: Node.js 18+, `git` and `gh`. |
 | dispatching-codex | Codex CLI, authenticated. |
-| creating-worktrees | Node.js 18+ and `git`. Uses the package managers the repo already uses. |
+| worktrees | Node.js 18+ and `git`. Uses the package managers the repo already uses. |
 | commit | Git for local changes. A supplied patch is enough for a draft. |
 | extracting-repos-from-monorepo | `git`, `git filter-repo`, the workspace's package manager. |
 | driving-terminal-apps | Node.js 18+ and `tmux`. For recordings: `asciinema` and `agg`. For PNG and MP4: `ffmpeg` (without it, the skill makes GIFs). |

@@ -56,6 +56,7 @@ No build and no dependencies — the deliverables are the skill folders.
 | [prose](skills/development/prose/SKILL.md) | `development` |
 | [dev](skills/development/dev/SKILL.md) | `development` |
 | [orchestrate](skills/development/orchestrate/SKILL.md) | `development` |
+| [worktrees](skills/development/worktrees/SKILL.md) | `development` |
 | [architect](skills/development/architect/SKILL.md) | `development` |
 | [impact](skills/development/impact/SKILL.md) | `development` |
 | [audit](skills/development/audit/SKILL.md) | `development` |
@@ -71,7 +72,6 @@ No build and no dependencies — the deliverables are the skill folders.
 | [competing-implementations](skills/agents/competing-implementations/SKILL.md) | `agents` |
 | [reviewing-across-families](skills/agents/reviewing-across-families/SKILL.md) | `agents` |
 | [dispatching-codex](skills/agents/dispatching-codex/SKILL.md) | `agents` |
-| [creating-worktrees](skills/git/creating-worktrees/SKILL.md) | `git` |
 | [commit](skills/git/commit/SKILL.md) | `git` |
 | [extracting-repos-from-monorepo](skills/git/extracting-repos-from-monorepo/SKILL.md) | `git` |
 | [driving-terminal-apps](skills/terminal/driving-terminal-apps/SKILL.md) | `terminal` |

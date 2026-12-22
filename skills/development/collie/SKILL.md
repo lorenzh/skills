@@ -11,6 +11,8 @@ Adapt the level of detail to the user's wording and questions. For a choice, giv
 
 Use `project-setup` to prepare a repository for agents, assess readiness or update project guidelines. Use `collie-setup` when asked to configure automatic activation for this project.
 
+Apply project worktree rules before any edit. Use `worktrees` for isolation, parallel writers and cleanup after completed, pushed work. Read-only tasks need no new checkout.
+
 ## Find the next useful step
 
 Identify the goal, what happens today and what success would look like. Use conversation and project evidence first. Treat a suggested cause as a guess. For an unclear symptom, ask the smallest question that distinguishes the next steps, using familiar actions or examples. Never make the user choose a skill.

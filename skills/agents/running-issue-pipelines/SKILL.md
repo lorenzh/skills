@@ -60,7 +60,7 @@ Done when each setting's line is printed and the state file lists every issue at
 ## 2. Start one implementer per issue
 
 For each issue of the current wave:
-- Create a worktree from fresh `origin/<base>`: `git fetch origin`, then `git worktree add -b <branch> <repo>/.worktrees/<branch> origin/<base>`, then install dependencies. If a worktree skill is available, use it for the isolation checks.
+- Use `worktrees` when installed. Create one isolated worktree per issue from fresh `origin/<base>`, verify the branch and install dependencies there.
 - Write `<scratch>/pipeline/spec-<n>.md`: the issue body, then the comments in order with author and date. If a contract comment from an issue-preparation run exists, keep only the body, that comment and its changes comment. Head the file with the precedence: decision comments win over the body; a later decision wins over an earlier one.
 - Start each `impl-<n>.md` from the [implementer template](references/implementer-brief.md). Copying another issue's brief can send the implementer to the wrong issue.
 - Assess complexity from the spec, decision comments and affected code. Low is a small, located correction, medium is bounded logic with several cases, high is coordinated multi-module logic, contract changes or concurrency.
@@ -118,7 +118,7 @@ node <skill-dir>/scripts/merge-pr.mjs --repo <owner>/<repo> --pr <pr> --method <
 ```
 
 It waits for the required checks on the current head and merges exactly that head with `--match-head-commit`. Take the method from the repo's instruction files. Read its last line:
-- `merged`: set `done`, then remove the worktree and its local branch.
+- `merged`: set `done`, then apply the same cleanup checks as for PR delivery. Preserve branches.
 - `blocked` with `behind <base>`: update the branch as [references/recovery.md](references/recovery.md) describes, then run the script again.
 - `blocked` for another reason (conflict, refused merge, deadline): set `blocked` and report the reason.
 - `ci failed`: fill [references/ci-failure-brief.md](references/ci-failure-brief.md) and dispatch the `diagnosis` role. On `rerun` it reruns a clear infrastructure failure once and you run the script again; on `code` set `blocked` and report its excerpt.
@@ -127,6 +127,8 @@ When every issue of a wave is `done`, start step 2 for the next wave. Issues tha
 Done when every issue is `done`, `blocked` or `waiting` on a blocked dependency, and the state file agrees with `gh pr view`.
 
 ## 7. Report
+
+At the requested endpoint for each issue, follow `worktrees` cleanup once its push is verified. Record the reason for keeping blocked, unpublished or uncertain worktrees.
 
 Send one table: issue, PR, start model, escalated (yes or no), fix rounds, verdict, final state, follow-up issues, tokens where recorded. Below it, list each blocked issue with its reason, worktrees still present, and any dispatch-tool issues filed.
 Done when the user has the table and `git worktree list` shows only the user's checkout and named, kept worktrees.

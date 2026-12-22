@@ -7,6 +7,8 @@ description: Implement a feature, fix a bug, refactor code, or trace how a subsy
 
 Start at the behavior the user cares about. Find the entry point, follow it to the code that owns the decision, and check nearby tests and project instructions. Identify one observation that would distinguish success from the current state.
 
+Before any edit, including a local fix, check the project’s worktree policy. Use `worktrees` for `worktrees.mode: always`, requested isolation or parallel writes. Reuse an assigned worktree. If isolation is required and unavailable, keep the primary checkout untouched.
+
 ## Choose the work
 
 For a local rename or a small helper extraction with clear ownership, work directly without loading specialists. Run the closest meaningful check before and after. Keep behavior changes separate from cleanup.
@@ -40,6 +42,8 @@ Reassess the actual diff before finishing.
 - Use `verify` when tests leave an acceptance claim open. Exercise the affected interface and a contrasting case. After fixes, repeat the affected checks.
 
 ## Finish at the requested boundary
+
+After completing the requested delivery, use `worktrees` to clean up task-created checkouts with verified pushes. Preserve unpublished work. Never push just to enable cleanup.
 
 When behavior changes, check whether existing user instructions still work. Use `docs` for substantial documentation work. Use `commit` or `pr` for requested handoffs when available. A request for text alone ends at the draft.
 

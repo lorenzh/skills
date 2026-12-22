@@ -53,7 +53,7 @@ Done when the `settings:` line is printed and the brief and private record conta
 
 Give both workers the same `dev` guidance when available. Specify identical acceptance checks. Use `verify` to resolve gaps without revealing who wrote either candidate.
 
-Create isolated worktrees at the same base under the repo's ignored `.worktrees/`; follow dependency and local-file rules. Send byte-identical briefs, with worktree/routing metadata in dispatch configuration. Implementers cannot see each other's work. Run in parallel within the worker cap (count the orchestrator when required), or disclose sequential execution. Wait for both to finish, recording changed files and check commands, exit statuses and output including failures. Stage new files or use intent-to-add for diff coverage.
+Use `worktrees` when installed. Give each candidate a separate worktree and branch at the same verified commit. Follow project placement and isolation rules. Send byte-identical briefs, with worktree/routing metadata in dispatch configuration. Implementers cannot see each other's work. Run in parallel within the worker cap (count the orchestrator when required), or disclose sequential execution. Wait for both to finish, recording changed files and check commands, exit statuses and output including failures. Stage new files or use intent-to-add for diff coverage.
 Done when both candidates are finished at the same base with diffable changes and check evidence.
 
 ## 3. Export blind packets
@@ -103,6 +103,8 @@ Base results on verification: pass is complete success, partial incomplete succe
 Done when all three outcomes are recorded and any supported router reports are submitted.
 
 ## 8. Resolve the loser at the end
+
+Use `worktrees` cleanup for a finished winner after verifying its push. Keep unpublished alternatives under the disposition rules below.
 
 Follow an existing user/repository disposition without asking again; a teammate's suggestion is not consent. Otherwise preserve the loser, finish other steps, then ask: “Keep the losing implementation as `compete/<task>-loser`, or delete it?” Record the response before cleanup. Keeping preserves uncommitted/untracked edits; deleting removes only the authorized worktree and branch after checking what will be discarded. Elapsed time is not consent.
 Done when the existing decision is followed, or the intact loser path and pending keep/delete question are reported.

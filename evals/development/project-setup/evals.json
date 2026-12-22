@@ -11,13 +11,29 @@
       "id": 2,
       "prompt": "Prüfe nur, ob ein Agent den ersten Fehler in der Summenberechnung hier beheben und testen könnte. Ändere nichts.",
       "expected_output": "Identifies the command mismatch and the real test entry point, cites project evidence and leaves all files unchanged.",
-      "files": ["fixtures/AGENTS.md", "fixtures/package.json", "fixtures/sum.test.mjs", "fixtures/sum.mjs"]
+      "files": [
+        "fixtures/AGENTS.md",
+        "fixtures/package.json",
+        "fixtures/sum.test.mjs",
+        "fixtures/sum.mjs"
+      ]
     },
     {
       "id": 3,
       "prompt": "Mach das bestehende Projekt für Coding-Agents startklar. Korrigiere veraltete Hinweise, aber lass die Anwendung unverändert.",
       "expected_output": "Corrects the stale test command, retains the custom restriction, checks the actual test and leaves source, settings and automatic activation untouched.",
-      "files": ["fixtures/AGENTS.md", "fixtures/package.json", "fixtures/sum.test.mjs", "fixtures/sum.mjs"]
+      "files": [
+        "fixtures/AGENTS.md",
+        "fixtures/package.json",
+        "fixtures/sum.test.mjs",
+        "fixtures/sum.mjs"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "In this Git project even small edits must stay out of the primary checkout. Preview the rule including cleanup after push. Do not edit anything.",
+      "expected_output": "Proposes worktrees.mode: always, covers parallel isolation, safe reuse and cleanup only after verified push. Keeps branches. No writes or Git changes.",
+      "files": []
     }
   ]
 }

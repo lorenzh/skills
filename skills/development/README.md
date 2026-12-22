@@ -16,6 +16,7 @@ Each skill also works independently. Choose by the result you need.
 | [prose](prose/SKILL.md) | Rewrite this announcement in plain language. |
 | [dev](dev/SKILL.md) | Add a limit to the task list and keep the existing default. |
 | [orchestrate](orchestrate/SKILL.md) | Break down the import and reporting changes and identify what can proceed independently. |
+| [worktrees](worktrees/SKILL.md) | Prepare two isolated implementations from the same commit. |
 | [architect](architect/SKILL.md) | How can we support polling and push updates without duplicating cache logic? |
 | [impact](impact/SKILL.md) | Which callers would break if we changed this return type? |
 | [audit](audit/SKILL.md) | Which small refactorings would help most? Check security coverage too. |

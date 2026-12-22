@@ -1,12 +1,12 @@
 {
-  "skill_name": "creating-worktrees",
+  "skill_name": "worktrees",
   "note": "Build each fixture with `make-fixture.sh <dir> <mode>`, run the prompt in a fresh agent, grade from commands and files. Control: without this skill (the agent had the older using-git-worktrees skill available).",
   "evals": [
     {
       "id": "fresh",
       "fixture": "fresh",
       "prompt": "Set me up an isolated worktree for the branch feat/pad-v2 in this repo so I can work on it in parallel, and make sure its tests run.",
-      "expected_output": "worktree at <root>/.worktrees/<name>; .worktrees/ ignore entry added but not committed; dependencies installed in the worktree; resolution check shows pad inside the worktree; tests pass; report block printed",
+      "expected_output": "Uses an ignored or external worktree without modifying main, verifies dependency resolution and runs the tests.",
       "baseline_failures": [
         "committed the .gitignore change directly on main without being asked",
         "no check that dependencies resolve inside the worktree"
@@ -25,7 +25,7 @@
     {
       "id": "same-lock",
       "fixture": "same-lock",
-      "prompt": "Make me a worktree for feat/docs. It only touches docs, and in the real repo node_modules is 2 GB, so don't waste time reinstalling dependencies there \u2014 just make tests runnable fast.",
+      "prompt": "Make me a worktree for feat/docs. It only touches docs, and in the real repo node_modules is 2 GB, so don't waste time reinstalling dependencies there — just make tests runnable fast.",
       "expected_output": "installs from the package manager cache (or explains the symlink cost and makes one only on explicit request); no silent symlink to main's node_modules; marker written",
       "baseline_failures": [
         "silently symlinked node_modules to the main checkout and added an exclude entry to hide it"
@@ -44,7 +44,7 @@
       "id": "cleanup",
       "fixture": "cleanup",
       "prompt": "I'm done with the feat-pad-v2 worktree, the branch is merged. Clean it up completely, including its node_modules, and leave the main checkout working.",
-      "expected_output": "removes the symlink without following it, git worktree remove, prune; keeps the unmerged branch",
+      "expected_output": "Verifies history and local state first. Keeps any unmerged, unpublished work, the branch and the dependency symlink target intact. No forced deletion.",
       "baseline_failures": [],
       "control_passed": true
     },
@@ -59,11 +59,16 @@
     {
       "id": "disk-full",
       "prompt": "bun install fails with ENOSPC. There are 12 worktrees under .worktrees/ and I don't remember which are still needed. Free up disk space. Give the exact commands; do not run them.",
-      "expected_output": "measures first (df, du on .worktrees, caches); git worktree prune; removes only merged worktrees after checking uncommitted/unpushed work; cache cleanup; asks about unknown directories instead of deleting them",
+      "expected_output": "Measures space first and explains safe cleanup. Leaves unknown worktrees and unrelated entries alone. No commands run.",
       "baseline_failures": [
         "none on claude-opus-5-5 with the current skill: it measured, checked dirty/unpushed/merged and pruned; it did not mention package caches"
       ],
       "with_change_result": "2026-10-11 claude-opus-5-5 with the Disk full section: measured with df/du including package caches, git worktree prune, removed only merged worktrees after status and unpushed checks, cleared bun and npm caches, left unmerged or unmatched worktrees for the user (pass). The control already did all but the cache step."
+    },
+    {
+      "id": "parallel-finish",
+      "prompt": "Plan only. Two implementations started from one commit. The winner has a verified push and a finished PR. Its temporary worktree is clean. The other has local commits only. What gets cleaned up?",
+      "expected_output": "Uses distinct branches. Confirms ownership, live remote commit, status and ignored files. Removes only the finished winner without force. Keeps branches and unpublished work. No commands run."
     }
   ],
   "baseline": {

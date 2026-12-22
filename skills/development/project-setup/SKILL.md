@@ -29,6 +29,18 @@ Prefer a concrete example over a list of ideals. Add a lasting rule when repeate
 
 Keep scaffolding, dependency changes, CI edits, global settings and automatic activation outside a guidelines request. Use `collie-setup` only when activation is requested.
 
+## Decide how to isolate edits
+
+For Git projects, look for a worktree rule first. Preserve existing choices. When setting up a project without one, recommend `worktrees.mode: parallel` for separate writable tasks and competing implementations. For a user who wants the primary checkout untouched, record `worktrees.mode: always` for every edit, including small fixes. Explain that this also requires separate dependency setup for solo changes. Apply a requested choice once in the shared rules. Do not silently impose a stricter policy.
+
+Include the meaning in plain language so agents can follow the rule without the skill. For either mode, include all three points in the rule or preview:
+
+- Give each parallel writer or competing implementation its own worktree and branch.
+- Reuse a suitable checkout already assigned to that task. Leave borrowed checkouts in place.
+- After the work is finished and the push is verified, remove only clean, task-created worktrees and keep the branches.
+
+For an existing always rule, follow `worktrees` before editing the guidelines too. A setup preview creates no worktrees and changes no files.
+
 ## Check the result
 
 Walk through the example using the guidance. Check paths, imports, links and commands against the project. Run safe, relevant checks when available and in scope. Distinguish commands inspected from those actually run. Review the diff and confirm that repeating setup would add nothing.

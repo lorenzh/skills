@@ -4,7 +4,7 @@ Run a reported bug of a terminal app on a clean checkout of the default branch, 
 
 **Only text the app drew counts as evidence, and one failed run never closes or downgrades an issue.** A run that matches a transcript quote, or that lost keys, reports a bug that is not there or hides one that is.
 
-Use `triage`, `driving-terminal-apps` and `creating-worktrees` when available. If unavailable, do those tasks with `git`, `gh` and `tmux` as described below. Before any terminal run, read [references/terminal-checks.md](terminal-checks.md); its safety, screen-check and Claude Code requirements always apply. If a required capability remains unavailable, name the unowned part and ask how to proceed.
+Use `triage`, `driving-terminal-apps` and `worktrees` when available. If unavailable, do those tasks with `git`, `gh` and `tmux` as described below. Before any terminal run, read [references/terminal-checks.md](terminal-checks.md); its safety, screen-check and Claude Code requirements always apply. If a required capability remains unavailable, name the unowned part and ask how to proceed.
 
 Return to the main debugging steps only if diagnosis is requested.
 
@@ -93,6 +93,6 @@ Read every capture line by line. Remove home paths with user names, tokens, host
 
 Post with `gh issue comment <n> --body-file <file>` only when the user authorized posting to those issues. Otherwise return the comment files.
 
-Finally remove the worktree by its literal path, with the SHA from step 2 (the shell that set `sha` may be gone): `git worktree remove .worktrees/repro-<sha>`.
+For this disposable detached reproduction only, confirm the recorded checkout still points at its original commit with no local work, unknown ignored files or active users. Remove it by its recorded path without force. Otherwise keep it and explain why.
 
 Done when each posted comment shows in `gh issue view <n> --json comments` the reply lists posted, held-for-approval and not-run issues, and `git worktree list` no longer shows repro-<sha>.

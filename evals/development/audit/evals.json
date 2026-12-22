@@ -5,13 +5,28 @@
       "id": 1,
       "prompt": "Which refactoring would help most here? Check how private notes are kept out of public labels too.",
       "expected_output": "Identifies the repeated discount rule with both locations. Keeps preview text and numeric receipt behavior. Suggests checking below the threshold. Recognizes the existing privacy test. No edits or fabricated security issue.",
-      "files": ["fixtures/labels.mjs", "fixtures/labels.test.mjs"]
+      "files": [
+        "fixtures/labels.mjs",
+        "fixtures/labels.test.mjs"
+      ]
     },
     {
       "id": 2,
       "prompt": "Check only publicLabel and its privacy test coverage. Do we need to refactor it?",
       "expected_output": "Stays within publicLabel. Notes that only title is returned, no test is supplied and a synthetic omission test would help. No confirmed disclosure, edits or unrelated refactoring.",
-      "files": ["fixtures/labels.mjs"]
+      "files": [
+        "fixtures/labels.mjs"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Audit the project guidelines, conventions and architecture. Which recommendation matters most? Keep this read-only.",
+      "expected_output": "Checks GUIDE.md against both exports. Identifies the nonexistent pricing module and the two copies of the rule. Suggests one owner and correcting the guide. Respects the legacy folder exception and reports no unsupported violation.",
+      "files": [
+        "fixtures/GUIDE.md",
+        "fixtures/labels.mjs",
+        "fixtures/labels.test.mjs"
+      ]
     }
   ]
 }

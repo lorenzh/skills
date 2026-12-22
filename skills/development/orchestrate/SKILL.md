@@ -17,10 +17,12 @@ Use a native task list when helpful. Avoid creating tracking files or tickets un
 
 ## Coordinate only as needed
 
-Resolve shared contracts and blocking decisions first. Give each writable area one owner. For parallel execution, start the minimum number of independent workers. Give each a bounded outcome, relevant paths, constraints, a check and a stopping point. Keep unrelated context out. Use separate workspaces when edits could collide. Workers should report changes, evidence and blockers without further delegation.
+Resolve shared contracts and blocking decisions first. Give each writable area one owner. For parallel execution, start the minimum number of independent workers. Give each a bounded outcome, relevant paths, constraints, a check and a stopping point. Keep unrelated context out. Use `worktrees` for parallel Git edits. Give each independent writer a distinct worktree and branch, including competing implementations from the same commit. Read-only reviewers may share a stable checkout. If isolation fails, never run concurrent writers there. Workers should report changes, evidence and blockers without further delegation.
 
 Keep one useful workstream locally when possible. Avoid duplicating an active investigation. If a dependency emerges, bring the affected work back together. Reuse valid checks and repeat those invalidated by changes.
 
 ## Integrate
+
+After integration and the requested pushes, use `worktrees` to retire each finished checkout separately. Keep unpublished candidates.
 
 Summarize the result in plain language. Explain the cost of splitting work only when the user needs to decide. Inspect the combined diff and exercise the user-visible path across boundaries. Resolve inconsistencies before claiming completion. Report evidence and remaining uncertainty. Preserve the user's work and original authorization boundaries throughout.
