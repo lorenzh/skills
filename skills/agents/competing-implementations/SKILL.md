@@ -5,6 +5,8 @@ description: Compare two independent implementations of one brief using blind ev
 
 # Competing Implementations
 
+Development and delivery skills referenced here are available separately in [Collie](https://github.com/lorenzh/collie). If a helper is absent, apply the check directly.
+
 Run two independent implementations of one brief. For a comparison alone, report the blind result and stop before shipping. Publish the winner only within the requested scope.
 
 **Judge artifacts blind; preserve identity only in the orchestrator's private record.**

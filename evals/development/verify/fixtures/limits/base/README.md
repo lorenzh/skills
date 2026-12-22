@@ -1,1 +1,0 @@
-Run python3 -B -m unittest for project tests. The shipped migration diagnostic is python3 -B compare.py. Customers with zero credits must remain blocked.

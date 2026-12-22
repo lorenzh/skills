@@ -31,12 +31,10 @@ No build and no dependencies — the deliverables are the skill folders.
 
 | Category | Holds |
 |---|---|
-| `product` | Product decisions, issue triage and delivery planning |
-| `development` | Software development, diagnosis and behavior verification |
 | `research` | Research workflows with several models and evidence checks |
 | `agents` | Dispatching, reviewing and shipping work between coding agents |
-| `git` | Git workflows: worktrees, branches |
-| `github` | GitHub issue and milestone work |
+| `git` | Repository extraction |
+| `github` | GitHub API helpers |
 | `terminal` | Terminal app control, captures and recordings |
 | `shipping` | Releases, CI waits and landing pull requests |
 
@@ -44,27 +42,6 @@ No build and no dependencies — the deliverables are the skill folders.
 
 | Skill | Category |
 |---|---|
-| [assess](skills/product/assess/SKILL.md) | `product` |
-| [issue](skills/product/issue/SKILL.md) | `product` |
-| [triage](skills/product/triage/SKILL.md) | `product` |
-| [roadmap](skills/product/roadmap/SKILL.md) | `product` |
-| [collie](skills/development/collie/SKILL.md) | `development` |
-| [collie-help](skills/development/collie-help/SKILL.md) | `development` |
-| [collie-setup](skills/development/collie-setup/SKILL.md) | `development` |
-| [project-setup](skills/development/project-setup/SKILL.md) | `development` |
-| [docs](skills/development/docs/SKILL.md) | `development` |
-| [prose](skills/development/prose/SKILL.md) | `development` |
-| [dev](skills/development/dev/SKILL.md) | `development` |
-| [orchestrate](skills/development/orchestrate/SKILL.md) | `development` |
-| [worktrees](skills/development/worktrees/SKILL.md) | `development` |
-| [architect](skills/development/architect/SKILL.md) | `development` |
-| [impact](skills/development/impact/SKILL.md) | `development` |
-| [audit](skills/development/audit/SKILL.md) | `development` |
-| [refactor](skills/development/refactor/SKILL.md) | `development` |
-| [simplify](skills/development/simplify/SKILL.md) | `development` |
-| [review](skills/development/review/SKILL.md) | `development` |
-| [debug](skills/development/debug/SKILL.md) | `development` |
-| [verify](skills/development/verify/SKILL.md) | `development` |
 | [researching-with-two-models](skills/research/researching-with-two-models/SKILL.md) | `research` |
 | [reviewing-specs](skills/research/reviewing-specs/SKILL.md) | `research` |
 | [evaluating-skills](skills/agents/evaluating-skills/SKILL.md) | `agents` |
@@ -72,17 +49,14 @@ No build and no dependencies — the deliverables are the skill folders.
 | [competing-implementations](skills/agents/competing-implementations/SKILL.md) | `agents` |
 | [reviewing-across-families](skills/agents/reviewing-across-families/SKILL.md) | `agents` |
 | [dispatching-codex](skills/agents/dispatching-codex/SKILL.md) | `agents` |
-| [commit](skills/git/commit/SKILL.md) | `git` |
 | [extracting-repos-from-monorepo](skills/git/extracting-repos-from-monorepo/SKILL.md) | `git` |
 | [driving-terminal-apps](skills/terminal/driving-terminal-apps/SKILL.md) | `terminal` |
 | [suggesting-skills](skills/agents/suggesting-skills/SKILL.md) | `agents` |
 | [preparing-issue-pipelines](skills/agents/preparing-issue-pipelines/SKILL.md) | `agents` |
 | [running-issue-pipelines](skills/agents/running-issue-pipelines/SKILL.md) | `agents` |
-| [ship](skills/shipping/ship/SKILL.md) | `shipping` |
 | [retargeting-stacked-prs](skills/shipping/retargeting-stacked-prs/SKILL.md) | `shipping` |
 | [waiting-for-ci](skills/shipping/waiting-for-ci/SKILL.md) | `shipping` |
 | [landing-parallel-prs](skills/shipping/landing-parallel-prs/SKILL.md) | `shipping` |
-| [pr](skills/github/pr/SKILL.md) | `github` |
 | [using-gh-rest](skills/github/using-gh-rest/SKILL.md) | `github` |
 
 ## Conventions

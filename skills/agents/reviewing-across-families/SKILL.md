@@ -5,6 +5,8 @@ description: Get an independent review from another model family and verify fixe
 
 # Reviewing Across Families
 
+Development and delivery skills referenced here are available separately in [Collie](https://github.com/lorenzh/collie). If a helper is absent, apply the check directly.
+
 Use this workflow for an independent review by a different model family. For a local check or formal merge verdict use `review`. Ask the independent reviewer to apply the focused `review` procedure when available and return the evidence in the format below.
 
 **A review counts only when the runtime proves the reviewer came from the other family, and only the orchestrating session pushes, opens the PR and merges.**

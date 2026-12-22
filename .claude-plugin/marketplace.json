@@ -1,6 +1,8 @@
 {
   "name": "lorenzh-skills",
-  "owner": { "name": "Lorenz Hilpert" },
+  "owner": {
+    "name": "Lorenz Hilpert"
+  },
   "plugins": [
     {
       "name": "lorenzh",

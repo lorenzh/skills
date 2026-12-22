@@ -5,6 +5,8 @@ description: Agree implementation contracts for dependent GitHub issues with mul
 
 # Preparing Issue Pipelines
 
+Development and delivery skills referenced here are available separately in [Collie](https://github.com/lorenzh/collie). If a helper is absent, apply the check directly.
+
 Prepare a short contract for each dependent issue in the selected batch. Keep drafts local until posting is authorized.
 
 **Agreement is not proof: after the models agree, fresh sessions review the result blind and check it against `origin/main`. Both found defects the agreement rounds missed.**

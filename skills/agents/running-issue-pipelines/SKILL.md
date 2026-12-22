@@ -5,6 +5,8 @@ description: Coordinate multiple GitHub issues through isolated implementation, 
 
 # Running Issue Pipelines
 
+Development and delivery skills referenced here are available separately in [Collie](https://github.com/lorenzh/collie). If a helper is absent, apply the check directly.
+
 Take a set of GitHub issues to merged pull requests: agents implement and review, a script merges; the orchestrating session keeps the state, pushes and decides.
 
 **An issue moves on only on a last line you read yourself: `ship` or `fix first` from the reviewer, `merged`, `ci failed` or `blocked` from the merge script.**
