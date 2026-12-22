@@ -1,11 +1,11 @@
 ---
 name: preparing-issue-pipelines
-description: Preparation of a set of dependent GitHub issues for an agent pipeline, with contracts agreed by models of two families, a blind review and a feasibility check against the real code. Use when the user asks to prepare a milestone's issues so agents can implement them without guessing, to define or agree the contracts between dependent issues, to check that issues are implementable before an agent pipeline runs, or to make issues "ready for agents" with several models.
+description: Agree implementation contracts for dependent GitHub issues with multiple model families before parallel work. Use roadmap for backlog ordering and issue for a single ticket.
 ---
 
 # Preparing Issue Pipelines
 
-Turn a milestone's dependent issues into a specification an agent can implement issue by issue: an order, agreed contracts, and one posted comment per issue.
+Prepare a short contract for each dependent issue in the selected batch. Keep drafts local until posting is authorized.
 
 **Agreement is not proof: after the models agree, fresh sessions review the result blind and check it against `origin/main`. Both found defects the agreement rounds missed.**
 
@@ -18,11 +18,11 @@ Turn a milestone's dependent issues into a specification an agent can implement 
 | dispatch | How model agents are started | `subagents`, a dispatch CLI name, or `mixed` | `mixed`: own family as subagent, other families through their CLI |
 | max-rounds | Agreement rounds after the first analysis | positive whole number | 4 |
 | review-rounds | Fix-and-recheck rounds per blind check (step 4 and step 5 each) | positive whole number | 3 |
-| comment-headings | Headings of the two issue comments | `<contract heading>\|<changes heading>` | `Contract and decisions for <milestone>\|Changes after the feasibility check` |
+| comment-headings | Headings of the two issue comments | `<contract heading>\|<changes heading>` | `Contract and decisions for <batch>\|Changes after the feasibility check` |
 
 Scope: this skill writes no code. Model agents are read-only: no file edits, no issue changes, no other agents.
 Only the orchestrator merges drafts and, after the user's OK in step 6, posts comments. Never edit an issue body.
-Decide milestone scope before preparing the pipeline. Use `roadmap` when available.
+Reuse the selected scope and order. Use `roadmap` if sequencing is unresolved and `triage` for disputed issue status. A batch can be an ordered queue, a release or a milestone. Use its name for the batch placeholder. Never require a milestone.
 For a deep multi-role review of one spec, use a spec-review skill (for example `reviewing-specs`). For one open design question, use a two-model research skill (for example `researching-with-two-models`).
 
 Rules for every brief in steps 2–5:
@@ -37,7 +37,7 @@ Rules for every brief in steps 2–5:
 
 Read [references/settings.md](references/settings.md) and print one `settings:` line per setting.
 If `models` or `draft-models` covers fewer than two reachable families, tell the user and ask how to proceed.
-Create `<scratch>/<milestone>-prep/`. In each repo run `git fetch origin` and record the `origin/main` SHA.
+Create `<scratch>/<batch>-prep/`. In each repo run `git fetch origin` and record the `origin/main` SHA.
 Save each issue with `gh issue view <n> --repo <repo> --json number,title,body,comments,labels,milestone` to `issues/<repo>#<n>.json`. Use the full repository name, for example `example/api#42`. Create the parent directory `issues/example/` before saving `issues/example/api#42.json`.
 Order the issues by stated dependencies, then by shared files: issues that touch the same files go one after another.
 If the dependencies form a cycle, stop and show the cycle to the user.
@@ -46,6 +46,8 @@ An issue with no dependency and no shared file skips steps 2–3; it goes to ste
 Done when the settings lines are printed, `issues/` holds every issue, and `order.md` holds the SHAs, the planned order and the groups.
 
 ## 2. Analyse independently and merge a first draft
+
+If available, use `architect` to resolve unclear ownership and `impact` to identify callers that must migrate together. Share the resulting evidence with the reviewers.
 
 Fill [templates/analysis-brief.md.tmpl](templates/analysis-brief.md.tmpl) as `round1.md`. List one contract per dependent pair: shared fields, formats, flags, defaults, owner and consumers.
 Send `round1.md` to every `draft-models` model in parallel; save each answer as `round1-<model>.md`.

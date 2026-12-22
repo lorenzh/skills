@@ -70,7 +70,6 @@ No build and no dependencies — the deliverables are the skill folders.
 | [writing-skills](skills/agents/writing-skills/SKILL.md) | `agents` |
 | [competing-implementations](skills/agents/competing-implementations/SKILL.md) | `agents` |
 | [reviewing-across-families](skills/agents/reviewing-across-families/SKILL.md) | `agents` |
-| [reviewing-changes](skills/agents/reviewing-changes/SKILL.md) | `agents` |
 | [dispatching-codex](skills/agents/dispatching-codex/SKILL.md) | `agents` |
 | [creating-worktrees](skills/git/creating-worktrees/SKILL.md) | `git` |
 | [commit](skills/git/commit/SKILL.md) | `git` |
@@ -83,7 +82,6 @@ No build and no dependencies — the deliverables are the skill folders.
 | [retargeting-stacked-prs](skills/shipping/retargeting-stacked-prs/SKILL.md) | `shipping` |
 | [waiting-for-ci](skills/shipping/waiting-for-ci/SKILL.md) | `shipping` |
 | [landing-parallel-prs](skills/shipping/landing-parallel-prs/SKILL.md) | `shipping` |
-| [reproducing-bugs](skills/github/reproducing-bugs/SKILL.md) | `github` |
 | [pr](skills/github/pr/SKILL.md) | `github` |
 | [using-gh-rest](skills/github/using-gh-rest/SKILL.md) | `github` |
 

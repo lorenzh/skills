@@ -1,6 +1,6 @@
 ---
 name: running-issue-pipelines
-description: Issue-to-merge pipeline for an orchestrating session. Orders a set of GitHub issues into dependency waves, gives each issue its own worktree, spec file and implementer agent, has a model of the other family review it, loops fixes, opens the PR and lets a merge script land it. Use when the user asks to "run these issues through the pipeline", "work off issues #12, #15 and #19 with agents", "take the milestone's issues to merged PRs" or "implement, review and merge these issues"; or when several issues must go from spec to merged PR in parallel while the session keeps the overview.
+description: Coordinate multiple GitHub issues through isolated implementation, cross-family review and requested PR or merge steps. Use orchestrate for a breakdown alone and dev for a single change.
 ---
 
 # Running Issue Pipelines
@@ -31,6 +31,8 @@ Rules for the whole run:
 - Save tokens: pass agents file paths, never pasted copies. Read an agent's report and last line, not its transcript. Wait with blocking commands or completion notices, never a loop of short checks in your own turns.
 
 ## 1. Resolve settings and order the issues
+
+Reuse any existing `roadmap` order and `orchestrate` breakdown. Recheck dependencies against the current base. Keep release scheduling separate from implementation waves.
 
 Read `running-issue-pipelines.<setting>: <value>` lines from instruction files in context, such as AGENTS.md, CLAUDE.md, CLAUDE.local.md, or GEMINI.md.
 Strip one pair of backticks around a value.
@@ -95,7 +97,7 @@ Done when the verdict is `ship`, or the issue is `blocked` and the user has its 
 
 ## 5. Open the PR
 
-For local work, report the reviewed commit and stop here. For an authorized PR, the orchestrator performs the requested steps below. Keep unrequested comments and follow-ups as local drafts.
+For local work, report the reviewed commit and stop here. Use `pr` for the draft when available, preserving the required issue links and evidence. For an authorized PR, the orchestrator performs the requested steps below. Keep unrequested comments and follow-ups as local drafts.
 1. `git -C <wt> push -u origin <branch>`. Confirm that `git ls-remote --heads origin <branch>` shows `git -C <wt> rev-parse HEAD`.
 2. `gh pr create --repo <owner>/<repo> --base <base> --head <branch> --title "<commit subject>" --body-file <body>`. The body holds `Fixes #<n>` (`Refs #<n>` if the change leaves part of the issue open), a summary, the implementer's acceptance-to-test table, the reviewer's recorded model and the number of fix rounds.
 3. Post the review without its first line (the model line): `gh pr comment <pr> --repo <owner>/<repo> --body-file <file>`.

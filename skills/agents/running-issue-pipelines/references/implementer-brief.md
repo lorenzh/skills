@@ -7,6 +7,8 @@ First line of your answer: name the model that is actually answering.
 
 # Implement <owner>/<repo>#<n>
 
+When the relevant Collie skills are installed, apply them within this brief. Use `dev` for this change and `verify` for acceptance criteria the tests leave open. Use `commit` for the requested local commit.
+
 Work only in the git worktree <worktree> (branch `<branch>`, based on origin/<base>; dependencies are installed). Do not touch any other checkout.
 
 The specification is the issue text plus its comments, in <spec file>. Comments that record decisions add to the issue body and win where they differ; a later decision wins over an earlier one. Implement exactly this issue: the contract it owns, its decisions and all acceptance criteria. Do not implement what the comments assign to other issues.

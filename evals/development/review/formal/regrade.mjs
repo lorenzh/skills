@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { grade } from "./grade.mjs";
 const here = dirname(fileURLToPath(import.meta.url)), results = join(here, "results"), works = process.argv.slice(2);
-const TRIG = { "trigger-review": { expect: "reviewing-changes", other: "reviewing-across-families" }, "trigger-loop": { expect: "reviewing-across-families", other: "reviewing-changes" } };
+const TRIG = { "trigger-review": { expect: "review", other: "reviewing-across-families" }, "trigger-loop": { expect: "reviewing-across-families", other: "review" } };
 const rows = [];
 for (const f of readdirSync(results).filter((f) => f.endsWith(".verdict.json") && !f.includes(".run1."))) {
   const v = JSON.parse(readFileSync(join(results, f))), tag = f.replace(".verdict.json", ""), dir = works.map((w) => join(w, tag)).find((d) => existsSync(d)), trig = TRIG[v.case];

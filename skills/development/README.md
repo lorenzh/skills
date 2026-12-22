@@ -27,6 +27,8 @@ Each skill also works independently. Choose by the result you need.
 
 For a behavioral check, start each case from a fresh copy of the files listed in `evals/development/<skill>/evals.json` in the repository. Give the agent only the prompt and fixtures. Compare the observed actions and outputs with the expected result.
 
+For formal merge reports, use the additional cases in [review/formal](../../evals/development/review/formal/evals.json). Live terminal reproduction has [separate scenarios](../../evals/development/debug/terminal/evals.json). Ordinary reviews and debugging do not require these workflows.
+
 ## Add a skill
 
 From the repository root, replace NAME with the skill name.

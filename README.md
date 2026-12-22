@@ -66,6 +66,8 @@ Use [ship](skills/shipping/ship/SKILL.md) to deliver a specific change or verify
 
 ## Development stack
 
+If you installed individual skills, replace `reviewing-changes` with `review` and `reproducing-bugs` with `debug`. Ask for a formal merge verdict to include CI and acceptance criteria. Ask for live terminal reproduction to check a reported CLI or TUI symptom.
+
 Start with `dev` for a code change. For work with several independent outcomes, `orchestrate` replaces `orchestrating-agents`. It keeps related changes in one session and delegates selectively. Use `architect` to decide how to structure it and `impact` to trace affected callers. Use `audit` to prioritize small improvements and check existing security controls. Use `refactor` to move responsibilities without changing behavior. Use `simplify` to remove complexity from existing code. Use `review` to find defects in a diff. Choose `debug` to investigate a failure or `verify` to check a claim about an existing implementation. [Install the development collection](skills/development/README.md) separately or use the full plugin.
 
 ## Skills
@@ -89,8 +91,8 @@ Start with `dev` for a code change. For work with several independent outcomes, 
 | development | [audit](skills/development/audit/SKILL.md) | Assesses code quality and defensive checks, then prioritizes focused refactorings. |
 | development | [refactor](skills/development/refactor/SKILL.md) | Moves responsibilities and migrates callers while preserving observable behavior. |
 | development | [simplify](skills/development/simplify/SKILL.md) | Removes unnecessary state and indirection while preserving behavior. |
-| development | [review](skills/development/review/SKILL.md) | Finds concrete regressions and missed requirements in a code change. |
-| development | [debug](skills/development/debug/SKILL.md) | Reproduces failures and tests competing explanations. |
+| development | [review](skills/development/review/SKILL.md) | Checks a diff for regressions or prepares a formal merge verdict with CI evidence. |
+| development | [debug](skills/development/debug/SKILL.md) | Reproduces failures, including live terminal reports, and tests competing explanations. |
 | development | [verify](skills/development/verify/SKILL.md) | Checks user-visible behavior against a requirement and reports evidence gaps. |
 | research | [researching-with-two-models](skills/research/researching-with-two-models/SKILL.md) | Has two researchers from different model families answer one brief, checks each disagreement against primary sources, and writes one report. |
 | research | [reviewing-specs](skills/research/reviewing-specs/SKILL.md) | Reviews a spec or design doc with parallel role subagents (architecture, security, operations, data, product, testability, pre-mortem, similar systems, current design), has an independent agent cross-check the strong findings, and writes one merged report. On request, works findings into the spec with backups and bounded cross-family verification. |
@@ -98,20 +100,18 @@ Start with `dev` for a code change. For work with several independent outcomes, 
 | agents | [evaluating-skills](skills/agents/evaluating-skills/SKILL.md) | Tests skill selection and compares outcomes with a baseline. |
 | agents | [competing-implementations](skills/agents/competing-implementations/SKILL.md) | Runs two implementations of one brief, compares blind diffs and optionally ships the reviewed winner. |
 | agents | [reviewing-across-families](skills/agents/reviewing-across-families/SKILL.md) | Gets a second model family to review a change. Fixes and PR delivery are optional. |
-| agents | [reviewing-changes](skills/agents/reviewing-changes/SKILL.md) | Reviews a diff, branch or PR and writes one short report: every finding proven, the CI result of the reviewed commit, acceptance criteria checked, and a verdict. |
 | agents | [dispatching-codex](skills/agents/dispatching-codex/SKILL.md) | Starts `codex exec` runs so the completion notice means Codex finished, checks each run's answer file, process and runtime model, and runs parallel jobs without `nohup` wrappers. |
 | git | [creating-worktrees](skills/git/creating-worktrees/SKILL.md) | Sets up git worktrees that are really isolated: in-repo placement, dependencies installed and resolving inside the worktree, local files copied only with consent, and safe cleanup. |
 | git | [commit](skills/git/commit/SKILL.md) | Drafts a message for the intended diff or creates a requested local commit. |
 | git | [extracting-repos-from-monorepo](skills/git/extracting-repos-from-monorepo/SKILL.md) | Moves packages out of a monorepo into their own repository with history through a rerunnable `git filter-repo` script, prepares registry access, and switches the monorepo to the published versions. |
 | terminal | [driving-terminal-apps](skills/terminal/driving-terminal-apps/SKILL.md) | Drives, tests, screenshots and records terminal apps (CLIs, TUIs, REPLs) through tmux, like a person at the keyboard. |
 | agents | [suggesting-skills](skills/agents/suggesting-skills/SKILL.md) | Reviews the current session for repeated workflows and hard-won fixes, checks them against existing skills, and offers a ranked list of new skills or updates. Creates nothing without consent. |
-| agents | [preparing-issue-pipelines](skills/agents/preparing-issue-pipelines/SKILL.md) | Prepares a milestone's dependent GitHub issues for an agent pipeline: orders them, has models of two or more families agree the contracts between them in bounded rounds, then reviews the result blind and checks its feasibility against `origin/main`, and posts one contract comment per issue after the user's OK. |
+| agents | [preparing-issue-pipelines](skills/agents/preparing-issue-pipelines/SKILL.md) | Prepares dependent GitHub issues for an agent pipeline: orders them, has models of two or more families agree the contracts between them in bounded rounds, then reviews the result blind and checks its feasibility against `origin/main`, and posts one contract comment per issue after the user's OK. |
 | shipping | [ship](skills/shipping/ship/SKILL.md) | Prepares, executes and verifies deployments and package releases. |
 | shipping | [retargeting-stacked-prs](skills/shipping/retargeting-stacked-prs/SKILL.md) | Checks whether a PR stack is ready, merges it as a native GitHub stack or retargets each PR onto main after its base merges, and gets fresh CI on every head. |
 | shipping | [waiting-for-ci](skills/shipping/waiting-for-ci/SKILL.md) | Waits on CI runs, PR checks, registries and background processes with commands that end on their own, bounded polls, state checks instead of guesses, and a diagnosis for failed checks. |
 | agents | [running-issue-pipelines](skills/agents/running-issue-pipelines/SKILL.md) | Runs a set of GitHub issues to merged PRs: dependency waves, one worktree, spec file and implementer per issue, a review by the other model family with bounded fix rounds, the PR opened by the orchestrator, implementers that start on an economical model and escalate by review findings, and a merge script that lands one PR per base at a time. |
 | shipping | [landing-parallel-prs](skills/shipping/landing-parallel-prs/SKILL.md) | Merges a batch of PRs that edit the same lines one at a time, updating each from main right before its merge, with the user's OK for every merge. |
-| github | [reproducing-bugs](skills/github/reproducing-bugs/SKILL.md) | Reproduces reported bugs of terminal apps in a real run on a clean checkout of the default branch, judges only text the app drew, and records reproduced, not reproduced or not run in the issue after a privacy check. |
 | github | [pr](skills/github/pr/SKILL.md) | Drafts a pull request or opens or updates one on request. |
 | github | [using-gh-rest](skills/github/using-gh-rest/SKILL.md) | REST fallback when gh porcelain fails with `projectCards` on Projects (classic) data: `gh api` calls for issue and PR work, with a read-back after each write. |
 
@@ -228,24 +228,24 @@ Keep credentials out of instruction files. A configured command still requires p
 | prose | No tools required for supplied text. |
 | orchestrate | Works in one session. Parallel delegation needs an authorized agent runtime. |
 | project-setup, dev, architect, impact, audit, refactor, simplify, review, debug, verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |
+| review (formal) | Git and the project’s CI tools such as gh or az. |
+| debug (live terminal reports) | Git, tmux and Node.js 18+. GitHub operations use gh. |
 | writing-skills | Node.js 18+ for repo tooling. |
 | evaluating-skills | Fresh agent sessions for behavioral comparisons. |
 | competing-implementations | Model router (such as Spatz), two implementer workers, one reviewer, `git`, Node.js 18+ for blind packets, and a PR CLI for publishing. |
 | reviewing-across-families | Two agent runtimes of different model families (for example a Claude harness and Codex CLI). For shipping: Node.js 18+, `git` and `gh`. |
-| reviewing-changes | `git`. For CI results: `gh` (GitHub) or `az` (Azure Pipelines). Node.js 18+ for the template drift test. Use a strong model as reviewer: small models do not load the skill reliably. |
 | dispatching-codex | Codex CLI, authenticated. |
 | creating-worktrees | Node.js 18+ and `git`. Uses the package managers the repo already uses. |
 | commit | Git for local changes. A supplied patch is enough for a draft. |
 | extracting-repos-from-monorepo | `git`, `git filter-repo`, the workspace's package manager. |
 | driving-terminal-apps | Node.js 18+ and `tmux`. For recordings: `asciinema` and `agg`. For PNG and MP4: `ffmpeg` (without it, the skill makes GIFs). |
 | suggesting-skills | Nothing. Creating a chosen skill uses a skill-authoring skill such as `writing-skills`. |
-| preparing-issue-pipelines | `gh`, `git`. Agent runtimes of at least two model families that can start fresh read-only sessions. Hands over to `running-issue-pipelines`; milestone scope comes from `roadmap`. |
+| preparing-issue-pipelines | `gh`, `git`. Agent runtimes of at least two model families that can start fresh read-only sessions. Hands over to `running-issue-pipelines`; batch order can come from `roadmap`. |
 | ship | Project-specific CI, deployment or registry access. |
 | retargeting-stacked-prs | `gh`, `git`. Optional for native GitHub stacks: the `gh stack` extension (`gh extension install github/gh-stack`). |
 | waiting-for-ci | `gh` for CI waits. |
 | landing-parallel-prs | `gh`, `git`. |
 | running-issue-pipelines | `gh`, `git`, Node.js 18+ for the merge script. An agent runtime that can start background agents with an explicit model and effort and send them follow-ups, with models of two families (for example harness subagents and a dispatch CLI such as Taube). |
-| reproducing-bugs | `gh`, `git`, `tmux`, Node.js 18+; builds on `driving-terminal-apps` and `triage`. |
 | pr | Branch evidence for a draft. Authorized forge access for publication. |
 | using-gh-rest | `gh`, authenticated. `git` for the `{owner}/{repo}` placeholders. |
 

@@ -24,9 +24,10 @@ Read the relevant installed skill when its guidance is useful. Choose by outcome
 - Weigh an idea with `assess`. Draft or file a ticket with `issue`.
 - Check existing tickets with `triage`. Decide what to tackle next with `roadmap`.
 - Use `orchestrate` for an explicit breakdown or coordination request. For implementation, let `dev` decide when to split the work.
+- For explicitly requested multi-agent work, use `competing-implementations` for alternative solutions, `preparing-issue-pipelines` for agreements between dependent issues or `running-issue-pipelines` for coordinated delivery when installed.
 - Use `audit` for a read-only assessment of existing code quality, security checks and refactoring priorities.
 - Use `dev` for understanding or changing code. Let it select specialists as needed.
-- Use `review` to find defects and `verify` to check a claim. Use `reviewing-changes` for a formal merge verdict or `reviewing-across-families` for a requested cross-family check when installed.
+- Use `review` to find defects and `verify` to check a claim. Use the formal mode of `review` for a merge verdict or `reviewing-across-families` for a requested cross-family check when installed.
 - Use `prose` for wording, `docs` for project documentation, `commit` for a local change record and `pr` for a pull request. Choose only the requested artifact.
 - Use `ship` for delivery or checking what reached users.
 

@@ -1,11 +1,13 @@
 ---
 name: debug
-description: Diagnose a failure, intermittent bug, or regression when the cause is unclear. Use to reproduce symptoms, test competing explanations, or explain why a fix failed.
+description: Diagnose a failure, intermittent bug, or regression when the cause is unclear. Use to reproduce symptoms, test competing explanations, explain why a fix failed, or reproduce reported terminal bugs in a live CLI or TUI.
 ---
 
 # Debugging
 
 Establish what failed and what should have happened. Use the user's report, an existing contract, or a known good revision. Preserve a diagnostic-only request by keeping changes in a disposable reproduction.
+
+For a live terminal bug report, follow [terminal reproduction](references/terminal.md) and its [screen and privacy checks](references/terminal-checks.md). For a reproduction-only request, stop after reporting the observed result. Post to an issue only when authorized.
 
 ## Reproduce the symptom
 

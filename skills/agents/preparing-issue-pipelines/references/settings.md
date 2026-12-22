@@ -26,7 +26,7 @@ When dispatching a subagent, include the resolved settings in its task text.
 - `draft-models`: `same` uses `models` for steps 2–3 too. Economical drafts are safe because the strong models review the result blind in steps 4–5; if those steps find many defects, raise `draft-models`.
 - `max-rounds`: counts the rounds after the first analysis. Real runs without freezing and early stop needed 6 to 12 rounds; past 4, the user decides faster than more rounds.
 - `review-rounds`: counts rechecks after the first blind review, and separately after the first feasibility check.
-- `comment-headings`: `<milestone>` expands to the milestone title.
+- `comment-headings`: `<batch>` expands to the selected scope name. Also accept `<milestone>` in existing settings.
 
 Example for a project instruction file:
 

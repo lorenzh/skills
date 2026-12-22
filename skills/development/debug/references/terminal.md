@@ -1,15 +1,12 @@
----
-name: reproducing-bugs
-description: Live reproduction of reported bugs in terminal apps (TUI, CLI, REPL, coding-agent mod). Use when the user asks to "reproduce the bugs", "check whether this bug really happens", "verify the open bug issues in a real run", or wants triaged bug issues confirmed before a fix or a release.
----
-
 # Reproducing bugs
 
-Run a reported bug of a terminal app on a clean checkout of the default branch, through the real screen, and record reproduced, not reproduced, inconclusive or not run in the issue.
+Run a reported bug of a terminal app on a clean checkout of the default branch, through the real screen, and prepare a result for the issue. Distinguish reproduced, not reproduced, inconclusive and not run.
 
 **Only text the app drew counts as evidence, and one failed run never closes or downgrades an issue.** A run that matches a transcript quote, or that lost keys, reports a bug that is not there or hides one that is.
 
-Use `triage`, `driving-terminal-apps` and `creating-worktrees` when available. Use `debug` for diagnosis beyond reproduction. Otherwise do those tasks with `git`, `gh` and `tmux` as described below. Before any terminal run, read [references/terminal-checks.md](references/terminal-checks.md); its safety, screen-check and Claude Code requirements always apply. If a required capability remains unavailable, name the unowned part and ask how to proceed.
+Use `triage`, `driving-terminal-apps` and `creating-worktrees` when available. If unavailable, do those tasks with `git`, `gh` and `tmux` as described below. Before any terminal run, read [references/terminal-checks.md](terminal-checks.md); its safety, screen-check and Claude Code requirements always apply. If a required capability remains unavailable, name the unowned part and ask how to proceed.
+
+Return to the main debugging steps only if diagnosis is requested.
 
 ## 1. Pick candidates
 

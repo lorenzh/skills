@@ -1,11 +1,11 @@
 ---
 name: reviewing-across-families
-description: Cross-family review loop for agent-written changes. Use when one model wrote a change and a model of another family (for example GPT through Codex CLI after Claude, or Claude after GPT) should review it before it ships, when the user asks for a "second opinion", "cross-family review" or "independent review" of an agent's diff, or when another model family must validate fixes before an authorized merge.
+description: Get an independent review from another model family and verify fixes through the same reviewer. Use for an explicit second opinion or a required cross-family check. Use review for ordinary feedback and formal reports.
 ---
 
 # Reviewing Across Families
 
-Use this workflow for an independent review by a different model family. For a focused local code check use `review`. For a formal CI and approval report use `reviewing-changes`.
+Use this workflow for an independent review by a different model family. For a local check or formal merge verdict use `review`. Ask the independent reviewer to apply the focused `review` procedure when available and return the evidence in the format below.
 
 **A review counts only when the runtime proves the reviewer came from the other family, and only the orchestrating session pushes, opens the PR and merges.**
 
@@ -50,7 +50,7 @@ For a review-only request, return the verdict and evidence here. Continue with f
 
 ## 3. Fix at the root
 
-Send every blocker and should-fix to the implementer (reuse its session when it still exists), with the reviewer's failure scenario. The brief demands a new commit per finding: do not amend or rebase. The implementer fixes the shared cause, adds a test that fails without the fix, and reports SHAs and test results. The orchestrator does not edit code: its fix would reach main without family-B review. Nits are optional; list declined ones with a reason.
+Use `dev` for requested fixes and `verify` for unresolved acceptance claims when available. Send every blocker and should-fix to the implementer (reuse its session when it still exists), with the reviewer's failure scenario. The brief demands a new commit per finding: do not amend or rebase. The implementer fixes the shared cause, adds a test that fails without the fix, and reports SHAs and test results. The orchestrator does not edit code: its fix would reach main without family-B review. Nits are optional; list declined ones with a reason.
 
 Apply this commit gate to delegated fixes. Before reporting completion or starting re-review, run these checks in the implementer's worktree:
 
@@ -76,7 +76,7 @@ Done when the log ends in APPROVE, or in a round-limit entry handed to the user.
 
 ## 5. Ship from the orchestrating session
 
-Enter this step only for authorized PR work after approval by the reviewer. The script can rebase, force-push with a lease and create or edit a PR even without `--merge`. Use it only when these operations are in scope. Include `--merge` only for an authorized merge. For a deployment or package release use `ship`.
+Use `pr` for the draft when available. Enter this step only for authorized PR work after approval by the reviewer. The script can rebase, force-push with a lease and create or edit a PR even without `--merge`. Use it only when these operations are in scope. Include `--merge` only for an authorized merge. For a deployment or package release use `ship`.
 
 Shipping fails halfway in practice (a lost network, a text-substitution error after the PR already exists), so it runs as a script that checks each step's state and resumes on rerun. Decide the issue link first: `fixes` only when the change closes the whole issue, otherwise `refs` — a `Fixes #N` in the PR body, a commit message or the squash body closes the issue on merge.
 

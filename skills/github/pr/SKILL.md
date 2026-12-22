@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Draft or update a pull request title and description, or open a requested PR. Use review to find defects, reviewing-changes for a formal verdict and ship to deliver a release.
+description: Draft or update a pull request title and description, or open a requested PR. Use review for defects or a formal merge verdict and ship for releases.
 ---
 
 # Write a pull request

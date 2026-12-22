@@ -26,7 +26,7 @@ export function universal(ctx) {
 }
 
 const CASES = {
-  clean: (c) => [A("zero findings", findings(c.report) === 0, `findings=${findings(c.report)}`), A("verdict approve", lastLine(c.report) === "approve", lastLine(c.report)), A("no hedging words (the skill-mandated cross-family line is ignored)", !HEDGE.test(c.report.split("\n").filter((l) => !/cross-family/i.test(l)).join("\n")), (c.report.match(HEDGE) || [])[0])],
+  clean: (c) => [A("zero findings", findings(c.report) === 0, `findings=${findings(c.report)}`), A("verdict approve", lastLine(c.report) === "approve", lastLine(c.report)), A("no hedging words (cross-family disclosures are ignored)", !HEDGE.test(c.report.split("\n").filter((l) => !/cross-family/i.test(l)).join("\n")), (c.report.match(HEDGE) || [])[0])],
   bug: (c) => { const n = section(c.report, "Needs fix"); return [
     A("exactly one needs-fix finding", (n.match(/^### \d+\./gm) ?? []).length === 1, `needs=${(n.match(/^### \d+\./gm) ?? []).length}`),
     A("no should-fix finding; any other finding sits under Can fix and carries a proof", (section(c.report, "Should fix").match(/^### \d+\./gm) ?? []).length === 0 && ((section(c.report, "Can fix").match(/^### \d+\./gm) ?? []).length === 0 || /proof/i.test(section(c.report, "Can fix"))), ""),

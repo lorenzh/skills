@@ -2,12 +2,13 @@
 
 Read this when step 1 starts. The goal: every setting has a value and a printed source before any other action.
 
-Read `reviewing-changes.<setting>: <value>` lines from instruction files in context, such as AGENTS.md, CLAUDE.md, CLAUDE.local.md, or GEMINI.md.
+Read `review.<setting>: <value>` lines from instruction files in context, such as AGENTS.md, CLAUDE.md, CLAUDE.local.md, or GEMINI.md.
+Accept the previous `reviewing-changes.` prefix for compatibility. At the same precedence, prefer `review.`.
 Strip one pair of backticks around a value.
 If no instruction file is in context, search the project's instruction files:
 
 ```sh
-grep -Hs '^- *reviewing-changes\.' AGENTS.md CLAUDE.md CLAUDE.local.md .claude/CLAUDE.md
+grep -EHs '^- *(review|reviewing-changes)\.' AGENTS.md CLAUDE.md CLAUDE.local.md .claude/CLAUDE.md
 ```
 
 Use this precedence: invocation or overlay skill > project instruction file > user instruction file > default.
