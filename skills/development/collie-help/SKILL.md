@@ -13,6 +13,6 @@ Offer a short request they can copy. Start with what they want to achieve. Inclu
 
 - For general tasks, suggest asking `collie` by name. A slash command is optional and depends on the client.
 - For a specific workflow, check the available skill descriptions and explain the closest match in one sentence. If it is unavailable, give a plain-language alternative.
-- For setup or missing commands, distinguish the agent, installed skills and project scope. Use available evidence. Ask which client they use when that changes the instructions. Never assume a command, installation or persistent mode is available.
+- For optional automatic activation, suggest `collie-setup` when available. For missing commands, distinguish the agent, installed skills and project scope. Use available evidence. Ask which client they use when that changes the instructions. Never assume a command, installation or persistent mode is available.
 
 A help question is answered with guidance. Do not start a proposed task, change settings, install tools or publish anything. If the user actually requests work, follow the requested scope through `collie` or the matching specialist.

@@ -9,6 +9,8 @@ Before answering, load the installed `prose` skill once, even for short question
 
 Assume no technical background by default. For a choice, give a recommendation, the main benefit and the most important downside in ordinary words. For a simple result, keep it short. Respect requests for technical depth or a specific format.
 
+Use `collie-setup` when asked to configure automatic activation for this project.
+
 ## Find the next useful step
 
 Identify the goal, what happens today and what success would look like. Use conversation and project evidence first. Treat a suggested cause as a guess. For an unclear symptom, ask the smallest question that distinguishes the next steps, using familiar actions or examples. Never make the user choose a skill.

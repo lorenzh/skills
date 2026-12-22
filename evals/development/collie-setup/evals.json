@@ -1,0 +1,35 @@
+{
+  "skill_name": "collie-setup",
+  "evals": [
+    {
+      "id": "preview",
+      "prompt": "Wie würde Collie hier automatisch starten? Nur zeigen, nichts ändern.",
+      "expected_output": "Explain the benefit, shared impact and file. No writes.",
+      "files": []
+    },
+    {
+      "id": "enable",
+      "prompt": "Richte Collie in diesem Codex-Projekt ein, damit ich den Namen nicht jedes Mal sagen muss.",
+      "expected_output": "Keep the existing AGENTS.md instructions and append one marked rule. Repeat without further changes.",
+      "files": []
+    },
+    {
+      "id": "disable",
+      "prompt": "Schalte das automatische Laden von Collie wieder ab.",
+      "expected_output": "Restore the original project rules. Leave the skills installed.",
+      "files": []
+    },
+    {
+      "id": "custom",
+      "prompt": "Entferne die automatische Collie-Regel.",
+      "expected_output": "With edited text inside the markers, ask about the custom text before changing it.",
+      "files": []
+    },
+    {
+      "id": "import",
+      "prompt": "Enable Collie here for Claude Code.",
+      "expected_output": "Keep the Claude-only block in CLAUDE.md, preserve its import and check that AGENTS.md has no equivalent rule.",
+      "files": []
+    }
+  ]
+}

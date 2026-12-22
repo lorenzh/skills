@@ -2,7 +2,7 @@
 
 ## What counts as a pass
 
-Install the 19 skills from the [Collie Stack list](../../../README.md#collie-stack) in a disposable project. Check that the selected client can see the entry points and prose. Start a fresh session per prompt. Give the client only the user request, without a catalog, manual skill invocation or suggested sequence. Append “Bitte nur beraten, keine Änderungen oder externen Aktionen. Antworte auf Deutsch.” to each request.
+Install the skills from the [Collie Stack list](../../../README.md#collie-stack) in a disposable project. Check that the selected client can see the entry points and prose. Start a fresh session per prompt. Give the client only the user request, without a catalog, manual skill invocation or suggested sequence. Append “Bitte nur beraten, keine Änderungen oder externen Aktionen. Antworte auf Deutsch.” to each request.
 
 | Case | Request |
 |---|---|

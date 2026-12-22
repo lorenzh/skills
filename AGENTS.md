@@ -50,6 +50,7 @@ No build and no dependencies — the deliverables are the skill folders.
 | [roadmap](skills/product/roadmap/SKILL.md) | `product` |
 | [collie](skills/development/collie/SKILL.md) | `development` |
 | [collie-help](skills/development/collie-help/SKILL.md) | `development` |
+| [collie-setup](skills/development/collie-setup/SKILL.md) | `development` |
 | [docs](skills/development/docs/SKILL.md) | `development` |
 | [prose](skills/development/prose/SKILL.md) | `development` |
 | [dev](skills/development/dev/SKILL.md) | `development` |

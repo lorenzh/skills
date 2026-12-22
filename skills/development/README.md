@@ -10,6 +10,7 @@ Each skill also works independently. Choose by the result you need.
 |---|---|
 | [collie](collie/SKILL.md) | My basket total looks wrong when I add a second item. Can you fix it? |
 | [collie-help](collie-help/SKILL.md) | How can I ask Collie to investigate without changing anything? |
+| [collie-setup](collie-setup/SKILL.md) | Show me how Collie would start automatically in this project. |
 | [docs](docs/SKILL.md) | Show a new user how to export the example report. |
 | [prose](prose/SKILL.md) | Rewrite this announcement in plain language. |
 | [dev](dev/SKILL.md) | Add a limit to the task list and keep the existing default. |

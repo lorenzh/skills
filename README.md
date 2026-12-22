@@ -17,14 +17,24 @@ Once selected, Collie asks the agent to load `prose` once per conversation when 
 To install just Collie Stack from this checkout, run the following command at the repository root.
 
 ```sh
-npx skills add ./ --skill collie collie-help assess issue triage roadmap dev orchestrate architect impact simplify review debug verify prose docs commit pr ship
+npx skills add ./ --skill collie collie-help collie-setup assess issue triage roadmap dev orchestrate architect impact simplify review debug verify prose docs commit pr ship
 ```
 
 The full plugin includes the stack. The [development collection](skills/development/README.md) includes both entry points and the coding skills. The smaller collection omits product planning, commits, pull requests and shipping.
 
 ### Starting Collie automatically
 
-For reliable selection, address Collie by name. Some clients answer a general question directly. To make Collie the default for project kickoffs in Codex, add this optional rule to the target project's `AGENTS.md` after installing the stack.
+After installing the stack, open the target project and ask [collie-setup](skills/development/collie-setup/SKILL.md) to enable automatic activation. This saves you from having to remember the name. A shared project rule can also affect teammates.
+
+> Collie-setup, show me what you would change in this project. Leave files alone for now.
+
+> Collie-setup, enable automatic activation here.
+
+To remove the rule, select `collie-setup` explicitly. A general request to remove a rule can bypass the skill. Check the proposed change if you customized the rule.
+
+> Collie-setup, remove only the unchanged rule you added. Keep my own instructions.
+
+To skip setup, address Collie by name. To set up Codex manually, add the following rule to the target project's `AGENTS.md`.
 
 ```text
 For a new software project, an app idea or an unclear development task, read the installed collie skill before answering, even if the user does not name it. For questions about using Collie, read collie-help instead. Skip this rule for unrelated requests.
@@ -64,6 +74,7 @@ Start with `dev` for a code change. For work with several independent outcomes, 
 | product | [roadmap](skills/product/roadmap/SKILL.md) | Sequences work for continuous deployment, manual promotion, versioned releases, release trains, milestones or hybrid workflows. |
 | development | [collie](skills/development/collie/SKILL.md) | Takes a plain-language goal and chooses the next useful step. |
 | development | [collie-help](skills/development/collie-help/SKILL.md) | Helps beginners ask for work and find the right skill. |
+| development | [collie-setup](skills/development/collie-setup/SKILL.md) | Enables, checks or removes the optional project rule for automatic activation. |
 | development | [docs](skills/development/docs/SKILL.md) | Writes and checks guides, READMEs and reference material against actual behavior. |
 | development | [prose](skills/development/prose/SKILL.md) | Rewrites wordy text while preserving meaning, limits and evidence. |
 | development | [dev](skills/development/dev/SKILL.md) | Traces code, implements features, fixes bugs and refactors existing behavior. |
@@ -204,6 +215,7 @@ Keep credentials out of instruction files. A configured command still requires p
 | issue | No tools required for drafts. Repository access for verification and an authorized tracker connection for filing. |
 | triage | Repository and issue evidence. Authorized tracker access for changes. |
 | roadmap | Backlog and available delivery rules. Authorized tracker access for changes. |
+| collie-setup | Installed Collie skills and access to the project rules. |
 | collie, collie-help | No required runtime. Use available skills and project tools. |
 | docs | Access to the project and any tools needed to verify examples. |
 | prose | No tools required for supplied text. |
