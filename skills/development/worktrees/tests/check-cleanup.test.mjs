@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync, existsSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -76,4 +76,28 @@ test("a stale tracking ref cannot substitute for the live push destination", t =
   git(main, "config", "remote.origin.pushurl", join(main, "missing"));
   assert.equal(check(a).status, 1);
   assert.ok(existsSync(a));
+});
+
+for (const flag of ["--assume-unchanged", "--skip-worktree"]) {
+  test(`cleanup blocks tracked edits hidden by ${flag}`, t => {
+    const { git, create, check } = fixture(t);
+    const wt = create("one");
+    git(wt, "push", "origin", "one");
+    git(wt, "update-index", flag, ".gitignore");
+    writeFileSync(join(wt, ".gitignore"), "local-only\n");
+    assert.equal(git(wt, "status", "--porcelain"), "");
+    const result = check(wt);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Index flags/);
+    assert.equal(git(wt, "status", "--porcelain"), "");
+  });
+}
+
+test("absent skip-worktree paths do not block sparse checkouts", t => {
+  const { git, create, check } = fixture(t);
+  const wt = create("one");
+  git(wt, "push", "origin", "one");
+  git(wt, "update-index", "--skip-worktree", ".gitignore");
+  unlinkSync(join(wt, ".gitignore"));
+  assert.equal(check(wt).status, 0);
 });

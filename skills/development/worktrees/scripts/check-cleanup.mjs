@@ -1,10 +1,10 @@
 // Read-only preflight. The caller must establish task ownership and inspect ignored files.
 import { execFileSync } from "node:child_process";
-import { existsSync, realpathSync } from "node:fs";
+import { existsSync, lstatSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 
 const git = (cwd, ...args) =>
-  execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trimEnd();
+  execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }).trimEnd();
 
 function check(wt, remote, branch) {
   const root = process.cwd();
@@ -20,6 +20,13 @@ function check(wt, remote, branch) {
     if (existsSync(join(directory, name))) throw Error("Git operation in progress");
   }
   if (git(path, "branch", "--show-current") !== branch) throw Error("Unexpected branch");
+  // Status can omit tracked edits hidden by local index flags.
+  for (const entry of git(path, "ls-files", "-v", "-z").split("\0")) {
+    if (!/^[a-zS] /.test(entry)) continue;
+    // A sparse checkout normally has absent skip-worktree paths.
+    if (entry.startsWith("S ") && !lstatSync(join(path, entry.slice(2)), { throwIfNoEntry: false })) continue;
+    throw Error("Index flags hide tracked files. Inspect assume-unchanged and skip-worktree entries before cleanup.");
+  }
   if (git(path, "status", "--porcelain", "--untracked-files=all", "--ignore-submodules=none")) throw Error("Local changes");
   if (!git(path, "remote").split("\n").includes(remote) || remote.startsWith("-")) throw Error("Unknown remote");
   const dest = git(path, "remote", "get-url", "--push", "--all", remote);

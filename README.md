@@ -47,10 +47,13 @@ To remove the rule, select `collie-setup` explicitly. A general request to remov
 
 > Collie-setup, remove only the unchanged rule you added. Keep my own instructions.
 
-To skip setup, address Collie by name. To set up Codex manually, add the following rule to the target project's `AGENTS.md`.
+To skip setup, address Collie by name. To set up Codex manually, add the following block to the target project's `AGENTS.md`.
 
 ```text
+<!-- collie-setup:start -->
 For a new software project, an app idea or an unclear development task, read the installed collie skill before answering, even if the user does not name it. For questions about using Collie, read collie-help instead. Skip this rule for unrelated requests.
+Before changing or removing this rule, read collie-setup. Preserve custom instructions, including any inside the markers.
+<!-- collie-setup:end -->
 ```
 
 For teams that want the development workflow on every source change, add this optional rule separately to the project instructions. It adds context even for small fixes. Keep it outside the managed Collie block so you can change or remove it independently.
