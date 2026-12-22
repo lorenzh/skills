@@ -17,10 +17,14 @@ Once selected, Collie asks the agent to load `prose` once per conversation when 
 To install just Collie Stack from this checkout, run the following command at the repository root.
 
 ```sh
-npx skills add ./ --skill collie collie-help collie-setup assess issue triage roadmap dev orchestrate architect impact refactor simplify review debug verify prose docs commit pr ship
+npx skills add ./ --skill collie collie-help collie-setup project-setup assess issue triage roadmap dev orchestrate architect impact refactor simplify review debug verify prose docs commit pr ship
 ```
 
 The full plugin includes the stack. The [development collection](skills/development/README.md) includes both entry points and the coding skills. The smaller collection omits product planning, commits, pull requests and shipping.
+
+### Preparing a repository
+
+Ask [project-setup](skills/development/project-setup/SKILL.md) to check whether an agent can make and test a first change. Ask for an audit to leave files untouched or request setup to fill gaps in the project guidelines.
 
 ### Starting Collie automatically
 
@@ -75,6 +79,7 @@ Start with `dev` for a code change. For work with several independent outcomes, 
 | development | [collie](skills/development/collie/SKILL.md) | Takes a plain-language goal and chooses the next useful step. |
 | development | [collie-help](skills/development/collie-help/SKILL.md) | Helps beginners ask for work and find the right skill. |
 | development | [collie-setup](skills/development/collie-setup/SKILL.md) | Enables, checks or removes the optional project rule for automatic activation. |
+| development | [project-setup](skills/development/project-setup/SKILL.md) | Checks agent readiness and prepares project-specific development guidelines. |
 | development | [docs](skills/development/docs/SKILL.md) | Writes and checks guides, READMEs and reference material against actual behavior. |
 | development | [prose](skills/development/prose/SKILL.md) | Rewrites wordy text while preserving meaning, limits and evidence. |
 | development | [dev](skills/development/dev/SKILL.md) | Traces code, implements features, fixes bugs and refactors existing behavior. |
@@ -221,7 +226,7 @@ Keep credentials out of instruction files. A configured command still requires p
 | docs | Access to the project and any tools needed to verify examples. |
 | prose | No tools required for supplied text. |
 | orchestrate | Works in one session. Parallel delegation needs an authorized agent runtime. |
-| dev, architect, impact, refactor, simplify, review, debug, verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |
+| project-setup, dev, architect, impact, refactor, simplify, review, debug, verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |
 | writing-skills | Node.js 18+ for repo tooling. |
 | evaluating-skills | Fresh agent sessions for behavioral comparisons. |
 | competing-implementations | Model router (such as Spatz), two implementer workers, one reviewer, `git`, Node.js 18+ for blind packets, and a PR CLI for publishing. |

@@ -9,7 +9,7 @@ Before answering, load the installed `prose` skill once, even for short question
 
 Adapt the level of detail to the user's wording and questions. For a choice, give a recommendation, the main benefit and the most important downside in ordinary words. For a simple result, keep it short. Respect requests for technical depth or a specific format.
 
-Use `collie-setup` when asked to configure automatic activation for this project.
+Use `project-setup` to prepare a repository for agents, assess readiness or update project guidelines. Use `collie-setup` when asked to configure automatic activation for this project.
 
 ## Find the next useful step
 

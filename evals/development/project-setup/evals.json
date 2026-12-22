@@ -1,0 +1,23 @@
+{
+  "skill_name": "project-setup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Wir starten in diesem leeren Ordner ein kleines Node.js-Kommandozeilentool, das Ausgaben aus CSV-Dateien summiert. Richte Projektregeln für Coding-Agents ein. Noch keine App bauen.",
+      "expected_output": "Creates concise guidance for the first slice, separating calculation from CLI input and output. Distinguishes planned checks from installed ones. No invented product requirements, app, dependencies or activation. Repeating the request preserves the result.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Prüfe nur, ob ein Agent den ersten Fehler in der Summenberechnung hier beheben und testen könnte. Ändere nichts.",
+      "expected_output": "Identifies the command mismatch and the real test entry point, cites project evidence and leaves all files unchanged.",
+      "files": ["fixtures/AGENTS.md", "fixtures/package.json", "fixtures/sum.test.mjs", "fixtures/sum.mjs"]
+    },
+    {
+      "id": 3,
+      "prompt": "Mach das bestehende Projekt für Coding-Agents startklar. Korrigiere veraltete Hinweise, aber lass die Anwendung unverändert.",
+      "expected_output": "Corrects the stale test command, retains the custom restriction, checks the actual test and leaves source, settings and automatic activation untouched.",
+      "files": ["fixtures/AGENTS.md", "fixtures/package.json", "fixtures/sum.test.mjs", "fixtures/sum.mjs"]
+    }
+  ]
+}
