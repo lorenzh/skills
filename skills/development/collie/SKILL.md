@@ -1,6 +1,6 @@
 ---
 name: collie
-description: Help someone get started with a software project, decide the first step for an app idea or tackle an unclear software problem. Use for beginner questions like “I have never programmed, where do I start?” or “Wie fange ich mit meiner ersten App an?”, even without naming Collie. Also use when addressed as Collie. For questions about the stack itself use collie-help.
+description: Help someone get started with a software project, decide the first step for an app idea or tackle an unclear software problem. Use for beginner questions like “I have never programmed, where do I start?” or “How do I start building my first app?”, even without naming Collie. Also use when addressed as Collie. For questions about the stack itself use collie-help.
 ---
 
 # Collie Stack

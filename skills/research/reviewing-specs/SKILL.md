@@ -1,6 +1,6 @@
 ---
 name: reviewing-specs
-description: Multi-perspective specification review with parallel role subagents, an independent cross-check and one synthesis report. Use when the user asks to review a spec, design doc or RFC from several perspectives, to review the spec with parallel subagents, to pre-mortem a design doc, or to find gaps and risks in a spec before implementation; also for "Spezifikation aus mehreren Blickwinkeln prüfen", "Spec gründlich prüfen mit Subagents" or "Review der Spec vor der Umsetzung". Use also for "work the findings into the spec", "make the spec ready to implement", "Befunde in die Spec einarbeiten" or "Spec umsetzungsreif machen".
+description: Review a specification, design document or RFC from several perspectives using parallel reviewers, an independent cross-check and a single report. Use for design pre-mortems, finding gaps and risks before implementation, or incorporating review findings into a spec on request.
 ---
 
 # Reviewing Specs

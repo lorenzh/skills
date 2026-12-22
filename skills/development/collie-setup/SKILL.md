@@ -1,6 +1,6 @@
 ---
 name: collie-setup
-description: Manage the Collie rule in AGENTS.md or CLAUDE.md. Use for setup, preview, status, disabling, undoing or removing automatic activation, including “Richte Collie ein”, “Schalte Collie ab” and “Entferne die automatische Collie-Regel”.
+description: Manage the Collie rule in AGENTS.md or CLAUDE.md. Use when someone wants to preview, enable, check, disable or remove automatic Collie activation for a project.
 ---
 
 # Set up Collie for one project

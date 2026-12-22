@@ -21,7 +21,7 @@ Use sensible defaults. Document parameters only where callers need control. Keep
 
 ## Write for the task
 
-Give the skill one coherent responsibility. Match the folder and frontmatter `name` using lowercase letters, digits, and single hyphens. In `description`, say what the skill does and when it applies in the user's language. Distinguish nearby skills where requests might overlap.
+Give the skill one coherent responsibility. Match the folder and frontmatter `name` using lowercase letters, digits, and single hyphens. In `description`, say what the skill does and when it applies. Follow the repository's language convention for the entire field, including examples. Distinguish nearby skills where requests might overlap.
 
 Choose the structure that makes the decision clear. A principle or a worked example may be enough.
 

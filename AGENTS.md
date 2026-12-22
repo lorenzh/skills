@@ -86,6 +86,7 @@ No build and no dependencies — the deliverables are the skill folders.
 
 ## Conventions
 
+- Write every skill’s `description` in English, including example requests. Keep examples in other languages in the evaluation files.
 - Keep skills generic. Put local preferences in user or project rules and use sensible defaults.
 - `name` in frontmatter equals the folder name: lowercase letters, digits, hyphens, max. 64 characters, never "anthropic" or "claude".
 - Keep skills exactly two levels deep: `skills/<category>/<name>/`. Category names use lowercase letters and single hyphens.

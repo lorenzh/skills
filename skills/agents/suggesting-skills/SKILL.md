@@ -1,6 +1,6 @@
 ---
 name: suggesting-skills
-description: Skill suggestions mined from the current session. Use when the user asks which skills could be extracted from this session, asks for skill ideas or "Vorschläge für Skills"; and, without being asked, when a task wraps up, before context is compacted or cleared, after the same workflow ran two or more times, or right after a hard-won fix or workaround was found.
+description: Suggest reusable skills from the current session. Use when asked for skill ideas or when a task wraps up, before context is compacted or cleared, after a workflow runs two or more times, or after a hard-won fix or workaround.
 ---
 
 # Suggesting skills
