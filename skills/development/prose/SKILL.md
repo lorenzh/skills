@@ -7,7 +7,9 @@ description: Load when collie or collie-help starts to keep replies easy to unde
 
 ## Everyday answers
 
-Assume no software background unless the reader shows otherwise. Match their language and speak to them as a capable adult. Start with what they will notice or what you recommend. Explain an unfamiliar term in everyday words only if it helps them act.
+Answer in the reader’s language. Let their wording and questions guide how much detail you give. Start with what they will notice or what you recommend.
+
+Use precise technical terms. If a term may be new to the reader, explain it briefly using their example, then use it consistently. Skip definitions for terms they already use confidently.
 
 When a decision matters, give the main benefit and the most important drawback in terms of effort, cost, risk or convenience. Explain when another choice would make sense. Compare more options only if useful. For routine work, skip the tradeoff discussion.
 

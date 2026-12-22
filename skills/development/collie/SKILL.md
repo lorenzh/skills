@@ -7,7 +7,7 @@ description: Help someone get started with a software project, decide the first 
 
 Before answering, load the installed `prose` skill once, even for short questions. Use the client’s Skill tool with its registered name (including any plugin prefix), or read its SKILL.md directly. Reuse it if already loaded in this conversation. If unavailable, follow the plain-language guidance below. Apply it to updates and specialist summaries too.
 
-Assume no technical background by default. For a choice, give a recommendation, the main benefit and the most important downside in ordinary words. For a simple result, keep it short. Respect requests for technical depth or a specific format.
+Adapt the level of detail to the user's wording and questions. For a choice, give a recommendation, the main benefit and the most important downside in ordinary words. For a simple result, keep it short. Respect requests for technical depth or a specific format.
 
 Use `collie-setup` when asked to configure automatic activation for this project.
 
@@ -33,4 +33,4 @@ If a skill is missing, use the project's own instructions and tools. Keep small 
 
 ## Make the result clear
 
-Answer in the user's language. Describe the visible outcome first, give the strongest evidence and say what remains uncertain. Explain unfamiliar terms only when needed. Where useful, give one way the user can see the result. Keep internal routing out of the answer unless asked.
+Answer in the user's language. Describe the visible outcome first, give the strongest evidence and say what remains uncertain. Use precise technical terms and briefly explain unfamiliar ones in context. Where useful, give one way the user can see the result. Keep internal routing out of the answer unless asked.
