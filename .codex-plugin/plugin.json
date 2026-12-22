@@ -1,7 +1,7 @@
 {
   "name": "lorenzh",
   "version": "0.1.27",
-  "description": "Agent skills by lorenzh: agent workflows, development, Git, GitHub, research, shipping and terminal tools.",
+  "description": "Agent skills by lorenzh: agent workflows, product decisions, development, Git, GitHub, research, shipping and terminal tools.",
   "author": {
     "name": "Lorenz Hilpert"
   },
@@ -11,7 +11,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "lorenzh skills",
-    "shortDescription": "Development, research, review, Git, GitHub, shipping and terminal tools",
+    "shortDescription": "Product decisions, development, research, Git, GitHub, shipping and terminal tools",
     "category": "Productivity"
   }
 }

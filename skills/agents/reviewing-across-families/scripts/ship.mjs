@@ -113,11 +113,12 @@ if (o.changelog) {
   }
 }
 
+const checkedHead = sh('git', ['rev-parse', 'HEAD'], 'head before CI');
 sh('gh', ['pr', 'checks', String(pr.number), '--watch', '--fail-fast'], 'CI (read the failed log, fix, re-review, rerun)');
 say('CI green');
 if (!o.merge) { say('stopped before merge (no --merge)'); process.exit(0); }
 
-sh('gh', ['pr', 'merge', String(pr.number), '--squash', '--subject', `${o.title} (#${pr.number})`, '--body', ref], 'merge');
+sh('gh', ['pr', 'merge', String(pr.number), '--match-head-commit', checkedHead, '--squash', '--subject', `${o.title} (#${pr.number})`, '--body', ref], 'merge');
 verify(pr);
 
 function verify(p) {

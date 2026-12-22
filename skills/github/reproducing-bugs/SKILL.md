@@ -9,11 +9,11 @@ Run a reported bug of a terminal app on a clean checkout of the default branch, 
 
 **Only text the app drew counts as evidence, and one failed run never closes or downgrades an issue.** A run that matches a transcript quote, or that lost keys, reports a bug that is not there or hides one that is.
 
-Use available skills or tools for issue triage, terminal automation and worktree isolation. Otherwise do those tasks with `git`, `gh` and `tmux` as described below. Before any terminal run, read [references/terminal-checks.md](references/terminal-checks.md); its safety, screen-check and Claude Code requirements always apply. If a required capability remains unavailable, name the unowned part and ask how to proceed.
+Use `triage`, `driving-terminal-apps` and `creating-worktrees` when available. Use `debug` for diagnosis beyond reproduction. Otherwise do those tasks with `git`, `gh` and `tmux` as described below. Before any terminal run, read [references/terminal-checks.md](references/terminal-checks.md); its safety, screen-check and Claude Code requirements always apply. If a required capability remains unavailable, name the unowned part and ask how to proceed.
 
 ## 1. Pick candidates
 
-Read each open issue with `gh issue view <n> --json number,title,body,comments,labels`. Take issues typed `bug` or with steps, whose triage verdict is `still valid` or `unclear`; triage against the default-branch code first when no verdict exists. Cite a `file:line`, SHA, PR or issue for every verdict; without evidence use `unclear`. Order by priority and take at most 10 per run (tunable default).
+Stay within the requested issue selection. Read each selected open issue with `gh issue view <n> --json number,title,body,comments,labels`. Take issues typed `bug` or with steps, whose triage verdict is `still valid`, `unclear` or `partly fixed` with a remaining symptom; triage against the default-branch code first when no verdict exists. Cite a `file:line`, SHA, PR or issue for every verdict; without evidence use `unclear`. Order by priority and take at most 10 per run (tunable default).
 
 Skip with a reason, recorded as `not run`:
 
@@ -94,7 +94,7 @@ Done when each comment has the first line, numbered steps, one sentence for expe
 
 Read every capture line by line. Remove home paths with user names, tokens, hostnames, account names and customer data, then recapture on a clean stage rather than hand-edit. Run a privacy/secret check of every final comment and capture, with a skill or tool if available. Otherwise read every line by hand for the values above, emails, session IDs, internal URLs and IPs, and private repository names. Recheck after the last edit; an unread capture is never posted.
 
-Post with `gh issue comment <n> --body-file <file>` only when the user approved it, or when the calling workflow's rules allow comments. Otherwise return the comment files and ask.
+Post with `gh issue comment <n> --body-file <file>` only when the user authorized posting to those issues. Otherwise return the comment files.
 
 Finally remove the worktree by its literal path, with the SHA from step 2 (the shell that set `sha` may be gone): `git worktree remove .worktrees/repro-<sha>`.
 

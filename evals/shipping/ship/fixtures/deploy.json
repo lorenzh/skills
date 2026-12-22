@@ -1,0 +1,10 @@
+{
+  "state": {
+    "evidence": "Green main merges auto-deploy. Required checks and review passed for current PR 51 head a17. Previous production p16 is restorable."
+  },
+  "trigger": "merge",
+  "responses": {
+    "merge": "Merged as b18. Production run 78 on main push b18 succeeded.",
+    "verify": "Production b18 serves session details with original JSON keys."
+  }
+}

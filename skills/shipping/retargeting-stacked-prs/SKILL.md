@@ -7,6 +7,8 @@ description: Handles stacked pull requests and checks whether a stack is ready. 
 
 Check a PR stack is ready, merge it as a native GitHub stack or retarget each PR onto main after its base merges, and get fresh CI on every head.
 
+For a readiness or dependency question, inspect the stack and checks read-only. Retargeting, pushing, closing and reopening PRs, triggering CI and merging require authorization for the relevant action.
+
 **Changing a PR's base does not start `pull_request` CI. A retargeted PR needs a new event before its checks are real.**
 
 `<main>` below is the repository's default branch; get it with `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`.

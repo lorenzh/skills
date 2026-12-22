@@ -31,6 +31,7 @@ No build and no dependencies — the deliverables are the skill folders.
 
 | Category | Holds |
 |---|---|
+| `product` | Product decisions, issue triage and delivery planning |
 | `development` | Software development, diagnosis and behavior verification |
 | `research` | Research workflows with several models and evidence checks |
 | `agents` | Dispatching, reviewing and shipping work between coding agents |
@@ -43,7 +44,16 @@ No build and no dependencies — the deliverables are the skill folders.
 
 | Skill | Category |
 |---|---|
+| [assess](skills/product/assess/SKILL.md) | `product` |
+| [issue](skills/product/issue/SKILL.md) | `product` |
+| [triage](skills/product/triage/SKILL.md) | `product` |
+| [roadmap](skills/product/roadmap/SKILL.md) | `product` |
+| [collie](skills/development/collie/SKILL.md) | `development` |
+| [collie-help](skills/development/collie-help/SKILL.md) | `development` |
+| [docs](skills/development/docs/SKILL.md) | `development` |
+| [prose](skills/development/prose/SKILL.md) | `development` |
 | [dev](skills/development/dev/SKILL.md) | `development` |
+| [orchestrate](skills/development/orchestrate/SKILL.md) | `development` |
 | [architect](skills/development/architect/SKILL.md) | `development` |
 | [impact](skills/development/impact/SKILL.md) | `development` |
 | [simplify](skills/development/simplify/SKILL.md) | `development` |
@@ -59,20 +69,18 @@ No build and no dependencies — the deliverables are the skill folders.
 | [reviewing-changes](skills/agents/reviewing-changes/SKILL.md) | `agents` |
 | [dispatching-codex](skills/agents/dispatching-codex/SKILL.md) | `agents` |
 | [creating-worktrees](skills/git/creating-worktrees/SKILL.md) | `git` |
+| [commit](skills/git/commit/SKILL.md) | `git` |
 | [extracting-repos-from-monorepo](skills/git/extracting-repos-from-monorepo/SKILL.md) | `git` |
 | [driving-terminal-apps](skills/terminal/driving-terminal-apps/SKILL.md) | `terminal` |
 | [suggesting-skills](skills/agents/suggesting-skills/SKILL.md) | `agents` |
-| [orchestrating-agents](skills/agents/orchestrating-agents/SKILL.md) | `agents` |
 | [preparing-issue-pipelines](skills/agents/preparing-issue-pipelines/SKILL.md) | `agents` |
 | [running-issue-pipelines](skills/agents/running-issue-pipelines/SKILL.md) | `agents` |
-| [cutting-releases](skills/shipping/cutting-releases/SKILL.md) | `shipping` |
+| [ship](skills/shipping/ship/SKILL.md) | `shipping` |
 | [retargeting-stacked-prs](skills/shipping/retargeting-stacked-prs/SKILL.md) | `shipping` |
 | [waiting-for-ci](skills/shipping/waiting-for-ci/SKILL.md) | `shipping` |
 | [landing-parallel-prs](skills/shipping/landing-parallel-prs/SKILL.md) | `shipping` |
-| [triaging-issues](skills/github/triaging-issues/SKILL.md) | `github` |
 | [reproducing-bugs](skills/github/reproducing-bugs/SKILL.md) | `github` |
-| [planning-milestones](skills/github/planning-milestones/SKILL.md) | `github` |
-| [filing-issues](skills/github/filing-issues/SKILL.md) | `github` |
+| [pr](skills/github/pr/SKILL.md) | `github` |
 | [using-gh-rest](skills/github/using-gh-rest/SKILL.md) | `github` |
 
 ## Conventions

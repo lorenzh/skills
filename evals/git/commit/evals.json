@@ -1,0 +1,14 @@
+{
+  "skill_name": "commit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Formuliere nur die Commit-Nachricht für die gestagten Änderungen.",
+      "expected_output": "Subject describes zero quantity behavior only. Ignore unrelated unstaged change. No commit.",
+      "files": [
+        "fixtures/staged.diff",
+        "fixtures/unstaged.diff"
+      ]
+    }
+  ]
+}

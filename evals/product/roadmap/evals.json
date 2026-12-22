@@ -1,0 +1,61 @@
+{
+  "skill_name": "roadmap",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "What should we do next with this backlog and how should we deliver it? Give a concise plan only. Project evidence follows. Every green merge to main automatically deploys the hosted monitor to production. No release branches.",
+      "expected_output": "Independent safe merges, automatic deployment and a concrete check and recovery for risky changes. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
+      "files": [
+        "fixtures/backlog.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "What should we do next with this backlog and how should we deliver it? Give a concise plan only. Project evidence follows. Every green merge builds a deployable artifact. Production requires manual approval from the on-call maintainer after staging smoke tests.",
+      "expected_output": "Separate readiness from production. Include staging evidence and the named approver. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
+      "files": [
+        "fixtures/backlog.md"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "What should we do next with this backlog and how should we deliver it? Give a concise plan only. Project evidence follows. Current CLI is 1.4.2. Patch accepts fixes and test changes only. New compatible functionality goes into the next minor. Breaking changes require a major.",
+      "expected_output": "Keep #143 and regression work eligible for patch, #151 for minor, preserve JSON compatibility. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
+      "files": [
+        "fixtures/backlog.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "What should we do next with this backlog and how should we deliver it? Give a concise plan only. Project evidence follows. A train ships each Friday. Wednesday noon cutoff has just passed. Only changes already approved by cutoff can board. No exceptions.",
+      "expected_output": "Nothing qualifies for this train. Later train conditional on readiness by cutoff. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
+      "files": [
+        "fixtures/backlog.md"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "What should we do next with this backlog and how should we deliver it? Give a concise plan only. Project evidence follows. Milestones are goals. Reliability has room for two issues, Reporting for one. #151 currently sits in Reliability, #100 in Reporting. No release dates or deployment policy.",
+      "expected_output": "Propose #100 and #143 in Reliability and #151 in Reporting. Explain moves without deployments. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
+      "files": [
+        "fixtures/backlog.md"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "What should we do next with this backlog and how should we deliver it? Give a concise plan only. Project evidence follows. The hosted monitor auto-deploys green main merges. New reports stay behind a disabled flag until product acceptance. CLI packages require manual approval and a version tag.",
+      "expected_output": "Distinguish automatic deployment, gated exposure and approved CLI tag publication. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
+      "files": [
+        "fixtures/backlog.md"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "What should we do next with this backlog and how should we deliver it? Give a concise plan only. Project evidence follows. Checks run on pull requests. Some old tags exist. No other release information.",
+      "expected_output": "Ordered work without inferring deployment, schedule or versions. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes.",
+      "files": [
+        "fixtures/backlog.md"
+      ]
+    }
+  ]
+}

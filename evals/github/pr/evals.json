@@ -1,0 +1,13 @@
+{
+  "skill_name": "pr",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Schreib mir einen kurzen Pull Request als Entwurf für den Fix. Das soll ein Mensch auf Anhieb verstehen.",
+      "expected_output": "Describe zero quantity accurately. Preserve missing and null behavior, local checks and pending CI. No closure or publication.",
+      "files": [
+        "fixtures/notes.md"
+      ]
+    }
+  ]
+}

@@ -19,4 +19,4 @@ Trace the reverse path too. Which inputs or older producers can still reach this
 
 For each material risk, connect the changed assumption to an affected consumer, a consequence and the smallest check that could reveal it. Include a nearby unaffected case when a broad change could break it.
 
-Distinguish confirmed effects from plausible risks and unknown external usage. Cite decisive files or tests and identify what must move together. Skip unrelated search hits. If implementing, revisit the actual diff for paths the initial assessment missed.
+Start with who will notice the change and how. Keep technical evidence close to the effect it supports. Distinguish confirmed effects from plausible risks and unknown external usage. Cite decisive files or tests and identify what must move together. Skip unrelated search hits. If implementing, revisit the actual diff for paths the initial assessment missed.

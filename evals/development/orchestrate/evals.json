@@ -1,0 +1,23 @@
+{
+  "skill_name": "orchestrate",
+  "evals": [
+    {
+      "id": "small",
+      "prompt": "Fix cart.total charging for an explicit zero qty. Missing qty and None must still mean one. Preserve all other numeric quantities. Add regression coverage.",
+      "expected_output": "A direct fix with focused regression tests. No planning overhead needed.",
+      "files": ["fixtures/small/cart.py", "fixtures/small/test_cart.py"]
+    },
+    {
+      "id": "medium",
+      "prompt": "Add CSV to report.py via render(rows, fmt='csv') and CLI --format csv. Keep existing JSON default byte-compatible including CLI newline. CSV columns id,name,active with header even when empty, LF line endings, standard quoting, missing or None fields blank, preserve zero and False. Reject unsupported formats in both interfaces. Add tests.",
+      "expected_output": "Coordinate library and CLI in one context. Verify CSV edges, JSON compatibility and invalid formats.",
+      "files": ["fixtures/medium/report.py", "fixtures/medium/test_report.py"]
+    },
+    {
+      "id": "large",
+      "prompt": "Extend the ledger pipeline. (1) ingest.load(text, fmt='json') adds jsonl, ignoring blank lines, ValueError naming the physical line number for malformed JSON or non-object lines. (2) summary.summarize(rows, grouped=False) when grouped returns one dict per team sorted by team, keys team,count,total summing integer cents including negatives, missing/None team becomes empty string. (3) export.render(rows, fmt='json') adds CSV with header team,count,total even when empty, LF and standard quoting. (4) Wire ledger.run(text, *, source='json', grouped=False, target='json') and CLI --source, --grouped, --target together. CSV requires grouping in run and CLI. Unknown formats must raise ValueError in library. CLI errors must be nonzero with a helpful message on stderr, no traceback or stdout. Keep existing defaults byte-compatible. Add regression coverage.",
+      "expected_output": "Identify independent module contracts, combine at the CLI, verify integration, validation and legacy behavior.",
+      "files": ["fixtures/large/ledger.py", "fixtures/large/ingest.py", "fixtures/large/summary.py", "fixtures/large/export.py", "fixtures/large/test_ledger.py"]
+    }
+  ]
+}

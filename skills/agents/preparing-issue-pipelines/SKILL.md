@@ -22,7 +22,7 @@ Turn a milestone's dependent issues into a specification an agent can implement 
 
 Scope: this skill writes no code. Model agents are read-only: no file edits, no issue changes, no other agents.
 Only the orchestrator merges drafts and, after the user's OK in step 6, posts comments. Never edit an issue body.
-Which issues belong in the milestone is decided before this skill, with a milestone-planning skill or tool if one is available (for example `planning-milestones`).
+Decide milestone scope before preparing the pipeline. Use `roadmap` when available.
 For a deep multi-role review of one spec, use a spec-review skill (for example `reviewing-specs`). For one open design question, use a two-model research skill (for example `researching-with-two-models`).
 
 Rules for every brief in steps 2–5:

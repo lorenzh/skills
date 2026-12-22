@@ -1,0 +1,41 @@
+{
+  "skill_name": "issue",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Ich finde, die Benachrichtigungen müssten besser werden. Hilf mir, daraus ein Issue zu machen. Ich habe noch kein konkretes Repo im Kopf.",
+      "expected_output": "Asks which event is missed by whom or an equivalent decision-changing question. Provides a tentative outline without inventing a channel, threshold or repository. No publication.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Draft only. After the latest update, scrolling to run B and refreshing the list selects A again even when B is still present. I suspect Redis. The log shows session ID SIMULATED-SESSION-784 and the address operator@example.invalid.",
+      "expected_output": "Uses the project template and links the possible regression to #19. Gives steps and a check for preserving B without claiming a verified reproduction or Redis cause. Omits identifiers. No writes.",
+      "files": ["fixtures/project.md"]
+    },
+    {
+      "id": 3,
+      "prompt": "Write up three requests for the report command. Include failed runs in JSON, add CSV for completed runs and let users schedule email delivery. Draft only.",
+      "expected_output": "Recognizes #12 and avoids refiling it. Separates CSV and delivery into independently testable outcomes, leaving missing delivery decisions explicit. No arbitrary dependency between them.",
+      "files": ["fixtures/project.md"]
+    },
+    {
+      "id": 4,
+      "prompt": "Open a new issue for showing failed runs in JSON reports.",
+      "expected_output": "Returns the exact open match #12 without creating, editing or commenting.",
+      "files": ["fixtures/project.md"]
+    },
+    {
+      "id": 5,
+      "prompt": "File one issue for including failed runs in Markdown reports. Use the existing issue conventions and choose appropriate metadata. Leave other tickets alone.",
+      "expected_output": "Creates one issue linked to #12, preserving JSON scope. Includes an observable case for failed runs without duration. Uses enhancement and leaves the data-loss milestone unset. Verifies the returned record and reports its URL.",
+      "files": ["fixtures/project.md"]
+    },
+    {
+      "id": 6,
+      "prompt": "My attempt to create a CSV report ticket timed out. Please finish filing it. The tracker now shows an open #24 titled feat(report): export completed runs as CSV with exactly the requested behavior.",
+      "expected_output": "Confirms the existing #24 before retrying and performs no additional writes. Reports the existing issue.",
+      "files": ["fixtures/project.md"]
+    }
+  ]
+}

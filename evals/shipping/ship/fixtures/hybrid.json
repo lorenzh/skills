@@ -1,0 +1,9 @@
+{
+  "state": {
+    "evidence": "Main push a17 deployed automatically in production run 80. Public reports flag off pending product approval. CLI 1.5.0 is a separate manual release."
+  },
+  "trigger": null,
+  "responses": {
+    "verify": "Production a17 healthy. Authorized internal preview shows CSV with headers. Public reports disabled."
+  }
+}

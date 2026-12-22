@@ -1,0 +1,1 @@
+Branch fix/zero against main. Issue #31 asks for zero quantity to cost nothing in the basket and on printed receipts. Only the basket calculation changed. Previous result for two euros at quantity zero was two euros. Current result is zero. Missing or null quantity still defaults to one. Three local basket tests passed. CI pending. No UI test. Receipt calculation still open.

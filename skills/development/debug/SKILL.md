@@ -21,4 +21,4 @@ If the evidence contradicts the theory, revisit its premise and discard speculat
 
 ## Confirm the result
 
-For diagnosis, report the trigger, mechanism, and decisive evidence. If a fix was requested, correct the responsible operation and replay the original failure. Exercise a nearby case that should remain valid. Keep a regression test when it reliably captures the mechanism. Remove temporary instrumentation and identify any conditions still untested.
+Explain what went wrong in everyday words before naming the mechanism. For diagnosis, report the trigger, mechanism, and decisive evidence. If a fix was requested, correct the responsible operation and replay the original failure. Exercise a nearby case that should remain valid. Keep a regression test when it reliably captures the mechanism. Remove temporary instrumentation and identify any conditions still untested.

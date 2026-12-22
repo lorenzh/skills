@@ -18,12 +18,12 @@ Confirm the PR head changed, then run the merge script again for the new head.
 ## Rebase after another PR merged
 
 Fetch the base and rebase the branch in its worktree. Save the old tip and fork point first.
-Inspect `git range-diff <old-fork>..<old-tip> <new-base>..HEAD` for lost or unintended changes before pushing with `--force-with-lease`.
+Inspect `git range-diff <old-fork>..<old-tip> <new-base>..HEAD` for lost or unintended changes before an authorized push with `--force-with-lease`.
 
 ## Dispatch tool misbehaves
 
 If the dispatch tool itself misbehaves (a rejected flag, a lost result, a wrong model), search its issue tracker for the symptom.
-If no issue exists, file one, tell the user, and run its fix as its own issue through this pipeline in a later wave.
+If no issue exists, report the tool problem locally. File a ticket or schedule work in that project only when the user requested those actions.
 
 ## CI waits
 

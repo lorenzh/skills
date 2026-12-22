@@ -4,7 +4,7 @@
   "plugins": [
     {
       "name": "lorenzh",
-      "description": "Agent skills by lorenzh: agent workflows, development, Git, GitHub, research, shipping and terminal tools.",
+      "description": "Agent skills by lorenzh: agent workflows, product decisions, development, Git, GitHub, research, shipping and terminal tools.",
       "category": "productivity",
       "source": "./skills",
       "homepage": "https://github.com/lorenzh/skills"

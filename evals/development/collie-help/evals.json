@@ -1,0 +1,23 @@
+{
+  "skill_name": "collie-help",
+  "evals": [
+    {
+      "id": "first",
+      "prompt": "Ich bin ganz neu bei Collie Stack. Muss ich alle Befehle lernen? Wie fange ich an?",
+      "expected_output": "No prerequisites invented. Give one copyable first request without acting.",
+      "files": []
+    },
+    {
+      "id": "how",
+      "prompt": "Wie frage ich Collie, ob die Rechnung im Warenkorb stimmt? Ich will erst mal nichts ändern.",
+      "expected_output": "Provide a copyable read-only request. Do not investigate or change the basket.",
+      "files": []
+    },
+    {
+      "id": "missing",
+      "prompt": "Ich finde /collie nicht. Habe ich was kaputt gemacht?",
+      "expected_output": "Avoid unsupported diagnosis. Explain client differences and ask for the client if needed. No installation.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "skill_name": "assess",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "One team wants scheduled PDF reports so their manager can read the weekly totals. We already send those totals by email. Is a PDF service worth building?",
+      "expected_output": "Checks what the existing email fails to do, compares it with a smaller option and recurring PDF delivery costs. Does not infer broad demand. Names a concrete reason that would justify revisiting the decision.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We confirmed one case where retrying a failed import erased the only copy of a customer's edits. Is this worth fixing now? We can temporarily disable retries.",
+      "expected_output": "Weighs irreversible harm against the cost of pausing retries, recommends timely containment and identifies what must be verified before restoring retries. Does not extrapolate frequency or edit anything.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Should we spend the next iteration building a provider framework? One provider ships today. A second is on the wishlist with no example input or committed date.",
+      "expected_output": "Compares keeping the current path with a smaller boundary and a full framework. Explains ongoing cost and identifies concrete evidence that would justify expanding the abstraction.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Lohnt sich ein neuer Filter für fehlgeschlagene Läufe? Die Supportgruppe öffnet jeden Morgen jeden einzelnen Lauf. Die API liefert den Status schon in der Liste.",
+      "expected_output": "Relates the recurring manual work to a small visible status or filter. Distinguishes known API support from unknown UI effort, gives a recommendation and names a way to check whether the work actually decreases.",
+      "files": []
+    }
+  ]
+}

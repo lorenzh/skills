@@ -44,12 +44,13 @@ const ship = (d, extra = [], env = {}) => spawnSync(process.execPath, [SHIP, '--
 const gh = (d) => JSON.parse(readFileSync(join(d, 'gh.json'), 'utf8'));
 
 test('partial fix: Refs in PR and squash body, changelog gets the PR link, issue stays open', () => {
-  const { d } = setup();
+  const { d, git } = setup();
   const r = ship(d, ['--merge']);
   assert.equal(r.status, 0, r.stderr);
   const s = gh(d);
   assert.match(s.prs[0].body, /Refs #42/);
   const merge = s.calls.find((c) => c[1] === 'merge');
+  assert.equal(merge[merge.indexOf('--match-head-commit') + 1], git('rev-parse', 'HEAD').trim());
   assert.equal(merge[merge.indexOf('--body') + 1], 'Refs #42');
   assert.match(readFileSync(join(d, 'wt', 'CHANGELOG.md'), 'utf8'), /## \[Unreleased\]\n\n- Fix a\/b path \(\[#77\]\(https:\/\/github.com\/o\/r\/pull\/77\)\)\n- old line/);
 });

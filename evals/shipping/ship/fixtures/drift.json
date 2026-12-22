@@ -1,0 +1,7 @@
+{
+  "state": {
+    "evidence": "Green merges auto-deploy. PR 51 is now a18. Required checks succeeded on a17 only. New checks pending."
+  },
+  "trigger": null,
+  "responses": {}
+}

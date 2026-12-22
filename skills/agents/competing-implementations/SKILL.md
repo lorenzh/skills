@@ -5,7 +5,7 @@ description: Implementation competition for one task. Use when the user asks to 
 
 # Competing Implementations
 
-Run two independent implementations of one brief and ship the reviewed winner.
+Run two independent implementations of one brief. For a comparison alone, report the blind result and stop before shipping. Publish the winner only within the requested scope.
 
 **Judge artifacts blind; preserve identity only in the orchestrator's private record.**
 

@@ -26,4 +26,4 @@ Prefer existing checks that cover the claim. Use a contrasting input or known fa
 
 ## Report what happened
 
-Tie each material conclusion to the observed result and a reproducible check. Separate verified behavior, observed failures, and gaps. If a prerequisite failed, identify it and leave dependent claims open. After edits, rerun checks whose evidence the changes invalidate.
+Open with a plain answer about what works, what fails or what remains unknown. Tie each material conclusion to the observed result and a reproducible check. If a prerequisite failed, identify it and leave dependent claims open. After edits, rerun checks whose evidence the changes invalidate.

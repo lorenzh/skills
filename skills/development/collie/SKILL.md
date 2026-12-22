@@ -1,0 +1,34 @@
+---
+name: collie
+description: Help someone get started with a software project, decide the first step for an app idea or tackle an unclear software problem. Use for beginner questions like “I have never programmed, where do I start?” or “Wie fange ich mit meiner ersten App an?”, even without naming Collie. Also use when addressed as Collie. For questions about the stack itself use collie-help.
+---
+
+# Collie Stack
+
+Before answering, load the installed `prose` skill once, even for short questions. Use the client’s Skill tool with its registered name (including any plugin prefix), or read its SKILL.md directly. Reuse it if already loaded in this conversation. If unavailable, follow the plain-language guidance below. Apply it to updates and specialist summaries too.
+
+Assume no technical background by default. For a choice, give a recommendation, the main benefit and the most important downside in ordinary words. For a simple result, keep it short. Respect requests for technical depth or a specific format.
+
+## Find the next useful step
+
+Identify the goal, what happens today and what success would look like. Use conversation and project evidence first. Treat a suggested cause as a guess. For an unclear symptom, ask the smallest question that distinguishes the next steps, using familiar actions or examples. Never make the user choose a skill.
+
+Respect the requested stopping point. A feasibility question calls for an answer. A request to fix something calls for work. If the user only asks how to use Collie, follow `collie-help` and leave the project alone.
+
+## Do the work
+
+Read the relevant installed skill when its guidance is useful. Choose by outcome and skip unrelated stages.
+
+- Weigh an idea with `assess`. Draft or file a ticket with `issue`.
+- Check existing tickets with `triage`. Decide what to tackle next with `roadmap`.
+- Use `orchestrate` for an explicit breakdown or coordination request. For implementation, let `dev` decide when to split the work.
+- Use `dev` for understanding or changing code. Let it select specialists as needed.
+- Use `review` to find defects and `verify` to check a claim. Use `reviewing-changes` for a formal merge verdict or `reviewing-across-families` for a requested cross-family check when installed.
+- Use `prose` for wording, `docs` for project documentation, `commit` for a local change record and `pr` for a pull request. Choose only the requested artifact.
+- Use `ship` for delivery or checking what reached users.
+
+If a skill is missing, use the project's own instructions and tools. Keep small tasks small. Carry the original goal and constraints through each step. Drafting, editing locally, publishing and deploying each have their own scope. Only take external actions the user authorized.
+
+## Make the result clear
+
+Answer in the user's language. Describe the visible outcome first, give the strongest evidence and say what remains uncertain. Explain unfamiliar terms only when needed. Where useful, give one way the user can see the result. Keep internal routing out of the answer unless asked.

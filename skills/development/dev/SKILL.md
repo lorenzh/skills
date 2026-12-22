@@ -18,6 +18,8 @@ Follow the user's requested outcome. Read the relevant guide when you need its p
 
 For a small, unambiguous local edit, change it directly and run the closest meaningful check. Keep behavior changes separate from cleanup.
 
+For multiple independently checkable outcomes or competing owners, use `orchestrate` if available. Reuse an existing breakdown. Keep a single local fix direct.
+
 ## Choose specialists by risk
 
 Read the matching installed skill when its condition arises. More than one can apply. If a skill is missing, use the questions below with the project's own tools.
@@ -36,4 +38,6 @@ Reassess the actual diff before finishing.
 
 ## Finish at the requested boundary
 
-Check the resulting behavior and inspect the diff for unrelated changes. Report the outcome, the strongest evidence, and any remaining uncertainty. Preserve the user's local work. Push, publish, or open a pull request only within the user's authorization.
+When behavior changes, check whether existing user instructions still work. Use `docs` for substantial documentation work. Use `commit` or `pr` for requested handoffs when available. A request for text alone ends at the draft.
+
+Check the resulting behavior and inspect the diff for unrelated changes. Explain the visible result in everyday words, with the strongest evidence and any remaining uncertainty. If a choice remains, recommend one option and give its main benefit and drawback. Preserve the user's local work. Push, publish, or open a pull request only within the user's authorization.

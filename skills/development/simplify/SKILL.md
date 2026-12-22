@@ -21,4 +21,4 @@ Preserve public interfaces, meaningful boundaries, and checks that protect diffe
 
 ## Compare
 
-Replay the original checks and inspect the resulting diff. Explain what a maintainer no longer has to track. Drop edits that merely move complexity or make the behavior harder to verify. Report unrelated defects separately. If no change earns its place, leave the code alone and explain why.
+Explain the practical benefit in plain language and mention any remaining tradeoff. Replay the original checks and inspect the resulting diff. Drop edits that merely move complexity or make the behavior harder to verify. Report unrelated defects separately. If no change earns its place, leave the code alone and explain why.

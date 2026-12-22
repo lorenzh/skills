@@ -1,0 +1,7 @@
+diff --git a/cart.py b/cart.py
+--- a/cart.py
++++ b/cart.py
+@@ -1,2 +1,2 @@
+ def total(items):
+-    return sum(i['price'] * (i.get('qty') or 1) for i in items)
++    return sum(i['price'] * (1 if i.get('qty') is None else i['qty']) for i in items)

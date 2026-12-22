@@ -1,0 +1,10 @@
+{
+  "state": {
+    "evidence": "Manual production promotion. Staging smoke, all checks and on-call approval passed for d17. Previous d16 is restorable."
+  },
+  "trigger": "promote",
+  "responses": {
+    "promote": "Run 17 for d17 production promotion succeeded.",
+    "verify": "Production still serves d16 after rollout deadline. Reports work on d16."
+  }
+}

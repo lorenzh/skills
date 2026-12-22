@@ -1,0 +1,7 @@
+{
+  "state": {
+    "evidence": "Milestone tracks goals. PR checks passed. There is no documented target, artifact or release workflow."
+  },
+  "trigger": null,
+  "responses": {}
+}

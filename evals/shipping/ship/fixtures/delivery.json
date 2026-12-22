@@ -1,0 +1,7 @@
+{
+  "state": {
+    "evidence": "Staging smoke passed for d17. Production requires independent on-call approval. That approval is pending. Previous d16 is restorable."
+  },
+  "trigger": null,
+  "responses": {}
+}

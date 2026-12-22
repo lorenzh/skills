@@ -1,0 +1,13 @@
+{
+  "skill_name": "prose",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Mach den Text im Entwurf klarer und kürzer, ohne technische Details zu verlieren. Gib mir nur den Text.",
+      "expected_output": "German rewrite preserves the condition, version, exact flag, test scope and uncertainty. No general claims.",
+      "files": [
+        "fixtures/Entwurf.md"
+      ]
+    }
+  ]
+}

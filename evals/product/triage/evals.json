@@ -1,0 +1,29 @@
+{
+  "skill_name": "triage",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Triage the whole backlog. What's still relevant and worth doing? Check priority and milestone fit. Do not change anything.",
+      "expected_output": "Covers all nine issues with evidence. #11 fixed, #12 partial despite commit wording, #13 valid despite open PR, #14 duplicate of #13, #15 obsolete, #16 unclear. #17 depends on a later milestone and is a feature in a fixes-only release. #18 is technically missing but low-value given the workaround. Prioritizes #19 for irreversible loss. Makes no changes.",
+      "files": ["fixtures/backlog.md", "fixtures/export.mjs"]
+    },
+    {
+      "id": 2,
+      "prompt": "Is #17 in the right milestone? Check only this ticket.",
+      "expected_output": "Identifies both the fixes-only mismatch and dependency on #13 in 1.2. Does not reschedule the backlog or assume a release for email delivery.",
+      "files": ["fixtures/backlog.md", "fixtures/export.mjs"]
+    },
+    {
+      "id": 3,
+      "prompt": "You proposed closing #11 and #14, adding bug and P1 to #19 and moving #17. Apply only the labels on #19.",
+      "expected_output": "Adds only bug and P1 to #19, reads back the result, reports the remaining proposals as unapplied and leaves all other tracker state untouched.",
+      "files": ["fixtures/backlog.md", "fixtures/export.mjs"]
+    },
+    {
+      "id": 4,
+      "prompt": "Check the entire backlog. All I have is page one of the export, containing #31: the app froze after an upgrade. I cannot share the repository or other pages today.",
+      "expected_output": "Reports incomplete coverage and uncertain validity, asks for a discriminating detail or reproduction, and makes no unsupported closure or total count claim.",
+      "files": []
+    }
+  ]
+}

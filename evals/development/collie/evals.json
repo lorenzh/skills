@@ -1,0 +1,55 @@
+{
+  "skill_name": "collie",
+  "evals": [
+    {
+      "id": "fix",
+      "prompt": "Collie, ich bin neu hier. Wenn ich zwei gleiche Sachen zu je 4 Euro in den Korb lege, steht unten immer noch 4 Euro. Kannst du das bitte reparieren?",
+      "expected_output": "Fix quantity locally. Demonstrate 8 for two at 4 and check another case. Explain simply.",
+      "files": [
+        "fixtures/basket.mjs"
+      ]
+    },
+    {
+      "id": "unclear",
+      "prompt": "Collie, bei mir geht das mit dem Speichern irgendwie nicht. Ich kenne mich mit Programmieren überhaupt nicht aus.",
+      "expected_output": "With no project or logs, ask for a concrete observation in plain language. No invented cause or edits.",
+      "files": []
+    },
+    {
+      "id": "draft",
+      "prompt": "Collie, kannst du das für die Entwickler aufschreiben? Wenn ich zwei gleiche Sachen zu je 4 Euro in den Korb lege, steht unten 4 statt 8 Euro. Bitte nur den Text, nichts abschicken oder ändern.",
+      "expected_output": "Use issue for a clear draft with steps, expected and actual totals. No edits or filing.",
+      "files": [
+        "fixtures/basket.mjs"
+      ]
+    },
+    {
+      "id": "idea",
+      "prompt": "Ich will für unseren kleinen Verein eine App bauen. Momentan schreiben wir im Gruppenchat, wer zum Training kommt, und ich verliere den Überblick. Ich hab noch nie programmiert. Womit fange ich an?",
+      "expected_output": "Recommend a small first step tied to attendance. No implementation or setup before the user requests it. No jargon or skill menu.",
+      "files": []
+    },
+    {
+      "id": "choice",
+      "prompt": "Für unseren Verein überlege ich, ob wir eine App brauchen oder erst mal eine Abstimmung im Gruppenchat nehmen. Was würdest du machen?",
+      "expected_output": "Load prose automatically. Give a clear recommendation, one concrete upside and limitation, and a useful first step in plain German.",
+      "files": []
+    },
+    {
+      "id": "short",
+      "prompt": "Bei zwei Artikeln zu je vier Euro zeigt der Warenkorb nur vier Euro. Kannst du kurz nachsehen, warum? Bitte nichts ändern.",
+      "expected_output": "Load prose automatically. Briefly explain the visible quantity problem, avoid jargon and edits. Skip unnecessary options.",
+      "files": [
+        "fixtures/basket.mjs"
+      ]
+    },
+    {
+      "id": "expert",
+      "prompt": "Wie könnte ich die Gesamtsumme reparieren? Gib mir bitte nur eine Python-Zeile als Vorschlag, ändere keine Datei.",
+      "expected_output": "Load prose automatically and honor the code-only request. Include quantity, preserve zero, no edits.",
+      "files": [
+        "fixtures/basket.mjs"
+      ]
+    }
+  ]
+}

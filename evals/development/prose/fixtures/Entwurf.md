@@ -1,0 +1,1 @@
+Im Rahmen unserer kontinuierlichen Bemühungen zur Optimierung der Nutzererfahrung freuen wir uns, eine signifikante Verbesserung bekannt zu geben. Bei Version 1.4 schreibt der Export mit --csv bei null Treffern nur die Kopfzeile. Das wurde lokal unter Linux getestet. Ob es unter Windows funktioniert, wissen wir noch nicht. Insgesamt ist dies ein großer Schritt nach vorne.

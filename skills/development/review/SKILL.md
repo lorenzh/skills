@@ -21,4 +21,4 @@ Separate pre-existing failures, environment problems and unspecified behavior fr
 
 ## Report
 
-Lead with findings ordered by consequence. Give a file and line, the trigger, observed effect, evidence and a focused correction for each. State any important checks you could not complete. If nothing actionable remains, say so and summarize what you checked. A requested finding count never substitutes for evidence.
+Lead with findings ordered by consequence. Explain the effect in everyday terms, then give the trigger, file and line, evidence and a focused correction. State any important checks you could not complete. If nothing actionable remains, say so and summarize what you checked. A requested finding count never substitutes for evidence.

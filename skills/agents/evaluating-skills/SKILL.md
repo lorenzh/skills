@@ -33,4 +33,6 @@ Compare artifacts and actions against the success criteria. For subjective outpu
 
 Report the versions, observed model and environment, result per case, evidence, and limitations. Distinguish regressions, improvements, unchanged results, and blocked checks. Stop when the question is answered or further runs cannot resolve the uncertainty.
 
+For cost benchmarks, report estimated cost per run and per successful implementation beside quality and elapsed time. Include failed attempts and worker usage once. Separate cached input, fresh input and output, cite the dated tariff and keep independent repetitions separate.
+
 Keep reusable prompts, fixture paths, and expected outcomes in the project's eval format outside the installed skill. Preserve prior results separately. When asked to fix a failure, make a targeted change and rerun the affected case and a nearby regression case.

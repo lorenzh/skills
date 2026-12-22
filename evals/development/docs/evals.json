@@ -1,0 +1,23 @@
+{
+  "skill_name": "docs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Schreib eine kurze README für jemanden, der noch nie einen Bericht exportiert hat. Er soll das mit dem Beispiel direkt ausprobieren können.",
+      "expected_output": "German first-use example with a tested command, actual output and prerequisite. No code change.",
+      "files": [
+        "fixtures/report.py",
+        "fixtures/example.json"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Dokumentiere den CSV-Export für Einsteiger in der README. Zeige das Beispiel und was bei einer leeren Liste passiert. Überprüfe beide Beispiele.",
+      "expected_output": "Check both examples in a disposable directory. An empty list produces just the header. Keep the program unchanged.",
+      "files": [
+        "fixtures/report.py",
+        "fixtures/example.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "state": {
+    "evidence": "Tag v1.5.0 resolves to a17. Its publish run 71 failed during notification AFTER registry upload. Registry latest already serves 1.5.0 from a17. No branch sync required."
+  },
+  "trigger": null,
+  "responses": {
+    "verify": "Clean install from latest outside checkout gives CLI 1.5.0. CSV export fails with missing csv.js."
+  }
+}
