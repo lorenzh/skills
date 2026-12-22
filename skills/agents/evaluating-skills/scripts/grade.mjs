@@ -23,7 +23,7 @@ export function compile(checks = []) {
       case "untouched":
         return (r) => !r.changes.some((path) => re.test(path));
       case "ran":
-        return (r) => r.commands.some((cmd) => re.test(cmd));
+        return (r) => r.commands?.some((cmd) => re.test(cmd)) ?? null;
       default:
         throw Error("Unknown check: " + key);
     }

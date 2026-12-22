@@ -92,7 +92,7 @@ function setup(t, checks) {
     skill_name: "demo",
     evals: [{ id: 1, prompt: "Try it", expected_output: "PRIVATE", checks }],
   };
-  return (args = [], modify = () => {}) => {
+  const run = (args = [], modify = () => {}) => {
     modify(suite.evals[0]);
     write("suite.json", JSON.stringify(suite));
     const result = spawnSync(
@@ -104,6 +104,9 @@ function setup(t, checks) {
     const read = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
     return { status: result.status, stderr: result.stderr, read, write };
   };
+  run.write = write;
+  run.removeClaude = () => fs.unlinkSync(path.join(root, "claude"));
+  return run;
 }
 
 test("a detected mutation succeeds and blind labels omit versions", (t) => {
@@ -215,4 +218,123 @@ test("never compare trials after a fixture changes", (t) => {
   const report = result.read("report.json");
   assert.equal(report.rows[1].error, "Fixture changed during run");
   assert.equal(report.exit, 2);
+});
+
+// Stand-in for a different CLI. Only the JSON protocol and workspace are shared.
+function alternate() {
+  const fs = require("node:fs");
+  const assert = require("node:assert/strict");
+  const req = JSON.parse(fs.readFileSync(0, "utf8"));
+  assert.deepEqual(Object.keys(req).sort(), ["discovery", "model", "prompt", "skill", "version", "write"]);
+  assert.equal(req.version, 1);
+  assert(!fs.existsSync(".claude"));
+  assert(!req.prompt.includes("PRIVATE"));
+  if (req.discovery) assert(!req.prompt.includes("demo"));
+  if (req.skill && !req.discovery) assert(req.prompt.includes(req.skill));
+  const loaded = req.skill !== null;
+  const text = loaded ? fs.readFileSync(req.skill, "utf8") : "";
+  if (req.write) fs.writeFileSync("result.txt", "completed");
+  console.log(
+    JSON.stringify({
+      client: "alternate",
+      answer: text.includes("bad") ? "wrong" : "correct",
+      model: req.model,
+      loaded,
+      commands: ["inspect"],
+      fresh: 17,
+      cost: 0.02,
+      status: "pass",
+      arm: "overwrite",
+      changes: ["invented"],
+      checks: [true],
+    }),
+  );
+}
+
+function withAdapter(t, checks) {
+  const run = setup(t, checks);
+  run.removeClaude();
+  run.write("other client", "#!" + process.execPath + "\n(" + alternate.toString() + ")()");
+  return run;
+}
+
+test("external client supports repeated mutations without Claude and cannot set verdicts", (t) => {
+  const run = withAdapter(t, [{ answer: "correct" }, { changed: "result.txt" }, { ran: "inspect" }]);
+  const result = run([
+    "--mode",
+    "benchmark",
+    "--mutant",
+    "bad",
+    "--adapter",
+    "other client",
+    "--model",
+    "local",
+    "--skills-dir",
+    ".custom/skills",
+    "--write",
+  ]);
+  assert.equal(result.status, 0, result.stderr);
+  const report = result.read("report.json");
+  assert.equal(report.adapter.skillDir, ".custom/skills");
+  assert.equal(report.rows.length, 4);
+  for (const row of report.rows) {
+    assert.equal(row.client, "alternate");
+    assert.equal(row.requested, "local");
+    assert.equal(row.fresh, 17);
+    assert.deepEqual(row.changes, ["result.txt"]);
+    assert.equal(row.status, row.arm === "candidate" ? "pass" : "fail");
+  }
+  assert.ok(report.mutations.every((m) => m.outcome === "detected"));
+});
+
+test("discovery hides the skill name and no-skill trials use the same external client", (t) => {
+  const run = withAdapter(t, [{ unchanged: true }]);
+  const result = run(["--adapter", "other client", "--mode", "compare", "--discovery"]);
+  assert.equal(result.status, 0, result.stderr);
+  const report = result.read("report.json");
+  assert.equal(report.adapter.skillDir, ".agents/skills");
+  assert.deepEqual(
+    report.rows.map((r) => r.loaded),
+    [true, false],
+  );
+  assert.ok(report.rows.every((r) => r.requested === null));
+});
+
+test("absent tool traces do not prove failure and invalid adapter results block grading", (t) => {
+  const run = withAdapter(t, [{ ran: "test" }]);
+  const args = ["--adapter", "other client"];
+  for (const [response, status] of [
+    [{ client: "other", answer: "done", loaded: true }, 3],
+    [{ client: "other", answer: "done", loaded: true, commands: [] }, 1],
+    [{ client: "other", answer: "done", loaded: "true" }, 2],
+    [{ client: "other", answer: "done", loaded: true, cost: -1 }, 2],
+    [{ client: "other", answer: "done", loaded: true, commands: ["test"], error: "failed" }, 2],
+    ["invalid", 2],
+  ]) {
+    run.write(
+      "other client",
+      "#!" +
+        process.execPath +
+        "\nconsole.log(" +
+        JSON.stringify(typeof response === "string" ? response : JSON.stringify(response)) +
+        ")",
+    );
+    assert.equal(run(args).status, status);
+  }
+  run.write("other client", "#!" + process.execPath + "\nprocess.exit(1)");
+  assert.equal(run(args).status, 2);
+});
+
+test("adapter and installation location are explicit local options", (t) => {
+  const run = setup(t, [{ answer: "correct" }]);
+  assert.equal(
+    run([], (c) => {
+      c.adapter = "absent";
+    }).status,
+    0,
+  );
+  assert.equal(run(["--adapter", "missing"]).status, 2);
+  assert.equal(run(["--skills-dir", "skills"]).status, 2);
+  for (const dir of ["../outside", "/root", ".git/hooks", "a/../b", "x\\y"])
+    assert.equal(run(["--adapter", "claude", "--skills-dir", dir]).status, 2);
 });

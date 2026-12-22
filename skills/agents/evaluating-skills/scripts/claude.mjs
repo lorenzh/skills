@@ -1,5 +1,9 @@
 import { spawn } from "node:child_process";
 
+export const client = "claude";
+export const defaultModel = "opus";
+export const skillDir = ".claude/skills";
+
 // A shell mention alone is not proof. Match the returned file header and body.
 function readViaShell(item, command, name, source) {
   if (!command.includes(name + "/SKILL.md")) return false;

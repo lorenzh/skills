@@ -19,7 +19,9 @@ Choose the cheapest check that can answer the user's question. A validator check
 
 ## Run the agent
 
-For a repeatable Claude run, use [the runner guide](references/runner.md) and `scripts/run.mjs`. Start with one case. Compare against an earlier version or no skill before expanding to repeated benchmarks. Keep Codex comparisons local and separate. Record actual client and model. Never count a validator or a simulated agent as a behavioral run.
+Use the requested agent and its available tools. For automation, see [the runner guide](references/runner.md) for the built-in Claude Code client and [the adapter contract](references/adapters.md) for other harnesses. Without a compatible CLI, run the same cases manually in fresh sessions. Record the client, model and evidence you actually observed. Never count a validator or a simulation as a behavioral run.
+
+Start with one case. Compare against an earlier version or no skill before expanding to repeated benchmarks. Keep the harness and model fixed within a pair. Report cross-client comparisons separately.
 
 For a new safeguard, try a deliberately broken skill copy. Keep the original and grader unchanged. A passing mutant deserves investigation even when the answer looks right.
 

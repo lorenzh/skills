@@ -5,13 +5,14 @@ import { tmpdir } from "node:os";
 import { createHash, randomUUID } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
 import { parseArgs } from "node:util";
-import { execute } from "./claude.mjs";
+import * as claude from "./claude.mjs";
+import { externalAdapter } from "./adapter.mjs";
 import { compile, grade } from "./grade.mjs";
 import { report, exitCode } from "./report.mjs";
 
 const usage =
   "node run.mjs --suite evals.json --skill <folder> [--case id] " +
-  "[--mode quick|compare|benchmark] [--baseline none|<folder> | --mutant <folder>] " +
+  "[--adapter <executable> [--skills-dir <relative-path>]] [--mode quick|compare|benchmark] [--baseline none|<folder> | --mutant <folder>] " +
   "[--repeat N] [--write] [--discovery] [--model name] [--verify checker.mjs]";
 const read = (p) => fs.readFileSync(p, "utf8");
 const check = (ok, message) => {
@@ -35,7 +36,7 @@ function snapshot(dir, prefix = "", files = Object.create(null)) {
 
 async function main() {
   const options = Object.fromEntries(
-    "suite skill case mode baseline mutant repeat model verify"
+    "suite skill case mode baseline mutant repeat model verify adapter skills-dir"
       .split(" ")
       .map((k) => [k, { type: "string" }]),
   );
@@ -52,6 +53,8 @@ async function main() {
   check(Number.isSafeInteger(repeat) && repeat > 0, "Invalid repeat count");
   check(!(v.baseline && v.mutant), "Choose one comparison");
   check(mode !== "quick" || (!v.baseline && !v.mutant), "Use compare or benchmark for two versions");
+  check(!v["skills-dir"] || v.adapter, "--skills-dir requires --adapter");
+  const harness = v.adapter ? externalAdapter(v.adapter, v["skills-dir"]) : claude;
   const suite = JSON.parse(read(v.suite)),
     name = suite.skill_name;
   check(/^[a-z0-9-]+$/.test(name) && typeof name === "string", "Invalid skill_name");
@@ -101,7 +104,7 @@ async function main() {
         file.startsWith(root + path.sep) &&
           fs.statSync(file).isFile() &&
           !names.has(base) &&
-          ![".git", ".claude", ".agents", ".codex"].includes(base),
+          ![".git", ".claude", ".agents", ".codex", harness.skillDir.split("/")[0]].includes(base),
         "Unsafe or duplicate fixture: " + f,
       );
       names.add(base);
@@ -117,6 +120,7 @@ async function main() {
   const metadata = {
     mode,
     hashes,
+    adapter: { client: harness.client, skillDir: harness.skillDir, hash: harness.hash },
     discovery: !!v.discovery,
     write: !!v.write,
     suite: { ...suite, evals: cases },
@@ -130,13 +134,20 @@ async function main() {
       if (i % 2 === 0) arms.reverse();
       for (const arm of arms) {
         const cwd = fs.mkdtempSync(path.join(tmpdir(), "task-"));
-        const model = v.model ?? "opus";
-        const row = { id: c.id, client: "claude", requested: model, arm, trial: i, label: randomUUID() };
+        const model = v.model ?? harness.defaultModel;
+        const row = {
+          id: c.id,
+          client: harness.client,
+          requested: model,
+          arm,
+          trial: i,
+          label: randomUUID(),
+        };
         const start = Date.now();
         try {
           execFileSync("git", ["init", "-q"], { cwd });
           for (const { file, base } of c.inputs) fs.copyFileSync(file, path.join(cwd, base));
-          const folder = ".claude/skills/" + name;
+          const folder = harness.skillDir + "/" + name;
           if (versions[arm]) fs.cpSync(versions[arm], path.join(cwd, folder), { recursive: true });
           if (versions[arm])
             check(
@@ -152,7 +163,20 @@ async function main() {
             (explicit ? "Use the " + name + " skill. Read " + folder + "/SKILL.md before answering.\n" : "") +
             c.prompt;
           const before = snapshot(cwd);
-          Object.assign(row, await execute({ model, cwd, prompt, write: v.write, name, source }));
+          Object.assign(
+            row,
+            await harness.execute({
+              model,
+              cwd,
+              prompt,
+              write: v.write,
+              name,
+              source,
+              discovery: !!v.discovery,
+            }),
+          );
+          if (rows.some((previous) => !previous.error && previous.client !== row.client))
+            row.error = "Client changed during comparison";
           const after = snapshot(cwd);
           row.changes = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(
             (k) => before[k] !== after[k],
