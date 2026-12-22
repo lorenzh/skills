@@ -207,18 +207,22 @@ createInterface({input:process.stdin}).on('line', line => {
   } finally { tui(['stop', name]); rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('find accounts for skin tone rendering across tmux versions', () => {
+test('find accounts for emoji rendering across tmux versions', () => {
   const dir = mkdtempSync(join(tmpdir(), 'tui-tone-test-'));
   try {
     writeFileSync(join(dir, 'tmux'), `#!/bin/sh
 case "$5" in
-  capture-pane) echo '👍🏽👍🏻 x' ;;
+  capture-pane) echo "$LINE" ;;
+  show-options) echo "$WIDE" ;;
   display-message) echo "$VERSION" ;;
   *) exit 1 ;;
 esac
 `, { mode: 0o755 });
     for (const [VERSION, column] of [['3.4', 6], ['3.6', 10], ['3.6a', 10]]) {
-      assert.equal(ok(['find', 'test', 'x'], { PATH: dir, VERSION }).trim(), `${column} 1`);
+      assert.equal(ok(['find', 'test', 'x'], { PATH: dir, VERSION, LINE: '👍🏽👍🏻 x' }).trim(), `${column} 1`);
+    }
+    for (const [WIDE, column] of [['on', 4], ['off', 3]]) {
+      assert.equal(ok(['find', 'test', 'x'], { PATH: dir, WIDE, LINE: '☀️ x' }).trim(), `${column} 1`);
     }
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

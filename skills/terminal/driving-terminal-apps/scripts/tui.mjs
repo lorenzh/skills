@@ -57,9 +57,13 @@ function cells(text, tmux) {
   const modifiedEmoji = /\p{Emoji_Modifier_Base}\p{Emoji_Modifier}/u;
   const separateTones = modifiedEmoji.test(text) &&
     /^3\.6a?$/.test(tmux(['display-message', '-p', '#{version}']).stdout.trim());
+  // Older servers capture the extra cell as a space instead.
+  const wideVariants = text.includes('\uFE0F') &&
+    tmux(['show-options', '-sv', 'variation-selector-always-wide'], true).stdout.trim() === 'on';
   let width = 0;
   for (const { segment } of graphemes.segment(text)) {
-    width += Math.max(0, ...Array.from(segment, codeWidth));
+    const minimum = wideVariants && segment.includes('\uFE0F') ? 2 : 0;
+    width += Math.max(minimum, ...Array.from(segment, codeWidth));
     if (separateTones && modifiedEmoji.test(segment)) width += 2;
   }
   return width;
