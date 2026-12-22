@@ -13,6 +13,7 @@ For a local rename or a small helper extraction with clear ownership, work direc
 
 For other requests, choose by outcome.
 
+- Use `audit` for a codebase assessment or a ranked list of refactorings. Stop before making changes.
 - [Investigation](references/investigate.md) for an explanation, impact assessment, or plan. Stop at the requested answer.
 - [Feature](references/feature.md) for a new capability or an intentional change in behavior.
 - [Bug fix](references/bugfix.md) to restore expected behavior. Use the existing contract to distinguish a defect from a new requirement.

@@ -58,6 +58,7 @@ No build and no dependencies — the deliverables are the skill folders.
 | [orchestrate](skills/development/orchestrate/SKILL.md) | `development` |
 | [architect](skills/development/architect/SKILL.md) | `development` |
 | [impact](skills/development/impact/SKILL.md) | `development` |
+| [audit](skills/development/audit/SKILL.md) | `development` |
 | [refactor](skills/development/refactor/SKILL.md) | `development` |
 | [simplify](skills/development/simplify/SKILL.md) | `development` |
 | [review](skills/development/review/SKILL.md) | `development` |
