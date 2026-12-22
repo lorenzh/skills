@@ -1,6 +1,8 @@
 # Development stack
 
-Each skill works independently. Choose by the result you need.
+Start with `dev` for implementation. It handles small local edits directly and selects installed specialists as the work unfolds. A change to a shared action can call for `impact` before editing and `review` on the resulting diff. If tests leave a requirement open, `verify` checks the affected interface.
+
+Each skill also works independently. Choose by the result you need.
 
 | Skill | Example request |
 |---|---|

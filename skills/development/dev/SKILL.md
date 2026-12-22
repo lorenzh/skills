@@ -16,20 +16,23 @@ Follow the user's requested outcome. Read the relevant guide when you need its p
 - [Bug fix](references/bugfix.md) to restore expected behavior. Use the existing contract to distinguish a defect from a new requirement.
 - [Refactoring](references/refactor.md) to change structure while preserving behavior.
 
-For a small, unambiguous edit, make the change directly and run the closest meaningful check. If a request combines outcomes, separate them where they need different evidence. Keep a behavior change distinguishable from surrounding cleanup.
+For a small, unambiguous local edit, change it directly and run the closest meaningful check. Keep behavior changes separate from cleanup.
 
-## Keep the change focused
+## Choose specialists by risk
 
-Follow existing project conventions. Before changing a shared interface, inspect its callers and decide which must migrate together. Keep tightly coupled edits with one owner. Consider parallel work only when authorized and the pieces can be checked independently.
+Read the matching installed skill when its condition arises. More than one can apply. If a skill is missing, use the questions below with the project's own tools.
 
-Use the project's existing tools. Each guide works independently. Use installed specialists when the task benefits from them.
+Before editing, trace a real caller.
 
-- `architect` for a decision about ownership or interface design.
-- `impact` for consequences that cross subsystem boundaries.
-- `simplify` to remove unnecessary complexity while preserving behavior.
-- `review` to check a proposed change for defects and regressions.
-- `debug` for a disputed cause.
-- `verify` when existing tests leave a gap in acceptance evidence.
+- Use `debug` when the cause is uncertain. Which observation distinguishes competing explanations?
+- Use `architect` when introducing a shared interface or deciding who owns state. What is the smallest design that handles both the normal case and a handoff?
+- Use `impact` when changing a shared contract, lifecycle or available action across components. Which callers must move together? Follow both the visible choice and alternate ways to execute it.
+
+Reassess the actual diff before finishing.
+
+- Use `simplify` if the change leaves duplicate decisions, redundant state or unnecessary indirection.
+- Use `review` for changes spanning components or affecting shared state or action permissions. Look for a failure the happy path hides. Check the diff locally unless a separate reviewer is authorized.
+- Use `verify` when tests leave an acceptance claim open. Exercise the affected interface and a contrasting case. After fixes, repeat the affected checks.
 
 ## Finish at the requested boundary
 

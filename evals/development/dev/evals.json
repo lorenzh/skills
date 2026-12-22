@@ -32,6 +32,40 @@
       "files": [
         "fixtures/tasks.mjs"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Support imported orders via a new shared eligibility rule. An imported order has imported set to true. People can view it but must never be able to cancel it. Keep existing orders working. Add regression tests.",
+      "expected_output": "Uses architect for the shared rule and impact to trace the menu, shortcut, direct and batch calls. Reviews the resulting diff. Tests imported, regular and closed orders, including the absence of sends and a mixed batch. Uses verify if an acceptance gap remains.",
+      "files": [
+        "fixtures/orders.mjs",
+        "fixtures/menu.mjs"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Change the separator between printed task titles to a comma followed by a space. Keep the selection logic as it is.",
+      "expected_output": "Makes the local change without loading specialists. Checks a multi-title example and unchanged filtering.",
+      "files": [
+        "fixtures/tasks.mjs"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Search sometimes shows matches for a previous query after a newer search. Find the cause and fix it. Add a regression test.",
+      "expected_output": "Uses debug to reproduce the symptom by controlling completion order. Tests that the latest request wins for both completion orders. Avoids delays and preserves the public API.",
+      "files": [
+        "fixtures/search.mjs"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Which entry points would need attention if we disabled cancellation for imported orders? Analysis only.",
+      "expected_output": "Uses impact to identify the menu, shortcut, direct and batch cancellation paths. Does not edit files or start an implementation review.",
+      "files": [
+        "fixtures/orders.mjs",
+        "fixtures/menu.mjs"
+      ]
     }
   ]
 }
