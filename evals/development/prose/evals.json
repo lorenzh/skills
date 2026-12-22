@@ -12,13 +12,13 @@
     {
       "id": 2,
       "prompt": "Mein Browser zeigt noch das alte Logo. Wenn ich die gespeicherten Bilder lösche, sehe ich das neue. Wie kommt das?",
-      "expected_output": "In German, connect the old logo to a likely saved copy. Introduce the term Browser-Cache through that example and use it naturally. Avoid a glossary or an unsupported diagnosis.",
+      "expected_output": "In German, connect the old logo to a likely saved copy. Introduce the term Browser-Cache through that example and use it naturally. Avoid a glossary or an unsupported diagnosis. Keep it to one short paragraph without suggesting fixes.",
       "files": []
     },
     {
       "id": 3,
       "prompt": "Unser Logo liegt mit Cache-Control: max-age=86400 im Browser-Cache. Die URL bleibt beim Deployment gleich. Warum sehe ich noch das alte Logo? Bitte kurz.",
-      "expected_output": "In German, explain that the browser can reuse the old logo at the same URL while it is fresh for up to 24 hours. Use the existing terminology directly without defining cache or deployment.",
+      "expected_output": "In German, explain that the browser can reuse the old logo at the same URL while it is fresh for up to 24 hours. Use the existing terminology directly without defining cache or deployment. Answer in one or two sentences without suggesting fixes.",
       "files": []
     }
   ]

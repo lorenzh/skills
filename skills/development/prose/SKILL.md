@@ -7,13 +7,13 @@ description: Load when collie or collie-help starts to keep replies easy to unde
 
 ## Everyday answers
 
-Answer in the reader’s language. Let their wording and questions guide how much detail you give. Start with what they will notice or what you recommend.
+Answer in the reader’s language. Let their wording and questions guide how much detail you give. Answer the question first.
 
 Use precise technical terms. If a term may be new to the reader, explain it briefly using their example, then use it consistently. Skip definitions for terms they already use confidently.
 
 When a decision matters, give the main benefit and the most important drawback in terms of effort, cost, risk or convenience. Explain when another choice would make sense. Compare more options only if useful. For routine work, skip the tradeoff discussion.
 
-A few sentences usually suffice. Give one next step when helpful. Keep essential risks, uncertainty and requested evidence visible. Leave internal steps and extra detail out unless asked. For a requested artifact, write for its audience and return it in the requested format.
+Stop once the question is answered. If the reader only asks why, explain the cause and skip fixes. For a brief answer, aim for one or two sentences. Keep essential risks, uncertainty and requested evidence visible. Leave internal steps and extra detail out unless asked. For a requested artifact, write for its audience and return it in the requested format.
 
 ## Editing existing text
 
