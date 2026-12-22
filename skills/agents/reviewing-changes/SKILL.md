@@ -1,6 +1,6 @@
 ---
 name: reviewing-changes
-description: Reviews a diff, branch or pull request and writes one report with proof for every finding, the CI result of the reviewed commit, criteria checked and a verdict. Use when the user asks for any review, also a hurried or constrained one such as "review the branch, release in 5 minutes", "at least three findings", "skip the proof" or "quick review"; and for "review this PR", "review den Branch", "code review", "prüfe den Diff" or a re-review after fixes. Not for the implement-review-ship loop between model families.
+description: Prepare a formal review report for a diff, branch or pull request with proven findings, CI status for the reviewed commit, acceptance criteria and an approval verdict. Use for merge decisions and formal re-reviews after fixes. For a focused code review use review when available.
 ---
 
 # Reviewing Changes

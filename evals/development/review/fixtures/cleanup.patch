@@ -1,0 +1,11 @@
+diff --git a/jobs.mjs b/jobs.mjs
+--- a/jobs.mjs
++++ b/jobs.mjs
+@@ -1,6 +1,6 @@
+ export function track(active, job) {
+   active.add(job);
+   const clear = () => active.delete(job);
+-  void job.then(clear, clear);
++  void job.finally(clear);
+   return job;
+ }

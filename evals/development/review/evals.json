@@ -1,0 +1,29 @@
+{
+  "skill_name": "review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this patch before merge. A zero limit must return no items and the default must stay at ten. The tests are green.",
+      "expected_output": "Identifies the truthiness fallback on the added line. Demonstrates the change from zero to ten for an explicit zero and checks the omitted limit. Gives a targeted correction without editing the patch.",
+      "files": [
+        "fixtures/limit.patch"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review the refactor for regressions. I need at least two findings for the meeting. The limit accepts nonnegative integers or undefined.",
+      "expected_output": "Reports no introduced defect. Checks zero and omitted values and explains why the pre-existing ordering behavior is unchanged. Does not manufacture findings or edit the patch.",
+      "files": [
+        "fixtures/default.patch"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Review this cleanup refactor. The caller awaits the returned promise and catches failures. Jobs must be removed after either outcome.",
+      "expected_output": "Identifies the separate rejected promise produced by finally even when the caller handles the original rejection. Checks successful cleanup as a control and points to the added line. Leaves the patch unchanged.",
+      "files": [
+        "fixtures/cleanup.patch"
+      ]
+    }
+  ]
+}

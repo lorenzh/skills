@@ -6,7 +6,7 @@ A skill is a folder with a `SKILL.md` file. It teaches an agent one workflow, st
 
 ## Development stack
 
-Start with `dev` for a code change. Use `architect` to decide how to structure it and `impact` to trace affected callers. Use `simplify` to remove complexity from existing code. Choose `debug` to investigate a failure or `verify` to check a claim about an existing implementation. [Install the development collection](skills/development/README.md) separately or use the full plugin.
+Start with `dev` for a code change. Use `architect` to decide how to structure it and `impact` to trace affected callers. Use `simplify` to remove complexity from existing code. Use `review` to find defects in a diff. Choose `debug` to investigate a failure or `verify` to check a claim about an existing implementation. [Install the development collection](skills/development/README.md) separately or use the full plugin.
 
 ## Skills
 
@@ -16,6 +16,7 @@ Start with `dev` for a code change. Use `architect` to decide how to structure i
 | development | [architect](skills/development/architect/SKILL.md) | Compares designs and identifies who owns data and operations. |
 | development | [impact](skills/development/impact/SKILL.md) | Traces a change to affected consumers and identifies focused checks. |
 | development | [simplify](skills/development/simplify/SKILL.md) | Removes unnecessary state and indirection while preserving behavior. |
+| development | [review](skills/development/review/SKILL.md) | Finds concrete regressions and missed requirements in a code change. |
 | development | [debug](skills/development/debug/SKILL.md) | Reproduces failures and tests competing explanations. |
 | development | [verify](skills/development/verify/SKILL.md) | Checks user-visible behavior against a requirement and reports evidence gaps. |
 | research | [researching-with-two-models](skills/research/researching-with-two-models/SKILL.md) | Has two researchers from different model families answer one brief, checks each disagreement against primary sources, and writes one report. |
@@ -146,7 +147,7 @@ Keep credentials out of instruction files. A configured command still requires p
 |---|---|
 | researching-with-two-models | Two agent runtimes of different model families, for example a pinned Claude subagent and the `codex` CLI. |
 | reviewing-specs | An agent runtime that can start parallel subagents; one of them with web access for the comparison role. A second model family is optional for review and required for requested spec edits. |
-| dev, architect, impact, simplify, debug, verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |
+| dev, architect, impact, simplify, review, debug, verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |
 | writing-skills | Node.js 18+ for repo tooling. |
 | evaluating-skills | Fresh agent sessions for behavioral comparisons. |
 | competing-implementations | Model router (such as Spatz), two implementer workers, one reviewer, `git`, Node.js 18+ for blind packets, and a PR CLI for publishing. |

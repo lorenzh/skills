@@ -1,0 +1,9 @@
+diff --git a/list.mjs b/list.mjs
+--- a/list.mjs
++++ b/list.mjs
+@@ -1,4 +1,4 @@
+ export function list(items, limit) {
+-  const size = limit === undefined ? 10 : limit;
++  const size = limit || 10;
+   return items.sort().slice(0, size);
+ }
