@@ -207,7 +207,7 @@ createInterface({input:process.stdin}).on('line', line => {
   } finally { tui(['stop', name]); rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('find counts terminal cells: wide CJK and emoji 2, combining marks 0', { skip: !have('tmux') }, () => {
+test('find matches terminal cells for CJK, emoji and combining marks', { skip: !have('tmux') }, () => {
   const name = `tui-cells-${process.pid}`;
   try {
     ok(['start', name, '-s', '40x3', '--', 'sh', '-c', 'printf "\\342\\234\\205 \\342\\217\\260 e\\314\\201 \\346\\274\\242 x"; sleep 30']);
@@ -218,7 +218,13 @@ test('find counts terminal cells: wide CJK and emoji 2, combining marks 0', { sk
     try {
       ok(['start', name, '-s', '20x3', '--', 'sh', '-c', 'printf "%s x" "$1"; sleep 30', 'sh', cluster]);
       ok(['wait', name, 'x', 5]);
-      assert.equal(ok(['find', name, 'x']).trim(), '4 1', cluster);
+      // After printing x, the zero-based cursor equals its one-based column.
+      // tmux versions differ in how they render emoji variation selectors.
+      const pane = spawnSync('tmux', ['-L', name, 'display-message', '-p', '-t', name, '#{cursor_x} #{version}'], { encoding: 'utf8' });
+      assert.equal(pane.status, 0, pane.stderr);
+      const [column, version] = pane.stdout.trim().split(' ');
+      const line = ok(['cap', name]).split('\n')[0];
+      assert.equal(ok(['find', name, 'x']).trim(), `${column} 1`, `tmux ${version} ${JSON.stringify(line)}`);
     } finally { tui(['stop', name]); }
   }
 });
