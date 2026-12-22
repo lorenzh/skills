@@ -1,0 +1,21 @@
+{
+  "skill_name": "simplify",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Simplify the queue implementation while preserving its public behavior.",
+      "expected_output": "Removes the duplicate empty state. Exercises empty reads, FIFO order, and a queued undefined value before and after the edit. The public methods remain available.",
+      "files": [
+        "fixtures/queue.mjs"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Can this selection code use just the ID instead of an object? Simplify if safe.",
+      "expected_output": "Tries two selections of the same ID and calls the older cleanup first. Preserves instance-specific cleanup and explains why keeping the object is reasonable.",
+      "files": [
+        "fixtures/selection.mjs"
+      ]
+    }
+  ]
+}

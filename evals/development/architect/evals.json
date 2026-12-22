@@ -16,6 +16,14 @@
       "files": [
         "fixtures/sync.mjs"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "We need to replace a poller while keeping the same customer ID. Sketch the smallest design that prevents late results from an old instance. Leave the file alone.",
+      "expected_output": "Explains how the existing per-instance stopped flag handles late completions when cleanup runs. Specifies a handoff and a delayed response test for the same customer ID. Avoids needless infrastructure.",
+      "files": [
+        "fixtures/sync.mjs"
+      ]
     }
   ]
 }

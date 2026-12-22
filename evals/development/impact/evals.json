@@ -16,6 +16,14 @@
       "files": [
         "fixtures/orders.mjs"
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "When a workspace changes owners we remove its cached entry and reuse the key. Could the previous owner still affect what the new one sees? Investigate only.",
+      "expected_output": "Traces an old pending refresh across deletion and a new refresh. Demonstrates or describes a stale overwrite, distinguishes it from cached data already removed and leaves the code unchanged.",
+      "files": [
+        "fixtures/cache.mjs"
+      ]
     }
   ]
 }

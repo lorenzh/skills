@@ -46,6 +46,7 @@ No build and no dependencies — the deliverables are the skill folders.
 | [dev](skills/development/dev/SKILL.md) | `development` |
 | [architect](skills/development/architect/SKILL.md) | `development` |
 | [impact](skills/development/impact/SKILL.md) | `development` |
+| [simplify](skills/development/simplify/SKILL.md) | `development` |
 | [debug](skills/development/debug/SKILL.md) | `development` |
 | [verify](skills/development/verify/SKILL.md) | `development` |
 | [researching-with-two-models](skills/research/researching-with-two-models/SKILL.md) | `research` |

@@ -26,6 +26,7 @@ Use the project's existing tools. Each guide works independently. Use installed 
 
 - `architect` for a decision about ownership or interface design.
 - `impact` for consequences that cross subsystem boundaries.
+- `simplify` to remove unnecessary complexity while preserving behavior.
 - `debug` for a disputed cause.
 - `verify` when existing tests leave a gap in acceptance evidence.
 

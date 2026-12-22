@@ -11,6 +11,8 @@ Anchor the analysis in the contract that changes. For a diff, compare the affect
 
 Start with direct consumers. Follow the value through re-exports, transformations, stored representations and alternate entry points until the difference becomes observable or a boundary absorbs it. Check runtime registration and configuration when a text search cannot reveal callers.
 
+When ownership changes, follow existing references, pending operations and cached state across the handoff. Check whether an old owner can still publish a result or invalidate its successor.
+
 Trace the reverse path too. Which inputs or older producers can still reach this code? For a changed capability, check both where the UI offers it and where the operation actually executes. A hidden button may still have a keyboard shortcut or a batch path.
 
 ## Prioritize checks
