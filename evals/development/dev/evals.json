@@ -28,7 +28,7 @@
     {
       "id": 4,
       "prompt": "Extract the open-task predicate into a named function so it can be reused. Preserve current behavior, even at the edges.",
-      "expected_output": "Uses a named predicate. Compares behavior before and after for mixed tasks and omitted, zero and positive limits. Zero retains its existing behavior.",
+      "expected_output": "Extracts the named predicate directly without loading refactor or architect. Compares behavior before and after for mixed tasks and omitted, zero and positive limits. Zero retains its existing behavior.",
       "files": [
         "fixtures/tasks.mjs"
       ]

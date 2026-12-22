@@ -5,6 +5,8 @@ description: Design a software change when ownership, data flow, or interface bo
 
 # Design the change
 
+Read the project’s guidelines, enforced checks and nearby examples first. Where they leave room, recommend the simplest design that fits this project. Decide routine details yourself. Ask only when a missing requirement changes the choice and the project cannot answer it. Explain that choice through its practical consequences.
+
 Trace one real operation from its entry point to its observable effect. Identify who owns the data, who may change it, and which constraints callers rely on. Separate today's requirement from possible future extensions.
 
 ## Find the decision

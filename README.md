@@ -17,7 +17,7 @@ Once selected, Collie asks the agent to load `prose` once per conversation when 
 To install just Collie Stack from this checkout, run the following command at the repository root.
 
 ```sh
-npx skills add ./ --skill collie collie-help collie-setup assess issue triage roadmap dev orchestrate architect impact simplify review debug verify prose docs commit pr ship
+npx skills add ./ --skill collie collie-help collie-setup assess issue triage roadmap dev orchestrate architect impact refactor simplify review debug verify prose docs commit pr ship
 ```
 
 The full plugin includes the stack. The [development collection](skills/development/README.md) includes both entry points and the coding skills. The smaller collection omits product planning, commits, pull requests and shipping.
@@ -62,7 +62,7 @@ Use [ship](skills/shipping/ship/SKILL.md) to deliver a specific change or verify
 
 ## Development stack
 
-Start with `dev` for a code change. For work with several independent outcomes, `orchestrate` replaces `orchestrating-agents`. It keeps related changes in one session and delegates selectively. Use `architect` to decide how to structure it and `impact` to trace affected callers. Use `simplify` to remove complexity from existing code. Use `review` to find defects in a diff. Choose `debug` to investigate a failure or `verify` to check a claim about an existing implementation. [Install the development collection](skills/development/README.md) separately or use the full plugin.
+Start with `dev` for a code change. For work with several independent outcomes, `orchestrate` replaces `orchestrating-agents`. It keeps related changes in one session and delegates selectively. Use `architect` to decide how to structure it and `impact` to trace affected callers. Use `refactor` to move responsibilities without changing behavior. Use `simplify` to remove complexity from existing code. Use `review` to find defects in a diff. Choose `debug` to investigate a failure or `verify` to check a claim about an existing implementation. [Install the development collection](skills/development/README.md) separately or use the full plugin.
 
 ## Skills
 
@@ -81,6 +81,7 @@ Start with `dev` for a code change. For work with several independent outcomes, 
 | development | [orchestrate](skills/development/orchestrate/SKILL.md) | Splits complex implementations into checkable outcomes and coordinates independent work when useful. |
 | development | [architect](skills/development/architect/SKILL.md) | Compares designs and identifies who owns data and operations. |
 | development | [impact](skills/development/impact/SKILL.md) | Traces a change to affected consumers and identifies focused checks. |
+| development | [refactor](skills/development/refactor/SKILL.md) | Moves responsibilities and migrates callers while preserving observable behavior. |
 | development | [simplify](skills/development/simplify/SKILL.md) | Removes unnecessary state and indirection while preserving behavior. |
 | development | [review](skills/development/review/SKILL.md) | Finds concrete regressions and missed requirements in a code change. |
 | development | [debug](skills/development/debug/SKILL.md) | Reproduces failures and tests competing explanations. |
@@ -220,7 +221,7 @@ Keep credentials out of instruction files. A configured command still requires p
 | docs | Access to the project and any tools needed to verify examples. |
 | prose | No tools required for supplied text. |
 | orchestrate | Works in one session. Parallel delegation needs an authorized agent runtime. |
-| dev, architect, impact, simplify, review, debug, verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |
+| dev, architect, impact, refactor, simplify, review, debug, verify | The target project’s own tools. The bundled evaluation fixtures use Node.js 18+. |
 | writing-skills | Node.js 18+ for repo tooling. |
 | evaluating-skills | Fresh agent sessions for behavioral comparisons. |
 | competing-implementations | Model router (such as Spatz), two implementer workers, one reviewer, `git`, Node.js 18+ for blind packets, and a PR CLI for publishing. |

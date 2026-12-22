@@ -9,14 +9,16 @@ Start at the behavior the user cares about. Find the entry point, follow it to t
 
 ## Choose the work
 
-Follow the user's requested outcome. Read the relevant guide when you need its procedure.
+For a local rename or a small helper extraction with clear ownership, work directly without loading specialists. Run the closest meaningful check before and after. Keep behavior changes separate from cleanup.
+
+For other requests, choose by outcome.
 
 - [Investigation](references/investigate.md) for an explanation, impact assessment, or plan. Stop at the requested answer.
 - [Feature](references/feature.md) for a new capability or an intentional change in behavior.
 - [Bug fix](references/bugfix.md) to restore expected behavior. Use the existing contract to distinguish a defect from a new requirement.
-- [Refactoring](references/refactor.md) to change structure while preserving behavior.
+- For a structural change that moves responsibilities or migrates callers, load `refactor` before editing. If the task calls for deciding where a rule or state belongs, also load `architect` before choosing the boundary. If `refactor` is unavailable, capture normal and edge behavior, move one responsibility at a time and replay the checks.
 
-For a small, unambiguous local edit, change it directly and run the closest meaningful check. Keep behavior changes separate from cleanup.
+For an open-ended rewrite of the whole codebase, use `refactor` to agree on one focused change before editing or delegating.
 
 For multiple independently checkable outcomes or competing owners, use `orchestrate` if available. Reuse an existing breakdown. Keep a single local fix direct.
 
@@ -24,7 +26,7 @@ For multiple independently checkable outcomes or competing owners, use `orchestr
 
 Read the matching installed skill when its condition arises. More than one can apply. If a skill is missing, use the questions below with the project's own tools.
 
-Before editing, trace a real caller.
+Before editing, trace a real caller. Reuse decisions and checks already made by a specialist.
 
 - Use `debug` when the cause is uncertain. Which observation distinguishes competing explanations?
 - Use `architect` when introducing a shared interface or deciding who owns state. What is the smallest design that handles both the normal case and a handoff?

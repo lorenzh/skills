@@ -17,6 +17,7 @@ Each skill also works independently. Choose by the result you need.
 | [orchestrate](orchestrate/SKILL.md) | Break down the import and reporting changes and identify what can proceed independently. |
 | [architect](architect/SKILL.md) | How can we support polling and push updates without duplicating cache logic? |
 | [impact](impact/SKILL.md) | Which callers would break if we changed this return type? |
+| [refactor](refactor/SKILL.md) | Separate pricing rules from invoice rendering without changing totals or output. |
 | [simplify](simplify/SKILL.md) | Can we simplify the queue without changing the order or the empty case? |
 | [review](review/SKILL.md) | Review this patch for regressions before I merge it. |
 | [debug](debug/SKILL.md) | Why do older messages sometimes appear after I switch inboxes? |

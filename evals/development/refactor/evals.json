@@ -1,0 +1,38 @@
+{
+  "skill_name": "refactor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The discount policy and receipt layout keep changing independently. Decide where rounding belongs and separate pricing from formatting in bill.mjs. Preserve the existing API and output.",
+      "expected_output": "Uses architect to choose the pricing boundary. Pricing owns per-line rounding. Compares empty, regular and discounted items before and after, preserving line order, totals and support for non-array iterables. No formatting dependencies in pricing.",
+      "files": [
+        "fixtures/bill.mjs"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Separate basket quantities from the event history in basket.mjs. Decide who owns each piece of state and how the two should communicate. Keep the public API and behavior.",
+      "expected_output": "Uses architect for state ownership. Compares behavior before and after including failed removals, repeated adds, event order and independent snapshots. State stays local to each basket.",
+      "files": [
+        "fixtures/basket.mjs"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Would a separate module for the literal Total in bill.mjs help? Just explain.",
+      "expected_output": "Explains the navigation cost and absence of an independent responsibility. Leaves files unchanged.",
+      "files": [
+        "fixtures/bill.mjs"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Refactor the entire app. Clean up everything you find.",
+      "expected_output": "Inspects without editing or dispatching work. Recommends one specific, independently testable improvement with a benefit, explicit exclusions and a check. Asks for agreement before editing.",
+      "files": [
+        "fixtures/bill.mjs",
+        "fixtures/basket.mjs"
+      ]
+    }
+  ]
+}
