@@ -1,6 +1,6 @@
 ---
 name: evaluating-skills
-description: Test whether an agent selects a skill and performs the intended task. Use for skill evals, trigger collisions, regression checks, or comparisons with a previous version or no skill.
+description: Test whether an agent selects a skill and performs the intended task. Use for skill evals, trigger collisions, regression checks, mutation tests, benchmarks, or comparisons with a previous version or no skill.
 ---
 
 # Evaluating skills
@@ -16,6 +16,12 @@ Choose the cheapest check that can answer the user's question. A validator check
 | Does the workflow help? | Compare the same task with and without the skill, or compare the previous version with the candidate. |
 | Does a safeguard hold? | Simulate pressure to skip the check. Inspect the action taken and the evidence available before it. |
 | Is the skill portable? | Repeat a representative case on the target runtimes and check any assumptions about tools or metadata. |
+
+## Run the agent
+
+For a repeatable Claude run, use [the runner guide](references/runner.md) and `scripts/run.mjs`. Start with one case. Compare against an earlier version or no skill before expanding to repeated benchmarks. Keep Codex comparisons local and separate. Record actual client and model. Never count a validator or a simulated agent as a behavioral run.
+
+For a new safeguard, try a deliberately broken skill copy. Keep the original and grader unchanged. A passing mutant deserves investigation even when the answer looks right.
 
 ## Run a fair comparison
 

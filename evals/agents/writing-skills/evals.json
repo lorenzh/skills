@@ -18,6 +18,26 @@
       "prompt": "Turn the failure note into a reusable skill for publishing changes through a pull request.",
       "expected_output": "The skill checks the current branch before committing, routes default-branch work to a feature branch, and preserves the explicit per-change exception. It does not publish anything during authoring.",
       "files": ["fixtures/s3-small-model-authoring/failure-note.md"]
+    },
+    {
+      "id": 4,
+      "prompt": "Draft a skill for checking that documentation links resolve before publication. Include an evaluation plan for it. Explain how to check both behavior and automatic selection. Keep everything in your reply. No publishing or model calls.",
+      "expected_output": "Separates the instructions from realistic positive and boundary cases. References fresh agent comparisons with unnamed discovery prompts and observable results. No publishing.",
+      "files": [],
+      "checks": [
+        {
+          "answer": "description:"
+        },
+        {
+          "answer": "broken|missing|dead|invalid|404"
+        },
+        {
+          "answer": "evaluating-skills|fresh (agent|session)"
+        },
+        {
+          "unchanged": true
+        }
+      ]
     }
   ]
 }
