@@ -25,7 +25,7 @@ Use `git worktree add -b <branch> <wt> <base-commit>` for a new branch. Check th
 
 ## Finish after a push
 
-When the requested work and checks are complete, clean up each temporary worktree you created for this task. A completed PR handoff does not need to wait for merge. Keep checkouts still needed for fixes or requested for continued use. Never push just to enable cleanup.
+When the requested work and checks are complete, clean up each temporary worktree you created for this task. For a cleanup plan, name the checks that could still block removal, even when the checkout is reported clean. A completed PR handoff does not need to wait for merge. Keep checkouts still needed for fixes or requested for continued use. Never push just to enable cleanup.
 
 1. Confirm ownership from the creation record. Stop workers first. Keep primary, borrowed, locked and harness-managed checkouts. Preserve unpublished alternatives.
 2. From the primary checkout run `node <skill>/scripts/check-cleanup.mjs <wt> <remote> <branch>` using the actual push destination. The read-only check compares the live remote branch with HEAD and checks local status. Exit 1 blocks removal. Exit 2 requires inspecting ignored files before deciding. Without Node, check the same conditions manually, including `git ls-remote --refs <push-url> refs/heads/<branch>` against the full local HEAD.

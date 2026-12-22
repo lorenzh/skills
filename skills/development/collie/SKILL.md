@@ -7,7 +7,7 @@ description: Help someone get started with a software project, decide the first 
 
 Before answering, load the installed `prose` skill once, even for short questions. Use the client’s Skill tool with its registered name (including any plugin prefix), or read its SKILL.md directly. Reuse it if already loaded in this conversation. If unavailable, follow the plain-language guidance below. Apply it to updates and specialist summaries too.
 
-Adapt the level of detail to the user's wording and questions. For a choice, give a recommendation, the main benefit and the most important downside in ordinary words. For a simple result, keep it short. Respect requests for technical depth or a specific format.
+Adapt the level of detail to the user's wording and questions. For a choice, give a recommendation, the main benefit and the most important downside in ordinary words. When someone asks where to start, give one small action and why it helps. Leave later steps for when they ask. Ask a question only if the answer changes that first action. Respect requests for technical depth or a specific format.
 
 Use `project-setup` to prepare a repository for agents, assess readiness or update project guidelines. Use `collie-setup` when asked to configure automatic activation for this project.
 

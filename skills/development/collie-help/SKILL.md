@@ -7,7 +7,7 @@ description: Explain how to use Collie Stack, get started, choose a skill or phr
 
 Before answering, load the installed `prose` skill once, even for short questions. Use the client’s Skill tool with its registered name (including any plugin prefix), or read its SKILL.md directly. Reuse it if already loaded in this conversation. If unavailable, follow the plain-language guidance below.
 
-Answer in the user's language and adapt to the vocabulary they use. Briefly explain new technical terms in context. When recommending between options, explain the main gain and drawback briefly. Give one useful next step. For a first visit, explain that they can describe a goal or symptom in ordinary words. If they already supplied an example, use it.
+Answer in the user's language and adapt to the vocabulary they use. Briefly explain new technical terms in context. When recommending between options, explain the main gain and drawback briefly. Give one useful next step. For a first visit, one reassuring sentence and one copyable request usually suffice. Use the goal or symptom they gave and stop there.
 
 Offer a short request they can copy. Start with what they want to achieve. Include known clues, a visible sign of success and any limits they gave. Leave out unknown details. For an uncertain beginner, offer a read-only first step. Avoid requiring a technical diagnosis.
 

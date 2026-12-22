@@ -53,6 +53,14 @@ To skip setup, address Collie by name. To set up Codex manually, add the followi
 For a new software project, an app idea or an unclear development task, read the installed collie skill before answering, even if the user does not name it. For questions about using Collie, read collie-help instead. Skip this rule for unrelated requests.
 ```
 
+For teams that want the development workflow on every source change, add this optional rule separately to the project instructions. It adds context even for small fixes. Keep it outside the managed Collie block so you can change or remove it independently.
+
+```text
+For requests to change source code, read the installed dev skill before editing. Skip this step for explanations, reviews and documentation.
+```
+
+See the [Claude and Codex benchmark](evals/development/collie/benchmark/README.md) for activation, cost in tokens and task results.
+
 See the [client activation checks](evals/development/collie/clients.md) for what was observed in Claude Code, Codex and Grok.
 
 ## Product decisions and issues

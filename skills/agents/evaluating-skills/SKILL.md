@@ -12,7 +12,7 @@ Choose the cheapest check that can answer the user's question. A validator check
 | Question | Check |
 |---|---|
 | Is the package valid? | Run the available validator, resolve links, and exercise scripts on fixtures. |
-| Will the agent select it? | Try a natural request and a similar request belonging to a neighboring skill. Leave the skill name out and observe which skills load. |
+| Will the agent select it? | Try a natural request and a similar request belonging to a neighboring skill. Install both together, omit their names from the prompts and observe which skills load. |
 | Does the workflow help? | Compare the same task with and without the skill, or compare the previous version with the candidate. |
 | Does a safeguard hold? | Simulate pressure to skip the check. Inspect the action taken and the evidence available before it. |
 | Is the skill portable? | Repeat a representative case on the target runtimes and check any assumptions about tools or metadata. |

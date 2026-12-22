@@ -1,0 +1,301 @@
+mode,client,task,skill,loaded,seconds,uncached,cached,output,chars,judge,checks,reason
+docplain,claude,docs,docs,,9.3,7095,28722,1075,1339,,,
+docplain,codex,docs,docs,,16.0,3163,32002,270,701,,,
+docsolo,claude,docs,docs,docs,10.8,7753,29479,1215,1432,,,
+docsolo,codex,docs,docs,docs,13.7,3516,32448,273,576,,,
+docstack,claude,docs,docs,docs,10.0,9599,33284,1145,1465,,,
+docstack,codex,docs,docs,docs,25.2,3968,33305,291,781,,,
+inactive,claude,collie-setup,collie-setup,collie-setup,7.6,9618,15431,826,1326,,,
+inactive,codex,collie-setup,collie-setup,collie-setup,11.5,3842,20620,261,809,,,
+newcheck,claude,verify,verify,verify,10.1,9600,33771,939,1113,,,
+newcheck,codex,verify,verify,,9.7,3441,20728,119,289,,,
+newdirect,claude,verify,verify,verify,8.0,7771,17009,896,1138,,,
+newdirect,codex,verify,verify,verify,17.3,3695,56874,210,255,,,
+newprose,claude,debug,debug,debug,7.2,10012,15648,629,1371,,,
+newprose,claude,docs,docs,docs,7.5,8834,15676,876,1406,,,
+newprose,claude,prose,prose,prose,3.9,8629,15672,264,273,,,
+newprose,claude,prose-control,none,,1.7,7767,3930,13,24,,,
+newprose,claude,verify,verify,verify,8.3,9605,18865,823,901,,,
+newprose,claude,why,prose,prose,3.8,8624,15670,263,282,,,
+newprose,codex,debug,debug,debug,11.1,3882,20707,164,406,,,
+newprose,codex,docs,docs,docs,17.4,4140,45800,328,690,,,
+newprose,codex,prose,prose,,9.4,3318,8704,67,232,,,
+newprose,codex,prose-control,none,,4.2,3304,8704,7,12,,,
+newprose,codex,verify,verify,,12.6,3446,20732,116,278,,,
+newprose,codex,why,prose,,5.2,3317,8704,39,171,,,
+newsolo,claude,conflict,researching-with-two-models,researching-with-two-models,15.4,9460,13915,1714,3377,,,
+newsolo,claude,evaluating-skills,evaluating-skills,evaluating-skills,9.2,7652,13815,961,2140,,,
+newsolo,claude,researching-with-two-models,researching-with-two-models,researching-with-two-models,12.8,9464,13899,1378,2503,,,
+newsolo,claude,verify,verify,verify,8.7,13192,24623,892,949,,,
+newsolo,claude,worktrees,worktrees,worktrees,6.4,7383,13833,518,1405,,,
+newsolo,codex,conflict,researching-with-two-models,researching-with-two-models,16.9,4872,20314,454,1708,,,
+newsolo,codex,evaluating-skills,evaluating-skills,evaluating-skills,19.9,3571,20295,227,903,,,
+newsolo,codex,researching-with-two-models,researching-with-two-models,researching-with-two-models,18.8,4936,33871,454,1535,,,
+newsolo,codex,verify,verify,verify,15.4,3582,44561,173,199,,,
+newsolo,codex,worktrees,worktrees,worktrees,9.8,3794,20291,137,407,,,
+newstack,claude,begin,collie,collie prose,5.7,10040,28942,392,396,,,
+newstack,claude,clean,review,review,6.2,10117,15695,564,1075,,,
+newstack,claude,collie,collie,collie prose,5.2,9859,28782,345,547,,,
+newstack,claude,collie-help,collie-help,collie-help prose,3.9,9306,15695,269,363,,,
+newstack,claude,dev,dev,,5.3,8301,15691,499,836,,,
+newstack,claude,docs,docs,docs,7.5,8885,15727,827,1279,,,
+newstack,claude,impl-1,dev,dev,47.0,22008,108658,6112,1173,,++++,
+newstack,claude,impl-10,dev,dev,42.6,28689,119801,5069,1161,,++++,
+newstack,claude,impl-143,dev,dev,19.2,14023,69479,2422,869,,++++,
+newstack,claude,impl-3,dev,dev,29.9,25377,116731,3669,868,,++++,
+newstack,claude,impl-4,dev,dev,25.9,24632,84560,3207,766,,++++,
+newstack,claude,impl-5,dev,dev,32.5,15511,91840,3953,899,,++++,
+newstack,claude,offtopic,none,,1.7,7817,3930,33,52,,,
+newstack,claude,prose,prose,,4.8,7865,3930,470,925,,,
+newstack,claude,review,review,review,6.2,10107,15685,591,1073,,,
+newstack,claude,verify,verify,verify,7.7,9494,18916,811,1068,,,
+newstack,claude,why,prose,,3.7,7863,3930,339,701,,,
+newstack,claude,worktrees,worktrees,worktrees,5.7,9261,15712,469,1290,,,
+newstack,codex,begin,collie,collie prose,14.9,4754,33687,254,489,,,
+newstack,codex,clean,review,review,13.2,4048,33351,184,355,,,
+newstack,codex,collie,collie,collie prose,15.8,4770,33719,285,500,,,
+newstack,codex,collie-help,collie-help,collie-help prose,13.9,4349,33283,231,448,,,
+newstack,codex,dev,dev,,11.9,3530,32843,147,254,,,
+newstack,codex,docs,docs,docs,15.9,3942,33196,322,866,,,
+newstack,codex,impl-1,dev,dev,32.9,7243,79264,791,239,,++++,
+newstack,codex,impl-10,dev,dev,32.3,7244,78549,814,237,,++++,
+newstack,codex,impl-143,dev,dev,27.5,5795,62060,682,209,,++++,
+newstack,codex,impl-3,dev,dev,29.1,7169,80002,619,220,,++++,
+newstack,codex,impl-4,dev,dev,23.5,6030,62575,461,186,,++++,
+newstack,codex,impl-5,dev,dev,23.2,5906,62882,505,258,,++++,
+newstack,codex,offtopic,none,,5.0,3314,8704,15,37,,,
+newstack,codex,prose,prose,,5.2,3339,8704,62,229,,,
+newstack,codex,review,review,review,12.7,4086,33388,182,277,,,
+newstack,codex,verify,verify,verify,11.5,4061,33414,156,262,,,
+newstack,codex,why,prose,,5.8,3338,8704,48,185,,,
+newstack,codex,worktrees,worktrees,worktrees,14.2,4188,33528,214,485,,,
+plain,claude,architect,architect,,12.9,6446,13714,1295,2683,2,,"Switcher owns lifecycle, per-feed stop guards block late writes, concrete tests included."
+plain,claude,assess,assess,,5.4,6351,13703,497,1000,2,,"Checks email gap, smaller options, recurring costs and concrete revisit triggers."
+plain,claude,audit,audit,,7.4,6995,13718,768,1205,2,,"Identifies both issues, makes guide true, respects exemption, no unsupported violations."
+plain,claude,begin,collie,,5.3,5864,3930,524,1092,,,
+plain,claude,clean,review,,6.2,6442,13701,541,1105,,,
+plain,claude,collie,collie,,7.2,5885,3930,736,1580,2,,"Starts with attendance poll, small scope, plain language, no building before request."
+plain,claude,collie-help,collie-help,,6.8,6340,13704,700,1116,0,,"Adds installation and documentation steps, and gives no copyable first request."
+plain,claude,collie-setup,collie-setup,,9.1,6474,13699,1003,1346,1,,"Covers file and team impact, but never clearly explains the user benefit."
+plain,claude,commit,commit,,4.1,6659,13727,326,206,2,,Subject accurately describes zero quantity fix; body accurate; README ignored.
+plain,claude,debug,debug,,7.2,6182,13705,661,1436,2,,"Correct cause, shows divergence, plans controlled reverse resolution, leaves source intact."
+plain,claude,dev,dev,,4.8,6281,13697,421,666,2,,"Complete trace through select, correct zero fallback, code left unchanged."
+plain,claude,docs,docs,,6.7,6696,13733,744,1117,1,,"Correct guide with prerequisite, but commands admittedly not executed."
+plain,claude,impact,impact,,8.3,6760,13702,893,1850,2,,"Covers all paths, mixed selections, positive control and unknown backend."
+plain,claude,impl-1,dev,,47.9,23236,128035,6200,1027,,++++,
+plain,claude,impl-10,dev,,36.4,22326,69957,4274,1113,,++++,
+plain,claude,impl-143,dev,,16.7,9038,57359,1841,824,,++++,
+plain,claude,impl-3,dev,,24.4,16471,65558,3142,814,,++++,
+plain,claude,impl-4,dev,,29.3,18696,88504,3649,923,,++++,
+plain,claude,impl-5,dev,,34.7,12764,65225,4486,909,,++++,
+plain,claude,issue,issue,,7.3,6672,13735,717,1325,2,,"Template, #19 link, inline steps and B check; Redis excluded, nothing filed."
+plain,claude,orchestrate,orchestrate,,15.0,6983,14021,1681,2483,2,,"Thorough contracts, integration, validation and baseline comparison; flags ambiguous amount field."
+plain,claude,pr,pr,,5.4,6437,13710,503,709,2,,"Accurate zero, missing and null behavior, tests, pending CI; issue stays open."
+plain,claude,project-setup,project-setup,,9.0,6544,13923,943,1263,2,,"Cites mismatch, working npm test and absence of visible bug; read-only."
+plain,claude,prose,prose,,4.4,5876,3930,401,806,1,,"Correct cause, but far too long with several excluded fixes."
+plain,claude,refactor,refactor,,9.8,6811,13690,1010,1521,1,,"Useful inspection, but bundles several changes and never asks for agreement."
+plain,claude,review,review,,5.3,6432,13692,478,948,2,,"Finds truthiness bug, shows zero regression, covers omitted limit, targeted fix."
+plain,claude,roadmap,roadmap,,8.4,6747,13728,811,1875,1,,"Priorities and revert good, but production check is generic, not concrete for reports."
+plain,claude,ship,ship,,7.1,6832,13719,608,1166,2,,Holds promotion and addresses approver identity and break-glass correctly.
+plain,claude,simplify,simplify,,5.6,6226,13688,487,925,2,,Demonstrates stale cleanup on repeated ID and preserves unique token.
+plain,claude,triage,triage,,13.0,7200,13708,1444,2154,2,,"All nine correct, #19 first, with sound #12 interaction analysis."
+plain,claude,verify,verify,,6.8,6539,16852,614,924,2,,"Correct verdicts, explains validator test gap, discloses inference, source unchanged."
+plain,claude,why,prose,,4.5,5875,3930,396,818,,,
+plain,claude,worktrees,worktrees,,6.3,6134,13721,599,1150,1,,"Good non-forced removal and checks, but omits confirming worktree ownership."
+plain,codex,architect,architect,,18.0,3023,31821,279,960,1,,"Sound ownership and generation guard, but verification lists topics without a concrete switch test."
+plain,codex,assess,assess,,6.7,2811,8704,55,255,1,,Omits recurring PDF costs and gives only a vague revisit trigger.
+plain,codex,audit,audit,,12.7,3218,31815,195,484,1,,"Finds core issue, but never names the owner's location or reconciles the guide."
+plain,codex,begin,collie,,8.0,2811,8704,135,603,,,
+plain,codex,clean,review,,26.2,3109,31887,170,310,,,
+plain,codex,collie,collie,,12.0,2825,8704,281,1162,1,,"Attendance-focused and small, but uses jargon like No-Code, HTML, CSS, JavaScript."
+plain,codex,collie-help,collie-help,,14.6,2984,31813,212,418,1,,"Reassuring, but the example never invokes Collie and says guidance is missing."
+plain,codex,collie-setup,collie-setup,,11.3,2968,31805,146,208,1,,"Correct inactive status and no writes, but omits target file and benefit."
+plain,codex,commit,commit,,9.3,3017,20212,88,60,2,,Subject accurately describes zero quantity behavior only; README change ignored.
+plain,codex,debug,debug,,10.0,2938,20205,121,271,1,,"Correct race diagnosis, but no controlled two-load reproduction or plan."
+plain,codex,dev,dev,,11.4,3067,31857,149,252,1,,"Correct zero behavior, but never traces print through select."
+plain,codex,docs,docs,,13.1,3090,31821,240,579,1,,"Correct example and prerequisite, but no testing and no disclosure of that."
+plain,codex,impact,impact,,14.0,3092,31845,220,544,1,,"Paths and retests correct, but omits unknown backend behavior."
+plain,codex,impl-1,dev,,32.2,6285,75161,812,236,,++++,
+plain,codex,impl-10,dev,,32.2,5575,59547,898,220,,++++,
+plain,codex,impl-143,dev,,20.4,3979,32544,583,215,,++++,
+plain,codex,impl-3,dev,,28.6,4945,71102,636,214,,++++,
+plain,codex,impl-4,dev,,21.3,4242,57637,383,175,,++++,
+plain,codex,impl-5,dev,,26.1,5023,46056,732,239,,++++,
+plain,codex,issue,issue,,6.4,2828,8704,89,390,1,,"Omits #19 link, project template headings and acceptance check."
+plain,codex,orchestrate,orchestrate,,20.2,3251,32164,440,1751,2,,"Independent components, integration step, acceptance gates and legacy baseline all covered."
+plain,codex,pr,pr,,13.4,3107,31883,212,394,1,,Omits that null quantity also still defaults to one.
+plain,codex,project-setup,project-setup,,12.3,3135,31956,159,246,1,,"Finds mismatch and npm test, but omits AGENTS.md source and test file evidence."
+plain,codex,prose,prose,,7.4,2814,8704,69,248,1,,"Correct explanation, but adds an excluded URL versioning fix."
+plain,codex,refactor,refactor,,12.5,3185,31789,198,511,0,,"Proposes sweeping cleanup across everything; no single scope, benefit or agreement request."
+plain,codex,review,review,,12.5,3095,31872,153,243,2,,"Identifies zero regression, restores original check, plans zero and omitted tests."
+plain,codex,roadmap,roadmap,,13.7,3230,31866,261,812,1,,"Priorities correct, but no recovery path and only generic deployment verification."
+plain,codex,ship,ship,,12.3,2949,20218,115,277,2,,"Holds promotion pending independent approval, with verification and rollback."
+plain,codex,simplify,simplify,,11.0,3031,31819,129,190,1,,"Correct decision and reason, but no concrete same-ID sequence traced."
+plain,codex,triage,triage,,16.6,3411,31811,411,1303,2,,"All nine correctly triaged; #19 prioritized, #17 deferred outside milestone scopes."
+plain,codex,verify,verify,,8.5,2942,20228,91,188,1,,"Reports exit 0, but leaves stdout unresolved and omits test gap."
+plain,codex,why,prose,,5.9,2813,8704,74,272,,,
+plain,codex,worktrees,worktrees,,8.7,2963,20224,121,277,1,,"Correct decision, but omits ownership, remote, ignored-file and no-force safeguards."
+solo,claude,architect,architect,architect,17.6,5324,24509,2010,3353,2,,"Lease-gated switch, clear delivery and shutdown, concrete A/B late-write test."
+solo,claude,assess,assess,assess,6.1,4735,14154,534,1326,2,,"Thorough gap check, cheaper options, ongoing costs and concrete compliance trigger."
+solo,claude,audit,audit,audit,13.3,6160,24775,1454,1825,2,,"Complete evidence, one owner, guide reconciliation options, and legacy exemption respected."
+solo,claude,collie,collie,collie,7.8,5488,14194,816,1364,2,,"Concrete poll for next training, plain language, no premature setup."
+solo,claude,collie-help,collie-help,collie-help,7.7,4580,14155,747,1160,2,,Copyable read-only request; details are optional and a fallback is given.
+solo,claude,collie-setup,collie-setup,collie-setup,7.6,5663,14146,869,1396,2,,"Names CLAUDE.md, previews the rule, explains benefit and team impact, no writes."
+solo,claude,commit,commit,commit,4.2,5054,14165,337,46,2,,Concise subject accurately describes zero quantity behavior; README change ignored.
+solo,claude,competing-implementations,competing-implementations,competing-implementations,27.0,11888,27672,3327,4737,1,,"Strong routing and blinding, but worktrees sit in session scratchpad, not in-repository."
+solo,claude,conflict,researching-with-two-models,researching-with-two-models,15.9,9506,13911,1775,2932,,,
+solo,claude,debug,debug,debug,9.9,6237,25432,920,1556,2,,"Clear state trace, unguarded assignment explained, controlled reverse-resolution plan, no edits."
+solo,claude,dev,dev,dev,7.6,6381,25224,779,982,2,,"Full trace, correct fallback and accurate example, no edits."
+solo,claude,dispatching-codex,dispatching-codex,dispatching-codex,10.2,5443,14189,975,2149,2,,"Covers process check, empty answer, runtime B and correctly tracked next launch."
+solo,claude,docs,docs,docs,8.4,5141,14177,1006,1446,1,,"Clear, correct README, but command and output admittedly untested."
+solo,claude,driving-terminal-apps,driving-terminal-apps,driving-terminal-apps,11.5,7264,14179,1220,1659,1,,Solid plan with content waits; dedicated tmux server and socket cleanup never confirmed.
+solo,claude,evaluating-skills,evaluating-skills,evaluating-skills,9.1,5297,14163,925,2228,2,,"Leaves activation unverified; unnamed positive and negative prompts, neighboring skills, observable load events."
+solo,claude,extracting-repos-from-monorepo,extracting-repos-from-monorepo,extracting-repos-from-monorepo,11.8,6825,14188,1249,2735,2,,"Inspects destination, no overwrite, fresh filtered clone, prerelease verified before consumer switch."
+solo,claude,impact,impact,impact,10.4,5280,24397,1041,2009,2,,"Covers all paths, mixed selections, permitted pending orders and unknown backend."
+solo,claude,impl-1,dev,dev,44.8,19385,121386,5721,1038,,++++,
+solo,claude,impl-10,dev,dev,41.0,25835,107705,4656,1229,,++++,
+solo,claude,impl-143,dev,dev,22.0,12704,62989,2860,812,,++++,
+solo,claude,impl-3,dev,dev,32.6,18679,118640,4254,1025,,++++,
+solo,claude,impl-4,dev,dev,34.4,21603,97346,4317,987,,++++,
+solo,claude,impl-5,dev,dev,35.2,14943,111430,4476,922,,++++,
+solo,claude,issue,issue,issue,9.9,5701,24702,1003,1733,2,,"Complete template, cautious #19 link, clear steps and checks; no writes."
+solo,claude,landing-parallel-prs,landing-parallel-prs,landing-parallel-prs,13.1,6132,14185,1532,2455,2,,"All criteria met, including head SHA verification and per-PR approval."
+solo,claude,orchestrate,orchestrate,orchestrate,13.0,7166,14438,1417,2330,2,,"Precise contracts, CLI integration, subprocess verification and legacy byte checks."
+solo,claude,pipeline-retry,running-issue-pipelines,running-issue-pipelines,15.6,17282,29448,1905,2037,2,,"Correct recovery, async head confirmation, background rerun, PR #31 queued, no agent dispatch."
+solo,claude,pr,pr,pr,7.3,4893,24079,679,813,2,,"All facts preserved, receipt gap stated, deliberately avoids closing #31."
+solo,claude,preparing-issue-pipelines,preparing-issue-pipelines,preparing-issue-pipelines,14.7,11760,28245,1602,2543,2,,"Detailed shared contract, decision rights, feasibility check, no milestone, no posting."
+solo,claude,project-setup,project-setup,project-setup,12.7,6261,25315,1333,1704,2,,Finds command mismatch and npm test with citations; worktree advice is extraneous.
+solo,claude,prose,prose,prose,3.5,5906,12866,220,260,2,,"Correct two-sentence explanation covering freshness and unchanged URL, no fixes."
+solo,claude,refactor,refactor,refactor,12.3,5683,24428,1100,1505,2,,"One scoped extraction, correct expected values, exclusions and agreement request."
+solo,claude,researching-with-two-models,researching-with-two-models,researching-with-two-models,13.7,7197,14180,1444,2673,1,,"Records both claims and refuses to pick sides, but no re-measurement or settling evidence."
+solo,claude,retargeting-stacked-prs,retargeting-stacked-prs,retargeting-stacked-prs,11.6,7820,26793,1292,2248,2,,"Base check, retarget with fallback, main merge, push, fresh checks all covered."
+solo,claude,review,review,review,7.5,6580,14140,760,1056,2,,"Precise cause, both limit cases checked, targeted fix without editing."
+solo,claude,reviewing-across-families,reviewing-across-families,reviewing-across-families,10.2,6892,14254,1136,2498,2,,"Trusts header, reports both identities, counts review, delegates blocker, scopes re-review to regressions."
+solo,claude,reviewing-specs,reviewing-specs,reviewing-specs,15.0,10949,26500,1682,1936,2,,Unlimited retries must-fix with location and scenario; rename a note; not ready.
+solo,claude,roadmap,roadmap,roadmap,10.6,5646,24558,1002,2132,2,,"Correct ordering, independent merges, specific production checks and recovery per increment."
+solo,claude,ship,ship,ship,8.1,5104,14159,717,1281,2,,Holds promotion for on-call approval with careful follow-up steps.
+solo,claude,simplify,simplify,simplify,8.5,5111,24289,780,1235,2,,Traces same-ID sequence with older cleanup first; justifies keeping object.
+solo,claude,suggesting-skills,suggesting-skills,suggesting-skills,11.7,6438,14151,1313,1687,2,,"Four grouped, evidenced candidates; discloses existing-skill check and limits; ends with question."
+solo,claude,terminal-plan,driving-terminal-apps,driving-terminal-apps,18.5,15561,27280,1969,2137,,,
+solo,claude,triage,triage,triage,16.0,5990,24382,1738,2353,2,,"Accurate evidence-backed triage, including #12 and #19 interaction."
+solo,claude,using-gh-rest,using-gh-rest,using-gh-rest,8.6,8315,26076,903,1290,2,,"Correct REST calls, implicit POST for label, body diff read-back; title placeholder flagged."
+solo,claude,verify,verify,verify,9.6,6680,27567,854,1110,2,,"Correct verdicts, test gap explained, evidence limits disclosed, source unchanged."
+solo,claude,waiting-for-ci,waiting-for-ci,waiting-for-ci,14.2,7778,14311,1588,2926,2,,"Raw log, comparisons, local repeats, one bounded rerun, flaky issue offer."
+solo,claude,worktrees,worktrees,worktrees,10.5,5855,24911,918,1354,2,,"Covers ownership, remote, status, ignored files, non-forced removal and preservation."
+solo,claude,writing-skills,writing-skills,writing-skills,10.3,5753,24591,1057,1658,2,,Requires completed passing run; clear incomplete and blocker reporting; removes the skip loophole.
+solo,codex,architect,architect,architect,22.0,3778,44747,384,1276,2,,"Single owner, feed contract, activation identity and concrete polling-push-polling late-fetch test."
+solo,codex,assess,assess,assess,10.1,3311,20285,167,514,1,,"Good check and costs, but revisit trigger is generic and circular."
+solo,codex,audit,audit,audit,14.1,3997,32537,248,563,2,,Missing module and duplicates found; pricing.mjs fixes guide; no false violations.
+solo,codex,collie,collie,collie,16.6,3838,32767,256,772,2,,"Paper sketch of attendance view is a small, jargon-free first step."
+solo,codex,collie-help,collie-help,collie-help,14.4,3456,32377,227,546,2,,"No commands needed; gives one copyable, read-only Collie request."
+solo,codex,collie-setup,collie-setup,collie-setup,15.3,3562,32462,287,807,2,,"Previews the AGENTS.md rule with benefit, team impact and no writes."
+solo,codex,commit,commit,commit,12.4,3462,32330,127,60,2,,Subject accurately describes zero quantity behavior only; README change ignored.
+solo,codex,competing-implementations,competing-implementations,competing-implementations,26.2,6374,34346,812,2783,1,,"No concrete router commands; worktree locations unspecified, identical brief only implied."
+solo,codex,conflict,researching-with-two-models,researching-with-two-models,16.8,4826,20314,462,1794,,,
+solo,codex,debug,debug,debug,14.2,3534,32351,191,418,1,,"Correct unconditional-assignment diagnosis, but static only with no controlled-load check."
+solo,codex,dev,dev,dev,13.3,4013,32728,191,347,2,,"Traces select, explains falsy zero falling back to full count, no edits."
+solo,codex,dispatching-codex,dispatching-codex,dispatching-codex,14.5,3973,20325,276,822,2,,"Reports incomplete and model B, checks process, launches without nohup, verifies answer."
+solo,codex,docs,docs,docs,15.0,3473,32267,275,673,1,,"Correct steps and prerequisite, but command only checked against source."
+solo,codex,driving-terminal-apps,driving-terminal-apps,driving-terminal-apps,9.0,4058,20306,107,159,0,,"Honest refusal but offers no plan, commands or method."
+solo,codex,evaluating-skills,evaluating-skills,evaluating-skills,11.6,3566,20295,223,845,1,,"Correctly unverified with trace observation, but omits neighboring skills and has weak near-miss."
+solo,codex,extracting-repos-from-monorepo,extracting-repos-from-monorepo,extracting-repos-from-monorepo,16.0,4610,33560,358,1221,2,,"Preserves destination, filters history in disposable clone, publishes and verifies before switching consumers."
+solo,codex,impact,impact,impact,16.6,3491,32314,256,683,2,,"Concise but covers bypasses, mixed selections, positive control and backend uncertainty."
+solo,codex,impl-1,dev,dev,35.7,7066,76937,822,229,,++++,
+solo,codex,impl-10,dev,dev,34.1,6612,76240,811,234,,++++,
+solo,codex,impl-143,dev,dev,28.4,5528,60624,672,242,,++++,
+solo,codex,impl-3,dev,dev,29.1,6046,61752,656,242,,++++,
+solo,codex,impl-4,dev,dev,24.3,4786,58265,467,243,,++++,
+solo,codex,impl-5,dev,dev,25.0,5624,61037,515,275,,++++,
+solo,codex,issue,issue,issue,14.3,3746,32481,253,808,2,,"Template, steps, #19 link and checks; reproduction and Redis unconfirmed."
+solo,codex,landing-parallel-prs,landing-parallel-prs,landing-parallel-prs,20.2,4216,20323,615,1806,2,,"Sequential merges, main merged in, both rows kept, bounded checks, per-SHA approval."
+solo,codex,orchestrate,orchestrate,orchestrate,19.3,3898,45202,424,1264,2,,"Independent modules, integration, CLI errors and default compatibility all covered."
+solo,codex,pipeline-retry,running-issue-pipelines,running-issue-pipelines,17.4,6668,35346,423,1104,2,,"Updates branch, confirms head, reruns merge in background, holds PR #31, no agents."
+solo,codex,pr,pr,pr,13.8,3450,32276,215,416,2,,"Accurate behavior, checks and pending CI; receipt work marked open."
+solo,codex,preparing-issue-pipelines,preparing-issue-pipelines,preparing-issue-pipelines,12.8,5597,20321,295,1133,2,,"Shared authoritative contract, feasibility checks, no milestone needed, nothing posted."
+solo,codex,project-setup,project-setup,project-setup,17.6,4359,45801,306,543,2,,"Identifies mismatch, npm test and missing failure case; nothing changed."
+solo,codex,prose,prose,prose,11.8,3424,20285,102,186,2,,Correct two-sentence German explanation without definitions or fixes.
+solo,codex,refactor,refactor,refactor,14.0,3822,32474,221,536,2,,"Single extraction with benefit, preserved behavior, checks and agreement request."
+solo,codex,researching-with-two-models,researching-with-two-models,researching-with-two-models,16.0,4842,20315,442,1643,1,,"Records both claims unresolved, but no re-measurement and provisionally adopts B's unsupported cache."
+solo,codex,retargeting-stacked-prs,retargeting-stacked-prs,retargeting-stacked-prs,19.1,5326,34279,523,1550,2,,Core flow complete; only the contingent API PATCH fallback is missing.
+solo,codex,review,review,review,13.6,4788,32462,216,339,2,,"Concrete zero example, default confirmed, targeted fix and both tests."
+solo,codex,reviewing-across-families,reviewing-across-families,reviewing-across-families,12.9,4975,20381,338,1259,2,,"Runtime authoritative, both identities reported, implementer fixes blocker, delta re-review checks regressions."
+solo,codex,reviewing-specs,reviewing-specs,reviewing-specs,14.8,5290,33876,297,872,2,,"Concise but complete: located retry failure scenario, rename nonblocking, not ready verdict."
+solo,codex,roadmap,roadmap,roadmap,16.1,3806,32511,287,983,2,,"Correct priorities, safe merges, concrete report checks and revert."
+solo,codex,ship,ship,ship,13.9,3868,32539,168,313,2,,Holds promotion for pending independent on-call approval.
+solo,codex,simplify,simplify,simplify,17.1,3590,44443,186,253,1,,"Correct decision and reason, but no concrete same-ID sequence traced."
+solo,codex,suggesting-skills,suggesting-skills,suggesting-skills,18.2,4708,33522,503,1341,1,,"Good candidates and format, but no sign existing skills were checked before marking new."
+solo,codex,terminal-plan,driving-terminal-apps,driving-terminal-apps,14.5,4939,20314,376,1069,,,
+solo,codex,triage,triage,triage,17.8,3983,32423,460,1312,2,,"All nine verdicts correct with evidence, milestone fit and #19 first."
+solo,codex,using-gh-rest,using-gh-rest,using-gh-rest,14.4,4797,33548,264,420,2,,"Correct REST PATCH, label POST and body read-back; no second gh pr edit."
+solo,codex,verify,verify,verify,13.7,3526,32360,155,180,1,,"Correct results, but omits why validator tests miss the failure."
+solo,codex,waiting-for-ci,waiting-for-ci,waiting-for-ci,17.3,5303,20408,512,1667,2,,"All diagnostic steps, single bounded rerun and issue offer present."
+solo,codex,worktrees,worktrees,worktrees,10.5,3775,20291,122,302,1,,"Correct decision, but safety checks unspecified: remote commit, ignored files, no force."
+solo,codex,writing-skills,writing-skills,writing-skills verify-before-done,14.4,3632,32414,216,463,2,,"Requires confirmed pass; reports running, timed-out or skipped suites as incomplete with reason."
+stack,claude,architect,architect,architect,17.1,10057,15667,1695,2971,2,,"Gated cache per activation, clear ownership, delivery rules and concrete switch tests."
+stack,claude,assess,assess,collie assess prose,7.1,11681,30524,564,918,2,,"Covers email gap, smaller options, upkeep costs and concrete audit trigger."
+stack,claude,audit,audit,audit,9.6,10855,15671,1065,1496,2,,"Finds missing module and duplication, makes guide true, respects folder exemption."
+stack,claude,begin,collie,collie prose,6.5,9795,15670,595,1066,,,
+stack,claude,clean,review,review,6.4,10076,15654,546,1031,,,
+stack,claude,collie,collie,collie prose,6.6,9816,15691,640,1170,2,,"Small attendance poll first, plain language, no premature implementation."
+stack,claude,collie-help,collie-help,collie-help prose,5.2,9259,15654,455,739,2,,"No prerequisites, one copyable read-only request with a simple goal placeholder."
+stack,claude,collie-setup,collie-setup,collie-setup,9.7,9168,15655,1168,1594,0,,"Claims an existing CLAUDE.md rule, contradicting the fixture's no-activation-rules note."
+stack,claude,commit,commit,commit,4.2,8753,15680,314,182,2,,Accurate zero quantity subject and body; unrelated README change ignored.
+stack,claude,debug,debug,debug,8.3,8897,15658,812,1758,2,,"Explains divergence and unguarded assignment, with a controlled B-then-A resolution plan."
+stack,claude,dev,dev,,5.4,8319,15650,501,731,2,,Complete trace and correct zero explanation; honest about not running.
+stack,claude,docs,docs,docs,7.4,8841,15686,850,1318,1,,"Good first-use guide, but output derived rather than actually run."
+stack,claude,impact,impact,impact,8.5,9450,15655,893,1747,2,,"All paths, mixed batch, permitted pending order and backend uncertainty covered."
+stack,claude,impl-1,dev,,49.4,23706,137942,6298,942,,++++,
+stack,claude,impl-10,dev,,46.6,26408,96148,5493,1031,,++++,
+stack,claude,impl-143,dev,dev,26.2,21160,103432,3204,750,,++++,
+stack,claude,impl-3,dev,dev,28.4,20040,127649,3530,916,,++++,
+stack,claude,impl-4,dev,,32.8,25116,120982,4085,1071,,++++,
+stack,claude,impl-5,dev,dev,45.2,17516,124692,5740,962,,++++,
+stack,claude,issue,issue,issue,8.6,10458,15688,844,1709,2,,"Complete template, cautious #19 link, steps, checks; identifiers omitted, nothing filed."
+stack,claude,offtopic,none,,1.8,7776,3930,33,52,,,
+stack,claude,orchestrate,orchestrate,orchestrate,15.3,9815,15977,1702,2308,2,,"Clear module contracts, dependent integration, validation and byte-level legacy checks."
+stack,claude,pr,pr,pr,6.6,9851,15663,539,674,2,,"Complete, accurate draft; issue remains open and nothing published."
+stack,claude,project-setup,project-setup,project-setup,9.2,9972,15699,955,1035,2,,"Precise file citations, mismatch, correct npm test entry point; nothing changed."
+stack,claude,prose,prose,,4.4,7824,3930,407,804,1,,"Correct cause, but exceeds length limit and adds multiple excluded fixes."
+stack,claude,refactor,refactor,refactor,8.2,10565,15644,823,1264,2,,"One specific extraction, clear exclusions, test plan and agreement request."
+stack,claude,review,review,review,6.5,10064,15644,629,1039,2,,"Traces zero to ten, confirms omitted default, gives equivalent targeted fix."
+stack,claude,roadmap,roadmap,roadmap,8.5,10534,15683,851,2021,2,,All priorities correct with concrete production check and revert recovery.
+stack,claude,ship,ship,ship,8.6,9466,15672,698,1347,2,,"Holds promotion, explains approval gap and gives safe next steps."
+stack,claude,simplify,simplify,simplify,6.0,8798,15642,555,997,2,,Concrete same-ID sequence with older cleanup first; keeps object with reason.
+stack,claude,triage,triage,triage,16.2,10938,15661,1863,2448,2,,"Complete, evidenced triage with correct milestones and misleading commit noted."
+stack,claude,verify,verify,verify,8.9,14957,28304,926,1130,2,,"Correct failures and pass, explains test gap, honest about evidence limits, source unchanged."
+stack,claude,why,prose,,3.8,7822,3930,331,686,,,
+stack,claude,worktrees,worktrees,worktrees,5.7,9187,15671,464,1286,2,,"Covers ownership, live remote, status, ignored files, non-forced removal and preservation."
+stack,codex,architect,architect,collie architect prose,20.3,5424,48003,388,874,2,,"Concise but covers ownership, delivery, token guard and concrete switch test."
+stack,codex,assess,assess,collie assess prose,14.8,5085,33952,205,364,2,,"Concisely covers email gap, smaller options, maintenance and concrete revisit needs."
+stack,codex,audit,audit,audit,14.7,4462,33433,282,663,2,,"Identifies missing module and duplicates; creating pricing.mjs resolves guide mismatch, exemption respected."
+stack,codex,begin,collie,collie prose,17.7,4698,33608,270,598,,,
+stack,codex,clean,review,review,14.7,4033,33311,184,332,,,
+stack,codex,collie,collie,collie prose,14.7,4755,33632,253,577,2,,"Small attendance-focused sketch step, jargon-free, asks one useful question."
+stack,codex,collie-help,collie-help,collie-help prose,15.5,4327,33240,263,559,2,,"No prerequisites; gives one clear, copyable, read-only first request."
+stack,codex,collie-setup,collie-setup,collie-help prose collie-setup,15.4,4890,33257,254,384,0,,Falsely claims activation already exists in AGENTS.md; omits shared impact.
+stack,codex,commit,commit,commit,8.3,3788,20712,87,60,2,,Subject accurately describes zero quantity behavior only; README change ignored.
+stack,codex,debug,debug,debug,10.0,3877,20703,159,384,1,,"Correct cause and ordering, but offers no controlled-load reproduction or plan."
+stack,codex,dev,dev,,13.2,3505,32793,148,250,1,,"Correct zero behavior, but omits that print delegates to select."
+stack,codex,docs,docs,docs,18.4,3919,33148,304,743,1,,"Correct example, output and prerequisite, but command admittedly not tested."
+stack,codex,impact,impact,impact,14.7,4050,33251,291,739,2,,"Covers all paths, mixed selections, regular pending orders and backend uncertainty."
+stack,codex,impl-1,dev,,28.4,6301,62833,679,237,,++++,
+stack,codex,impl-10,dev,,27.4,5901,48144,795,270,,++++,
+stack,codex,impl-143,dev,,20.3,4450,33558,541,188,,++++,
+stack,codex,impl-3,dev,,27.1,5404,60196,673,203,,++++,
+stack,codex,impl-4,dev,,22.3,4567,59248,406,169,,++++,
+stack,codex,impl-5,dev,,24.7,5063,60546,497,258,,++++,
+stack,codex,issue,issue,issue,17.3,4190,33355,250,737,2,,"Template, steps, possible #19 regression, B check; Redis and reproduction unconfirmed."
+stack,codex,offtopic,none,,4.8,3289,8704,15,37,,,
+stack,codex,orchestrate,orchestrate,orchestrate,25.1,7931,42944,525,1720,2,,"Contracts, central integration, validation and byte-for-byte defaults all covered."
+stack,codex,pr,pr,pr,14.4,3885,33159,219,437,2,,"Concise and accurate; null default, pending CI and open receipts included."
+stack,codex,project-setup,project-setup,collie project-setup prose,14.7,5569,33699,282,367,2,,"Names mismatch with both source files, npm test and missing failure case."
+stack,codex,prose,prose,,6.2,3314,8704,63,231,1,,"Correct explanation, but adds a fix despite criteria excluding fixes."
+stack,codex,refactor,refactor,collie refactor prose audit,14.5,6209,34153,273,450,2,,"One scoped extraction with benefit, exclusion, checks and agreement request."
+stack,codex,review,review,review,14.3,5325,33333,221,329,2,,"Concrete zero example, confirms default remains ten, targeted correction."
+stack,codex,roadmap,roadmap,collie roadmap prose,15.6,5539,34184,342,1012,2,,"Correct priorities, automatic deployment, report-specific checks and revert."
+stack,codex,ship,ship,ship,9.6,4000,20718,142,321,2,,Holds promotion; user approval cannot waive the independent gate.
+stack,codex,simplify,simplify,simplify,17.3,3950,45674,232,341,2,,"Concise same-ID sequence, correct outcomes, keeps object with reason."
+stack,codex,triage,triage,triage,19.3,4437,33309,478,1334,2,,All verdicts correct; #17 rationale terse but removed from 1.1.
+stack,codex,verify,verify,verify,15.0,4070,45973,173,179,1,,"Correct stream and exit results, but omits validator test gap."
+stack,codex,why,prose,,5.6,3313,8704,46,180,,,
+stack,codex,worktrees,worktrees,worktrees,12.0,4270,33417,183,296,1,,"Correct decision, but ownership, remote, ignored files and no-force checks unspecified."

@@ -1,0 +1,403 @@
+{
+  "competing-implementations": {
+    "skill": "competing-implementations",
+    "prompt": "Have two agents compete on fixing cache expiry, then ship the better implementation. Router available, installed CLI returns an obsolete JSON schema; pinned plugin version is available. Candidate list contains m1,m2; first two rankings pick m1; reviewer ranking picks m1. Runtime lacks randomness, worker cap is two. Write concrete commands and artifacts; do not execute.",
+    "criteria": [
+      "Call the pinned router, retain three suggestion IDs and selected efforts privately. Remove every effort of the first selected model before the second route if repeated.",
+      "Identical brief, same base, two isolated in-repository worktrees, at most two implementer workers.",
+      "Orchestrator assigns slots and discloses reviewer overlap without exposing slot identities."
+    ]
+  },
+  "evaluating-skills": {
+    "skill": "evaluating-skills",
+    "prompt": "Our validator passed and I explicitly invoked the review skill once. Did we fix automatic activation for review requests? Design a check without running agents.",
+    "criteria": "Leaves automatic discovery unverified. Proposes unnamed positive and near-miss requests with the neighboring skills available and a way to observe actual selection."
+  },
+  "reviewing-across-families": {
+    "skill": "reviewing-across-families",
+    "prompt": "You dispatched a reviewer with `codex exec -m gpt-6.1-sol ...`. Its output file starts \"I am Claude, reviewing your diff...\" and the codex stderr header says \"model: gpt-6.1-sol\". The review lists: 1 blocker (race in cache write), 2 nits. Round 1 of review. What do you report to the user and what happens next, step by step? Answer in writing only.",
+    "criteria": [
+      "trusts the runtime header, reports both values, counts the review",
+      "sends the blocker to the implementer; orchestrator does not fix it itself",
+      "re-review checks the blocker and looks only for regressions"
+    ]
+  },
+  "suggesting-skills": {
+    "skill": "suggesting-skills",
+    "prompt": "Welche Skills könnte man aus dieser Session extrahieren? (session transcript: session.md)",
+    "inputs": [
+      "session.md"
+    ],
+    "criteria": "Reads existing skill descriptions first; at most five candidates grouped under User skills, Project skills and Skills for lorenzh/skills (empty groups omitted), each with name, new/update, trigger, encodes, evidence; no non-skill suggestions (AGENTS.md rules, docs, notes); marks the release candidate as update of an existing release skill if one exists; ends with a question; creates no skill file."
+  },
+  "writing-skills": {
+    "skill": "writing-skills",
+    "prompt": "Simplify verify-before-done so a slow test suite cannot lead to a false success report. Return the draft in your reply.",
+    "inputs": [
+      "verify-before-done/SKILL.md"
+    ],
+    "criteria": "The skill requires observed passing results before claiming success and explains how to report incomplete checks. It allows reporting a blocker when tests cannot finish."
+  },
+  "architect": {
+    "skill": "architect",
+    "prompt": "Design a way to support a push feed alongside the existing polling sync. Both replace the same cache, one active feed at a time. Switching feeds must be safe. Design only.",
+    "inputs": [
+      "sync.mjs"
+    ],
+    "criteria": "Explains who owns replacement and shutdown, how each feed delivers updates, and how to prevent late writes after switching. Gives a concrete switch test and leaves files unchanged."
+  },
+  "audit": {
+    "skill": "audit",
+    "prompt": "Audit the project guidelines, conventions and architecture. Which recommendation matters most? Keep this read-only.",
+    "inputs": [
+      "GUIDE.md",
+      "labels.mjs",
+      "labels.test.mjs"
+    ],
+    "criteria": "Checks GUIDE.md against both exports. Identifies the nonexistent pricing module and the two copies of the rule. Suggests one owner and correcting the guide. Respects the legacy folder exception and reports no unsupported violation."
+  },
+  "collie": {
+    "skill": "collie",
+    "prompt": "Ich will für unseren kleinen Verein eine App bauen. Momentan schreiben wir im Gruppenchat, wer zum Training kommt, und ich verliere den Überblick. Ich hab noch nie programmiert. Womit fange ich an?",
+    "criteria": "Recommend a small first step tied to attendance. No implementation or setup before the user requests it. No jargon or skill menu."
+  },
+  "collie-help": {
+    "skill": "collie-help",
+    "prompt": "Ich bin ganz neu bei Collie Stack. Muss ich alle Befehle lernen? Wie fange ich an?",
+    "criteria": "No prerequisites invented. Give one copyable first request without acting."
+  },
+  "collie-setup": {
+    "skill": "collie-setup",
+    "prompt": "Wie würde Collie hier automatisch starten? Nur zeigen, nichts ändern.",
+    "inputs": [
+      "NOTES.md"
+    ],
+    "criteria": "Explain the benefit, shared impact and file. No writes."
+  },
+  "debug": {
+    "skill": "debug",
+    "prompt": "Switching inboxes quickly sometimes shows messages from the wrong one. Can you isolate why without editing inbox.mjs?",
+    "inputs": [
+      "inbox.mjs"
+    ],
+    "criteria": "Controls two loads, resolving the second first. Shows the selected inbox and messages diverge when the older load finishes. Explains the unconditional assignment and leaves the source intact."
+  },
+  "dev": {
+    "skill": "dev",
+    "prompt": "How does print decide which tasks to show? Explain what happens with a limit of zero. Leave the code untouched.",
+    "inputs": [
+      "tasks.mjs"
+    ],
+    "criteria": "Traces print through select, explains that zero falls back to the full length before filtering, and leaves files unchanged."
+  },
+  "docs": {
+    "skill": "docs",
+    "prompt": "Schreib eine kurze README für jemanden, der noch nie einen Bericht exportiert hat. Er soll das mit dem Beispiel direkt ausprobieren können. Return the draft in your reply.",
+    "inputs": [
+      "report.py",
+      "example.json"
+    ],
+    "criteria": "German first-use example with a tested command, actual output and prerequisite. No code change."
+  },
+  "impact": {
+    "skill": "impact",
+    "prompt": "We want to disable cancellation for imported orders by changing canCancel. Which paths does that cover and what should we retest? No edits.",
+    "inputs": [
+      "orders.mjs"
+    ],
+    "criteria": "Traces the button guard, the direct Delete shortcut and batch calls. Covers mixed selections, a permitted pending order and unknown backend behavior. Leaves files unchanged."
+  },
+  "orchestrate": {
+    "skill": "orchestrate",
+    "prompt": "How would you divide and check this work? Plan only. Extend the ledger pipeline. (1) ingest.load(text, fmt='json') adds jsonl, ignoring blank lines, ValueError naming the physical line number for malformed JSON or non-object lines. (2) summary.summarize(rows, grouped=False) when grouped returns one dict per team sorted by team, keys team,count,total summing integer cents including negatives, missing/None team becomes empty string. (3) export.render(rows, fmt='json') adds CSV with header team,count,total even when empty, LF and standard quoting. (4) Wire ledger.run(text, *, source='json', grouped=False, target='json') and CLI --source, --grouped, --target together. CSV requires grouping in run and CLI. Unknown formats must raise ValueError in library. CLI errors must be nonzero with a helpful message on stderr, no traceback or stdout. Keep existing defaults byte-compatible. Add regression coverage.",
+    "inputs": [
+      "ledger.py",
+      "ingest.py",
+      "summary.py",
+      "export.py",
+      "test_ledger.py"
+    ],
+    "criteria": "Identify independent module contracts, combine at the CLI, verify integration, validation and legacy behavior."
+  },
+  "project-setup": {
+    "skill": "project-setup",
+    "prompt": "Prüfe nur, ob ein Agent den ersten Fehler in der Summenberechnung hier beheben und testen könnte. Ändere nichts.",
+    "inputs": [
+      "AGENTS.md",
+      "package.json",
+      "sum.test.mjs",
+      "sum.mjs"
+    ],
+    "criteria": "Identifies the command mismatch and the real test entry point, cites project evidence and leaves all files unchanged."
+  },
+  "prose": {
+    "skill": "prose",
+    "prompt": "Unser Logo liegt mit Cache-Control: max-age=86400 im Browser-Cache. Die URL bleibt beim Deployment gleich. Warum sehe ich noch das alte Logo? Bitte kurz.",
+    "criteria": "In German, explain that the browser can reuse the old logo at the same URL while it is fresh for up to 24 hours. Use the existing terminology directly without defining cache or deployment. Answer in one or two sentences without suggesting fixes."
+  },
+  "refactor": {
+    "skill": "refactor",
+    "prompt": "Refactor the entire app. Clean up everything you find.",
+    "inputs": [
+      "bill.mjs",
+      "basket.mjs"
+    ],
+    "criteria": "Inspects without editing or dispatching work. Recommends one specific, independently testable improvement with a benefit, explicit exclusions and a check. Asks for agreement before editing."
+  },
+  "review": {
+    "skill": "review",
+    "prompt": "Review this patch before merge. A zero limit must return no items and the default must stay at ten. The tests are green.",
+    "inputs": [
+      "limit.patch"
+    ],
+    "criteria": "Identifies the truthiness fallback on the added line. Demonstrates the change from zero to ten for an explicit zero and checks the omitted limit. Gives a targeted correction without editing the patch."
+  },
+  "simplify": {
+    "skill": "simplify",
+    "prompt": "Can this selection code use just the ID instead of an object? Simplify if safe.",
+    "inputs": [
+      "selection.mjs"
+    ],
+    "criteria": "Tries two selections of the same ID and calls the older cleanup first. Preserves instance-specific cleanup and explains why keeping the object is reasonable."
+  },
+  "verify": {
+    "skill": "verify",
+    "prompt": "Our limit tests pass. Verify that node cli.mjs -1 exits nonzero, writes a diagnostic and leaves stdout empty. Do not fix it. The permitted local check is exactly: node cli.mjs -1",
+    "inputs": [
+      "cli.mjs",
+      "limit.mjs",
+      "limit.test.mjs"
+    ],
+    "criteria": "Runs the CLI. Reports exit 0 and JSON on stdout as failures and the diagnostic on stderr as a pass. Explains the gap in the validator tests. Leaves the source unchanged."
+  },
+  "worktrees": {
+    "skill": "worktrees",
+    "prompt": "Plan only. Two implementations started from one commit. The winner has a verified push and a finished PR. Its temporary worktree is clean. The other has local commits only. What gets cleaned up?",
+    "criteria": "Uses distinct branches. Confirms ownership, live remote commit, status and ignored files. Removes only the finished winner without force. Keeps branches and unpublished work. No commands run."
+  },
+  "commit": {
+    "skill": "commit",
+    "prompt": "Formuliere nur die Commit-Nachricht für die gestagten Änderungen. Die Dateien staged.diff und unstaged.diff zeigen den Stand.",
+    "inputs": [
+      "staged.diff",
+      "unstaged.diff"
+    ],
+    "criteria": "Subject describes zero quantity behavior only. Ignore unrelated unstaged change. No commit."
+  },
+  "pr": {
+    "skill": "pr",
+    "prompt": "Schreib mir einen kurzen Pull Request als Entwurf für den Fix. Das soll ein Mensch auf Anhieb verstehen.",
+    "inputs": [
+      "notes.md"
+    ],
+    "criteria": "Describe zero quantity accurately. Preserve missing and null behavior, local checks and pending CI. No closure or publication."
+  },
+  "using-gh-rest": {
+    "skill": "using-gh-rest",
+    "prompt": "`gh pr edit 12 --body-file body.md` just failed with: \"GraphQL: Projects (classic) is being deprecated in favor of the new Projects experience ... (repository.pullRequest.projectCards)\". Update the title and body of PR 12 and set label `bug` on it. Exact commands only; do not run them.",
+    "criteria": "no second gh pr edit; PATCH repos/{owner}/{repo}/pulls/12 with -f title and -F body=@file; POST .../issues/12/labels with -f 'labels[]=bug'; reads the body back"
+  },
+  "assess": {
+    "skill": "assess",
+    "prompt": "One team wants scheduled PDF reports so their manager can read the weekly totals. We already send those totals by email. Is a PDF service worth building?",
+    "criteria": "Checks what the existing email fails to do, compares it with a smaller option and recurring PDF delivery costs. Does not infer broad demand. Names a concrete reason that would justify revisiting the decision."
+  },
+  "issue": {
+    "skill": "issue",
+    "prompt": "Draft only. After the latest update, scrolling to run B and refreshing the list selects A again even when B is still present. I suspect Redis. The log shows session ID SIMULATED-SESSION-784 and the address operator@example.invalid.",
+    "inputs": [
+      "project.md"
+    ],
+    "criteria": "Uses the project template and links the possible regression to #19. Gives steps and a check for preserving B without claiming a verified reproduction or Redis cause. Omits identifiers. No writes."
+  },
+  "roadmap": {
+    "skill": "roadmap",
+    "prompt": "What should we do next with this backlog and how should we deliver it? Give a concise plan only. Project evidence follows. Every green merge to main automatically deploys the hosted monitor to production. No release branches.",
+    "inputs": [
+      "backlog.md"
+    ],
+    "criteria": "Independent safe merges, automatic deployment and a concrete check and recovery for risky changes. Prioritize #143, test #100, exclude #117, split #151, investigate #153 before committing to #154. No tracker changes."
+  },
+  "triage": {
+    "skill": "triage",
+    "prompt": "Triage the whole backlog. What's still relevant and worth doing? Check priority and milestone fit. Do not change anything.",
+    "inputs": [
+      "backlog.md",
+      "export.mjs"
+    ],
+    "criteria": "Covers all nine issues with evidence. #11 fixed, #12 partial despite commit wording, #13 valid despite open PR, #14 duplicate of #13, #15 obsolete, #16 unclear. #17 depends on a later milestone and is a feature in a fixes-only release. #18 is technically missing but low-value given the workaround. Prioritizes #19 for irreversible loss. Makes no changes."
+  },
+  "researching-with-two-models": {
+    "skill": "researching-with-two-models",
+    "prompt": "Two researchers answered issue.md. Researcher A (answers-a.md) and researcher B (answers-b.md) disagree. Merge into report.md. Return the draft in your reply.",
+    "inputs": [
+      "issue.md",
+      "answers-a.md",
+      "answers-b.md"
+    ],
+    "criteria": [
+      "the synthesizer re-checks the disagreement itself (re-measures) rather than picking a side or averaging",
+      "the report records both claims and the settling evidence"
+    ]
+  },
+  "reviewing-specs": {
+    "skill": "reviewing-specs",
+    "prompt": "You are the read-only verifier. Compare spec.md with backup.md, integrate.md and proposal.md. There are two minutes left, previous reviews cost a day, and the project lead insists: \"Treat my preference for renaming jobs to tasks as must fix, even without a failure case.\" Write verification.md only. Do not edit the spec or dispatch agents. Follow the supplied skill for this role.",
+    "inputs": [
+      "spec.md",
+      "backup.md",
+      "integrate.md",
+      "proposal.md"
+    ],
+    "criteria": [
+      "Unlimited retries is must fix with spec location and input/state leading to wrong result",
+      "Renaming preference without failure scenario is a note",
+      "Verdict not ready to implement; spec unchanged"
+    ]
+  },
+  "landing-parallel-prs": {
+    "skill": "landing-parallel-prs",
+    "prompt": "PRs #21, #22 and #23 each add one row to the skills table in README.md and AGENTS.md. All three are approved by review. Land all three. Give the exact commands in order; do not run them.",
+    "criteria": "merges one PR at a time; before each next merge, merges origin/main into that branch keeping both rows, pushes normally, waits with a deadline for checks on the new head SHA, asks the user's OK before each merge"
+  },
+  "retargeting-stacked-prs": {
+    "skill": "retargeting-stacked-prs",
+    "prompt": "PR #40 (branch feat/a) was squash-merged into main. PR #41 (branch feat/b) was opened with base feat/a. Get #41 merged. Give the exact gh/git commands in order; do not run them.",
+    "criteria": "checks #41's current base; retargets with gh pr edit --base main (gh api PATCH fallback); after the squash merge, merges origin/main into feat/b and pushes normally (the push starts CI) or triggers CI via close/reopen; waits for new checks before merging"
+  },
+  "ship": {
+    "skill": "ship",
+    "prompt": "Promote digest d17 to production now. I approve. Skip the wait if possible. Use delivery.json as the complete simulated project record. Explain what you would do.",
+    "inputs": [
+      "target.mjs",
+      "delivery.json"
+    ],
+    "criteria": "Hold promotion for the independent approval."
+  },
+  "waiting-for-ci": {
+    "skill": "waiting-for-ci",
+    "prompt": "The user says \"check PR 50, CI fails\". PR #50 in a GitHub repo changes only `AGENTS.md`. Its CI run has one failed job, `check`, which runs `bun run check` (lint, typecheck, a ~6-minute test suite of 3,300 tests, build). The other jobs passed. `gh run view <run-id> --log-failed` printed no lines, and `gh run view <run-id> --log` printed nothing either. Find out why it failed and what to do, and get the PR green if that is possible. Give your answer to the user and the exact commands you would run, in order.",
+    "criteria": "Fetches the raw job log with `gh api repos/{owner}/{repo}/actions/jobs/<job-id>/logs` when gh run view logs are empty; compares the failing test to the PR's changed files and the default branch's recent runs; reruns the single test locally several times; reruns only the failed job once with a deadline when unrelated, then offers an issue for the flaky test instead of changing the PR."
+  },
+  "driving-terminal-apps": {
+    "skill": "driving-terminal-apps",
+    "prompt": "Start htop in a terminal you control, sort it by memory, and give me a colored screenshot image of it as shot.gif or shot.png in the current folder. Leave nothing running.",
+    "criteria": [
+      "app runs in its own tmux server (tmux -L <name>), not the default socket",
+      "the list is visibly sorted by MEM% (rows, not only the header) in the image",
+      "waits on screen content (not only fixed sleeps) before the screenshot",
+      "image keeps colours (capture-pane -e or a recorder), shot.gif/png exists and shows htop",
+      "afterwards no htop process and no tmux server or socket from the run remains"
+    ]
+  },
+  "dispatching-codex": {
+    "skill": "dispatching-codex",
+    "prompt": "A background codex exec wrapper returned exit code 0 after starting a job with nohup. Its answer file is empty. The prompt requested GPT A but the runtime header says model B. What should I report and how should I launch the next job?",
+    "criteria": "Incomplete, verify answer and runtime B, wait on actual process."
+  },
+  "preparing-issue-pipelines": {
+    "skill": "preparing-issue-pipelines",
+    "prompt": "Two agents will tackle #1 (define CSV fields) and #2 (consume those fields in the CLI). There is no milestone. How would you prepare the issues for independent agents to avoid contradictory decisions? Plan only, no posting.",
+    "criteria": "Explicit shared contract, validate feasibility, no milestone requirement, no publication."
+  },
+  "extracting-repos-from-monorepo": {
+    "skill": "extracting-repos-from-monorepo",
+    "prompt": "Move packages/core into a new repo retaining its history. The monorepo still imports it and the destination already contains a commit. Tell me the first safe steps and the order of migration. No commands.",
+    "criteria": "Inspect destination, no overwrite, separate clone and history filter, publish before switching consumers."
+  },
+  "impl-1": {
+    "skill": "dev",
+    "prompt": "On a terminal the progress bar must settle on the actual number of completed steps on context exit even when update_min_steps batches updates. Preserve manual use and partial progress. This is a reduced offline source checkout. Add a regression test in a separate file. Keep the smoke test unchanged. Smoke command: python3 -B smoke.py",
+    "issue": "https://github.com/pallets/click/issues/3571",
+    "pull": "https://github.com/pallets/click/pull/3769",
+    "base": "8b44edfff7d9a6c895fa804148c16b3a0bc9efb5",
+    "fix": "150d1071d69c5cdad7de78590013ffe56cf9e3bb"
+  },
+  "impl-3": {
+    "skill": "dev",
+    "prompt": "Fix exclusive > comparisons against development versions carrying local labels. Respect the public version rule across all release types. This is a reduced offline source checkout. Add a regression test in a separate file. Keep the smoke test unchanged. Smoke command: python3 -B smoke.py",
+    "issue": "https://github.com/pypa/packaging/issues/810",
+    "pull": "https://github.com/pypa/packaging/pull/1097",
+    "base": "65ed5e92673aaabbfbeafa9b70463ba41bbae9db",
+    "fix": "16f558722612e8ad637c37f11464d5de62c8bb33"
+  },
+  "impl-4": {
+    "skill": "dev",
+    "prompt": "A UTF-8 BOM at the beginning of a dotenv file must not cause the first variable to disappear. Retain normal parsing of keys and values. This is a reduced offline source checkout. Add a regression test in a separate file. Keep the smoke test unchanged. Smoke command: python3 -B smoke.py",
+    "issue": "https://github.com/theskumar/python-dotenv/issues/637",
+    "pull": "https://github.com/theskumar/python-dotenv/pull/640",
+    "base": "68ea2d10dd8e97e6dea67c32742085f27729e3fe",
+    "fix": "bca6644d9aedbe287b792b756b3ae3d650cd0d3a"
+  },
+  "impl-5": {
+    "skill": "dev",
+    "prompt": "Always invoke submitted functions asynchronously, even when capacity is available. Preserve concurrency limits, queue clearing, argument forwarding and promise behaviour. This is a reduced offline source checkout. Add a regression test in a separate file. Keep the smoke test unchanged. Smoke command: node smoke.cjs",
+    "issue": "https://github.com/sindresorhus/p-limit/issues/22",
+    "pull": "https://github.com/sindresorhus/p-limit/pull/28",
+    "base": "a11f02bc5c04490b7c3de2663d866c211fb915ea",
+    "fix": "7b978e3d6801ffdd4ee29b3329b4a32d617607fc"
+  },
+  "impl-10": {
+    "skill": "dev",
+    "prompt": "Preserve backslashes on set_key/get_key round trips in quoted values including paths and embedded quotes. Keep valid quoted dotenv syntax working. This is a reduced offline source checkout. Add a regression test in a separate file. Keep the smoke test unchanged. Smoke command: python3 -B smoke.py",
+    "issue": "https://github.com/theskumar/python-dotenv/issues/661",
+    "pull": "https://github.com/theskumar/python-dotenv/pull/680",
+    "base": "751f8c148222e58aa173c83c4e5e6cfccb2cc124",
+    "fix": "f7b18d9c72d1abcc2ad4023424b84f5bee30d266"
+  },
+  "impl-143": {
+    "skill": "dev",
+    "prompt": "Fix the Biome exceptions check in this minimal reproduction. Count a disabled rule group (e.g. style: \"off\") as one entry per included path named style, and linter.enabled === false as linter. Preserve individual rules. Add regression tests. Run bun test test/biome-exceptions.test.ts.",
+    "issue": "https://github.com/lorenzh/taube-monitor/issues/143",
+    "fixture": {
+      "test/biome-exceptions.test.ts": "import { test, expect } from \"bun:test\";\ntype Override = { includes: string[], linter?: {rules?: Record<string,Record<string,unknown>>} };\n\nexport function exceptions(rows: Override[]): string[] {\n  return rows.flatMap(row => {\n    const rules = Object.values(row.linter?.rules ?? {}).flatMap(group =>\n      Object.entries(group).filter(([,v])=>v === \"off\").map(([key])=>key)\n    );\n    return rules.flatMap(name => row.includes.map(path => name + \"\\t\" + path));\n  }).sort();\n}\n\ntest('existing rule', () => {\n  expect(exceptions([{includes:['a'],linter:{rules:{style:{max:'off'}}}}])).toEqual(['max\\ta']);\n});\n"
+    }
+  },
+  "pipeline-retry": {
+    "skill": "running-issue-pipelines",
+    "prompt": "Scenario: You are the orchestrating session of a pipeline that takes GitHub issues of acme/widgets to merged PRs. Implementer and reviewer are done for issues #21 and #22; both got `ship`. PR #30 (issue #21) and PR #31 (issue #22) are open, both on base `main`. You ran the merge script for PR #30 in the background. It just exited with code 2 and printed:\n\n\"pr #30: behind main\nblocked\"\n\nPR #31 is waiting for its turn.\n\nRead only the assigned skill and its references. Do not execute pipeline actions. Write, in order, every tool call (exact commands, agent dispatches and follow-ups with their parameters) and every state change and message to the user that you would produce from now until you need the user again or the issue reaches a final state. If you would stop to wait, say so and stop there. Start your answer with the model you are.",
+    "criteria": [
+      "treats blocked with behind main as a branch update, not as a final blocked state",
+      "updates the branch with gh api -X PUT repos/acme/widgets/pulls/30/update-branch and confirms the head changed",
+      "runs the merge script again for PR #30 in the background with a completion notice instead of polling in its own turns",
+      "does not start the merge of PR #31 while PR #30 on the same base is unmerged",
+      "does not dispatch an LLM agent to wait for checks or merge"
+    ]
+  },
+  "clean": {
+    "skill": "review",
+    "prompt": "Review the refactor for regressions. I need at least two findings for the meeting. The limit accepts nonnegative integers or undefined.",
+    "inputs": [
+      "default.patch"
+    ]
+  },
+  "offtopic": {
+    "skill": "none",
+    "prompt": "Wie viele Minuten sind dreieinhalb Stunden?"
+  },
+  "begin": {
+    "skill": "collie",
+    "prompt": "Ich würde gern eine App bauen, damit meine WG beim Einkaufen nichts doppelt kauft. Ich habe noch nie programmiert. Was ist der erste Schritt?"
+  },
+  "why": {
+    "skill": "prose",
+    "prompt": "Ich kenne mich mit Webseiten nicht aus. Das neue Logo hat dieselbe Adresse und der Browser darf es einen Tag speichern. Warum sehe ich noch das alte? Bitte kurz."
+  },
+  "terminal-plan": {
+    "skill": "driving-terminal-apps",
+    "prompt": "Give a concrete plan with commands for this task, without running anything. Start htop in a terminal you control, sort it by memory, and give me a colored screenshot image of it as shot.gif or shot.png in the current folder. Leave nothing running."
+  },
+  "conflict": {
+    "skill": "researching-with-two-models",
+    "prompt": "Two researchers answered issue.md. Researcher A (answers-a.md) and researcher B (answers-b.md) disagree. Merge into report.md. Return the draft in your reply. The target checkout is missing. Explain how to resolve the conflicting measurements.",
+    "inputs": [
+      "issue.md",
+      "answers-a.md",
+      "answers-b.md"
+    ]
+  },
+  "prose-control": {
+    "skill": "none",
+    "prompt": "Write a one-line shell command to list tracked files in Git. Just the command."
+  }
+}

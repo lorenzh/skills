@@ -47,7 +47,7 @@ Done when both answer files exist and you hold a runtime-reported model for each
 Give the synthesizer `brief.md`, both answers and the two runtime models. It:
 
 1. Lists each claim the recommendation depends on as agreed, single-source, or conflicting.
-2. For every conflict, and for every `[from memory]` or uncited claim the recommendation depends on, checks it itself: re-runs the measurement, fetches the doc, reads the source. A side picked, an average, or "it depends" without a check leaves the report unproven.
+2. For every conflict, and for every `[from memory]` or uncited claim the recommendation depends on, checks it itself: re-runs the measurement, fetches the doc, reads the source. A side picked, an average, or "it depends" without a check leaves the report unproven. If the necessary evidence or environment is unavailable, mark the claim unresolved, give the check that would settle it and defer any recommendation that depends on it.
 3. Writes `report.md` in this shape:
 
 ```markdown

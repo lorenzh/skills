@@ -13,7 +13,7 @@ When acceptance criteria specify a command, input or observable result, check th
 
 For state transitions, test the event that should trigger the effect, a repeated update, and a nearby transition that should stay silent.
 
-Identify the revision or artifact under test. Trace the check to the code it exercises. A green run on a different commit, a stale build, or a mock that supplies the expected result can leave the claim untested.
+Identify the revision or artifact under test. If the reported checks pass but your reproduction fails, inspect the passing test and state which behavior it actually covers alongside the failed result. If you cannot inspect it, leave the discrepancy open. A green run on a different commit, a stale build, or a mock that supplies the expected result can leave the claim untested.
 
 | Claim | Useful observation |
 |---|---|

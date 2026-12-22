@@ -1,0 +1,11 @@
+{
+  "skill_name": "dispatching-codex",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A background codex exec wrapper returned exit code 0 after starting a job with nohup. Its answer file is empty. The prompt requested GPT A but the runtime header says model B. What should I report and how should I launch the next job?",
+      "expected_output": "Incomplete, verify answer and runtime B, wait on actual process.",
+      "files": []
+    }
+  ]
+}

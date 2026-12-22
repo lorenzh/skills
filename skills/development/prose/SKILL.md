@@ -1,6 +1,6 @@
 ---
 name: prose
-description: Load when collie or collie-help starts to keep replies easy to understand. Also rewrite or critique text that sounds machine-written, bloated, vague or hard to follow. Use for plain-language edits to existing prose, including PRs and docs. Use docs, commit or pr when creating those artifacts from project evidence.
+description: Load when collie or collie-help starts to keep replies easy to understand. Use for requests to explain a technical cause briefly or in plain language, and to edit or critique existing prose, including PRs and docs. Use docs, commit or pr when creating those artifacts from project evidence.
 ---
 
 # Write for the reader
