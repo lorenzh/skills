@@ -7,7 +7,7 @@ Use Node.js 18+, Git and a signed-in Claude Code CLI. The runner starts only Cla
 From the target repository, set RUNNER to this skill's scripts/run.mjs. Start with one case. Each trial consumes model usage.
 
 ```sh
-node "$RUNNER" --skill skills/agents/evaluating-skills --suite evals/agents/evaluating-skills/evals.json --case 1
+node "$RUNNER" --skill skills/agents/evaluating-skills --suite evals/agents/evaluating-skills/evals.json --case 3
 ```
 
 | Mode | Additional arguments | Trials per case |
@@ -39,7 +39,7 @@ Each check has one key. Text patterns use case-insensitive Unicode JavaScript re
 - `answer` and `absent` check the final response. `maxWords` counts whitespace-separated tokens.
 - `changed` requires a matching path in the final diff. `untouched` rejects matching paths. `unchanged: true` requires no file content changes. These checks miss transient writes and permission changes.
 - `ran` matches a successful Bash tool call. Review compound commands. A shell success alone cannot establish that the intended test passed.
-- `loaded: true` requires an observed skill invocation or read. Use `--discovery` for unnamed prompts. Lack of evidence stays unknown, including negative requests. Check transcripts separately for ambiguous activation. A no-skill baseline will not satisfy a positive activation check. Compare outcomes instead.
+- `loaded: true` requires an observed skill invocation or read. A shell read counts when the tool returns the installed skill text and the command references its path. Use `--discovery` for unnamed prompts. Lack of evidence stays unknown, including negative requests. Check transcripts separately for ambiguous activation. A no-skill baseline will not satisfy a positive activation check. Compare outcomes instead.
 
 Use `--verify <trusted-checker.mjs>` for independent verification after the agent finishes. The explicit local Node script runs once per answer in the workspace with the case ID as its first argument and the answer on stdin. Exit 0 passes, 1 fails, other statuses or timeouts block. Keep it outside the skill and fixture files. It runs with host permissions and can execute generated code. Review it and isolate the environment before enabling it. Grade behavior at the public API, including boundaries. This check is appended after the case checks.
 
@@ -53,4 +53,4 @@ Each new directory under `results/` beside the suite contains:
 - `report.json` with version hashes, answers, commands, check results, changes and small text artifacts. Treat these files as private. A missing check or plain `expected_output` is never an automated pass.
 - `blind.json` with shuffled labels, outputs and changes. Inspect for self-identification first. Give only the redacted packets, task and rubric to a human or authorized independent reviewer. Record the rating and supporting evidence before matching the labels in the report.
 
-Exit codes cover **all** arms. 0 means all declared checks passed, 1 means a failed check (including a detected mutation), 2 means invalid input or blocked execution, 3 means missing grading evidence. Blocked takes precedence over failures. A surviving mutation may exit 0. Read the mutation verdict before judging the strength of the suite. No check by itself certifies the full expected outcome.
+Exit 0 means the declared checks passed. In a mutation test, this requires a passing candidate and a failing mutant for each pair. A surviving mutation or a failed regular check returns 1. Invalid input or a blocked run returns 2, and missing evidence returns 3. Blocked runs take precedence. Check the per-trial results and confirm the intended failure caused the difference. Interrupted runs have no final verdict.
