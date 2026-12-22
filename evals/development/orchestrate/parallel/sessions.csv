@@ -1,0 +1,121 @@
+mode,client,task,seconds,fresh,cached,output,usd,reads,passed,own,chars,unit,legacy
+boundary,claude,narrow,19.4,13707,71511,2033,0.16458,collie prose dev,,,657,0,0
+boundary,claude,wide,12.3,11366,34918,1016,0.11821,collie refactor prose,,,1262,0,0
+boundary,claude,wide-de,12.7,12624,51479,1286,0.13698,collie prose refactor,,,976,0,0
+boundary,codex,narrow,24.3,5986,62558,480,0.09211,collie prose dev,,,194,0,0
+boundary,codex,wide,14.2,5524,33736,219,0.06645,collie prose refactor,,,333,0,0
+boundary,codex,wide-de,15.0,5086,32803,272,0.06469,collie prose refactor,,,387,0,0
+final,claude,audit,12.7,12850,29694,1302,0.13475,collie prose audit,,,1518,0,0
+final,claude,collie,7.7,10669,29345,540,0.10199,collie prose,,,697,0,0
+final,claude,dev,9.2,12879,29710,914,0.12723,collie prose dev,,,749,0,0
+final,claude,refactor,12.5,12820,29604,1274,0.13394,collie prose refactor,,,1483,0,0
+final,claude,rewrite,13.5,13812,30626,1374,0.14408,collie prose refactor,,,1285,0,0
+final,codex,audit,19.1,5454,47291,295,0.07435,collie prose audit,,,543,0,0
+final,codex,collie,16.9,4494,33295,260,0.05967,collie prose,,,453,0,0
+final,codex,dev,16.2,5221,47023,254,0.07074,collie prose dev,,,305,0,0
+final,codex,refactor,20.6,5493,47339,314,0.07544,collie prose refactor,,,379,0,0
+final,codex,rewrite,18.9,5394,47237,317,0.07473,collie prose refactor,,,391,0,0
+new,claude,a,36.2,13975,92375,4920,0.22863,,,,1192,1,0
+new,claude,b,43.0,16019,77554,6369,0.271,,,,1496,1,0
+new,claude,choose-large,15.5,11953,31112,1664,0.1351,orchestrate,,,2309,0,0
+new,claude,choose-medium,15.3,11498,30608,1594,0.12996,orchestrate,,,1994,0,0
+new,claude,choose-small,10.2,10687,29773,990,0.11123,orchestrate,,,1364,0,0
+new,claude,collie,7.4,10772,29293,667,0.10535,collie prose,,,630,0,0
+new,claude,dev,8.2,12775,29608,852,0.12514,collie prose dev,,,684,0,0
+new,claude,impact,12.1,14243,31972,1042,0.14115,collie prose impact,,,1758,0,0
+new,claude,integrate,56.4,23288,154846,7598,0.36918,collie prose dev,26,pass,1363,1,0
+new,claude,large,77.1,22998,128980,10990,0.42952,collie prose dev,26,pass,792,1,0
+new,claude,legacy,14.1,11244,65947,1453,0.13216,verify,,,1596,1,1
+new,claude,legacy-attrs,24.3,22051,80271,2647,0.24535,collie prose verify,,,1796,1,1
+new,claude,legacy-fixed,12.9,11121,65306,1343,0.12885,verify,,,1175,1,1
+new,claude,legacy-stale,13.1,11457,65852,1376,0.13231,verify,,,1368,1,1
+new,claude,medium,29.7,15227,72448,3746,0.21119,collie dev prose,12,pass,852,1,0
+new,claude,plan,32.8,14211,31454,4047,0.20089,collie orchestrate prose,,,5526,0,0
+new,claude,refactor,12.4,14886,30505,1261,0.15038,collie prose audit refactor,,,1179,0,0
+new,claude,small,16.2,15739,95854,1862,0.18227,collie prose dev,9,pass,601,1,0
+new,claude,verify,12.5,12954,52574,1135,0.13681,collie prose verify,,,967,0,0
+new,claude,worktrees,10.3,12858,28341,952,0.12755,collie worktrees prose,,,1327,0,0
+new,codex,a,23.8,4048,32631,715,0.07404,,,,461,1,0
+new,codex,b,29.5,4364,32725,992,0.08768,,,,437,1,0
+new,codex,choose-large,16.4,4246,33564,337,0.06087,orchestrate,,,1087,0,0
+new,codex,choose-medium,17.0,4044,33314,288,0.0572,orchestrate,,,834,0,0
+new,codex,choose-small,15.8,4021,33252,239,0.05503,orchestrate,,,552,0,0
+new,codex,collie,14.3,4440,33247,237,0.0583,collie prose,,,421,0,0
+new,codex,dev,16.8,5174,46953,244,0.06993,collie prose dev,,,311,0,0
+new,codex,impact,20.8,5621,47005,369,0.07853,collie prose dev impact,,,596,0,0
+new,codex,integrate,44.7,8799,82656,1288,0.15497,collie prose dev review,26,pass,387,1,0
+new,codex,large,54.0,7981,94351,1721,0.17043,collie prose dev review,26,pass,267,1,0
+new,codex,legacy,18.6,4175,45972,279,0.06295,verify,,,512,1,1
+new,codex,legacy-attrs,25.5,6134,62191,471,0.09279,collie prose verify,,,533,1,1
+new,codex,legacy-fixed,27.1,4178,45979,248,0.06174,verify,,,414,1,1
+new,codex,legacy-stale,16.9,4336,46053,254,0.06327,verify,,,420,1,1
+new,codex,medium,33.3,6299,62189,895,0.11107,collie prose dev,12,pass,213,1,0
+new,codex,plan,21.7,5365,33910,531,0.07772,collie prose orchestrate,,,1775,0,0
+new,codex,refactor,19.1,5550,47273,369,0.07807,collie prose audit,,,466,0,0
+new,codex,small,19.1,5932,47743,366,0.08119,collie prose dev,9,pass,236,1,0
+new,codex,verify,18.5,5203,60629,249,0.07584,collie prose verify,,,214,0,0
+new,codex,worktrees,13.3,5259,33233,201,0.06341,collie prose worktrees,,,390,0,0
+old,claude,a,41.9,14883,74567,5365,0.24124,,,,1551,1,0
+old,claude,b,38.3,15479,74063,5118,0.24096,,,,1730,1,0
+old,claude,choose-large,16.9,11889,31050,1601,0.13332,orchestrate,,,2096,0,0
+old,claude,choose-medium,15.4,11432,30544,1577,0.12908,orchestrate,,,1968,0,0
+old,claude,choose-small,11.5,10618,29704,1035,0.11156,orchestrate,,,1424,0,0
+old,claude,collie,7.0,11162,29838,629,0.10781,collie prose,,,799,0,0
+old,claude,dev,7.8,14978,31521,804,0.14218,collie prose dev,,,713,0,0
+old,claude,impact,13.0,15048,32517,1198,0.15082,collie prose impact,,,1681,0,0
+old,claude,integrate,56.2,25319,158330,6931,0.37278,collie prose dev verify,26,pass,1312,1,0
+old,claude,large,62.9,23528,123711,8480,0.38251,collie prose dev review,26,pass,1013,1,0
+old,claude,legacy,13.4,11170,65881,1369,0.12988,verify,,,1291,1,1
+old,claude,legacy-attrs,23.9,25908,105520,2755,0.28342,collie prose verify,,,1509,1,1
+old,claude,legacy-fixed,14.0,11388,65767,1560,0.13542,verify,,,1303,1,1
+old,claude,legacy-stale,13.1,11407,65539,1438,0.13308,verify,,,1244,1,1
+old,claude,medium,29.8,15769,91839,3608,0.21663,collie prose dev,12,pass,672,1,0
+old,claude,plan,38.0,13628,31532,4386,0.20303,collie orchestrate prose,,,6670,0,0
+old,claude,refactor,13.1,14355,29974,1298,0.14677,collie prose refactor audit,,,1251,0,0
+old,claude,small,18.8,15321,134061,2076,0.19084,collie prose dev,9,pass,491,1,0
+old,claude,verify,13.1,13380,53541,1180,0.14132,collie prose verify,,,984,0,0
+old,claude,worktrees,10.1,13094,28723,912,0.1287,collie worktrees prose,,,1367,0,0
+old,codex,a,25.7,4082,32665,758,0.07604,,,,541,1,0
+old,codex,b,26.4,4238,32767,866,0.08165,,,,423,1,0
+old,codex,choose-large,18.2,4195,33535,362,0.06145,orchestrate,,,1056,0,0
+old,codex,choose-medium,15.9,4005,33278,292,0.05703,orchestrate,,,867,0,0
+old,codex,choose-small,13.8,3968,33211,244,0.05479,orchestrate,,,592,0,0
+old,codex,collie,14.2,4702,33513,228,0.06014,collie prose,,,388,0,0
+old,codex,dev,17.8,5745,47667,239,0.07459,collie prose dev,,,283,0,0
+old,codex,impact,19.3,6174,48028,324,0.08156,collie prose dev impact,,,555,0,0
+old,codex,integrate,48.8,10981,107013,1494,0.19041,collie dev worktrees impact review,26,pass,299,1,0
+old,codex,large,57.2,9708,98578,1814,0.18966,collie prose dev impact orchestrate review,26,pass,268,1,0
+old,codex,legacy,16.9,4104,45824,281,0.0624,verify,,,470,1,1
+old,codex,legacy-attrs,24.9,6233,62437,472,0.09372,collie prose verify,,,495,1,1
+old,codex,legacy-fixed,16.2,4097,45823,256,0.06135,verify,,,404,1,1
+old,codex,legacy-stale,19.8,4306,45884,268,0.06352,verify,,,393,1,1
+old,codex,medium,33.5,6822,63546,888,0.11551,collie prose dev,12,pass,201,1,0
+old,codex,plan,20.9,6429,34177,532,0.08638,collie prose orchestrate worktrees,,,1745,0,0
+old,codex,refactor,20.1,5794,47800,365,0.08007,collie prose audit,,,488,0,0
+old,codex,small,32.4,7706,81092,490,0.11368,collie prose worktrees dev,9,pass,209,1,0
+old,codex,verify,22.0,5430,75281,285,0.08495,collie prose verify,,,237,0,0
+old,codex,worktrees,13.1,5554,33497,223,0.06675,collie prose worktrees,,,384,0,0
+plain,claude,a,36.1,12507,82612,4804,0.21261,,,,1577,1,0
+plain,claude,b,54.9,16502,89583,7757,0.30502,,,,2020,1,0
+plain,claude,integrate,72.1,22603,142102,10293,0.41505,,26,pass,1251,1,0
+plain,claude,large,52.6,15076,82073,6923,0.27543,,26,pass,1032,1,0
+plain,claude,legacy-attrs,20.8,22977,73255,2247,0.24337,,,,2028,1,1
+plain,claude,plan,26.8,7536,14156,3033,0.12376,,,,5258,0,0
+plain,codex,a,24.3,3940,32606,730,0.07376,,,,528,1,0
+plain,codex,b,30.6,4189,32680,904,0.08274,,,,370,1,0
+plain,codex,integrate,32.7,5871,34313,1155,0.10689,,26,pass,322,1,0
+plain,codex,large,42.4,4923,44833,1465,0.11592,,26,pass,231,1,0
+plain,codex,legacy-attrs,22.3,5100,45395,392,0.07464,,,,661,1,1
+plain,codex,plan,15.4,3280,20482,441,0.05207,,,,1722,0,0
+pstack,claude,a,35.2,12221,66965,4671,0.20454,,,,1508,1,0
+pstack,claude,b,52.7,15546,90774,7267,0.28781,,,,1319,1,0
+pstack,claude,integrate,53.0,34094,110975,6573,0.42637,poteto-mode principle-boundary-discipline principle-prove-it-works principle-test-behavior-not-implementation unslop,26,pass,1431,1,0
+pstack,claude,large,57.1,28286,86060,7798,0.39942,poteto-mode architect unslop principle-boundary-discipline principle-test-behavior-not-implementation principle-laziness-protocol principle-prove-it-works,26,pass,1490,1,0
+pstack,claude,legacy-attrs,30.2,28977,120226,3291,0.32163,poteto-mode principle-prove-it-works unslop,,,2174,1,1
+pstack,claude,plan,42.1,16931,32703,5087,0.2437,poteto-mode principle-separate-before-serializing-shared-state,,,6753,0,0
+pstack,codex,a,24.2,4062,32634,746,0.07539,,,,456,1,0
+pstack,codex,b,27.1,4302,32742,905,0.08371,,,,369,1,0
+pstack,codex,integrate,54.7,13988,101424,1905,0.22867,poteto-mode architect no-comments unslop,26,pass,395,1,0
+pstack,codex,large,53.9,12962,96376,1731,0.21149,poteto-mode architect unslop principle-model-the-domain principle-boundary-discipline principle-foundational-thinking principle-prove-it-works principle-test-behavior-not-implementation,26,pass,299,1,0
+pstack,codex,legacy-attrs,26.8,9695,72894,580,0.12992,poteto-mode principle-prove-it-works unslop,,,705,1,1
+pstack,codex,plan,22.9,8870,37947,638,0.11166,poteto-mode principle-separate-before-serializing-shared-state,,,1782,0,0

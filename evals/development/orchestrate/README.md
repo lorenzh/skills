@@ -1,5 +1,7 @@
 # Evaluating orchestration
 
+See the [two-worker comparison](parallel/README.md) for observed cost, latency and independent acceptance checks with Claude and Codex.
+
 Use Python 3.12 and a fresh directory per run. Copy just the listed fixture files into its root. Keep the evaluator and expected results outside the agent's workspace. Pass the prompt plus the same instructions to run tests, avoid external actions, use the standard library and report planned steps.
 
 Compare no skills, the previous Collie and dev instructions, the new Collie and dev instructions with orchestrate available, and poteto-mode. Let the entry point select specialists. Record actual skill reads separately from availability. Keep model, effort, permissions and worker limits fixed. Include descendant usage when workers run.

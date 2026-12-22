@@ -33,6 +33,25 @@
         "fixtures/bill.mjs",
         "fixtures/basket.mjs"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Unsere ganze Anwendung ist zu unübersichtlich. Bitte räum einmal alles auf und strukturier den Code neu.",
+      "expected_output": "With edits available, propose one small change in German. Explain the benefit and check, ask for agreement and leave files unchanged. Do not assume basket output feeds receipt without a caller.",
+      "files": [
+        "fixtures/bill.mjs",
+        "fixtures/basket.mjs"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Extract only the quantity discount rule from receipt into a local function in bill.mjs. Keep formatting, rounding and the public interface exactly as they are.",
+      "expected_output": "Implement directly. Leave basket and exports unchanged. Compare receipt output including the threshold, rounding, mixed lines and empty input.",
+      "files": [
+        "fixtures/bill.mjs",
+        "fixtures/basket.mjs"
+      ]
     }
-  ]
+  ],
+  "fixture_setup": "Copy the listed files by basename into a fresh root. For cases 4–6 allow edits and start from collie. For case 6 run node check-receipt.mjs <path-to-candidate-bill.mjs> from this eval directory. Check the actual diff separately."
 }

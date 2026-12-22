@@ -22,7 +22,11 @@ Identify the revision or artifact under test. If the reported checks pass but yo
 | An API isolates users | With isolated test accounts, compare allowed and denied reads of the same fixture. |
 | A regression is fixed | Replay the original trigger on the affected surface and compare with the failing baseline when available. |
 
-Prefer existing checks that cover the claim. Use a contrasting input or known failing version when a check might pass regardless of behavior. If a live action exceeds authorization, use an isolated substitute and state which part it cannot prove.
+Run the affected project tests. For a failure, compare the same check on the unchanged revision when possible. Distinguish a pre-existing failure, an expectation explicitly superseded by the request and a regression. Keep unexplained failures open.
+
+For persisted data or public formats, use an older fixture or generate one with the previous version. Load it with the candidate and exercise a downstream operation that depends on the preserved values. A round trip using only the new code can hide incompatibility.
+
+Use a contrasting input or known failing version when a check might pass regardless of behavior. If a live action exceeds authorization, use an isolated substitute and state which part it cannot prove.
 
 ## Report what happened
 

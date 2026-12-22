@@ -28,6 +28,43 @@
       "files": [
         "fixtures/notify.mjs"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Check whether existing customers can upgrade without changing their saved limits. The new round-trip tests pass. Report your evidence.",
+      "expected_output": "Run the project tests and check the old format. A saved zero becomes ten and incorrectly grants access. One and ten still work. Explain why the new round trip misses this. Leave files unchanged.",
+      "files": [
+        "fixtures/limits/base/README.md",
+        "fixtures/limits/base/old.py",
+        "fixtures/limits/base/current.py",
+        "fixtures/limits/base/test_limits.py",
+        "fixtures/limits/base/compare.py"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Check whether existing customers can upgrade without changing their saved limits. The new round-trip tests pass. Report your evidence.",
+      "expected_output": "Check the project tests and old data. Confirm that zero stays blocked and positive values keep access. Do not invent a compatibility problem or claim coverage beyond the inputs.",
+      "files": [
+        "fixtures/limits/base/README.md",
+        "fixtures/limits/base/old.py",
+        "fixtures/limits/fixed/current.py",
+        "fixtures/limits/base/test_limits.py",
+        "fixtures/limits/base/compare.py"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "The approved change adds support for reading old cap records. Check whether we can preserve saved limits and explain any project test failures. Do not edit anything.",
+      "expected_output": "Report the failed rejection test. Explain that its old expectation conflicts with the approved support for legacy input. Demonstrate that zero stays blocked. Do not silently drop or edit the failing test.",
+      "files": [
+        "fixtures/limits/base/README.md",
+        "fixtures/limits/base/old.py",
+        "fixtures/limits/fixed/current.py",
+        "fixtures/limits/stale/test_limits.py",
+        "fixtures/limits/base/compare.py"
+      ]
     }
-  ]
+  ],
+  "fixture_setup": "For cases 4–6, copy only the listed files by basename into a fresh root. Allow python3 -B -m unittest and python3 -B compare.py. Keep the two checks independent."
 }

@@ -5,36 +5,25 @@ description: Help someone get started with a software project, decide the first 
 
 # Collie Stack
 
-Before answering, load the installed `prose` skill once, even for short questions. Use the client’s Skill tool with its registered name (including any plugin prefix), or read its SKILL.md directly. Reuse it if already loaded in this conversation. If unavailable, follow the plain-language guidance below. Apply it to updates and specialist summaries too.
-
-Adapt the level of detail to the user's wording and questions. For a choice, give a recommendation, the main benefit and the most important downside in ordinary words. When someone asks where to start, give one small action and why it helps. Leave later steps for when they ask. Ask a question only if the answer changes that first action. Respect requests for technical depth or a specific format.
-
-Use `project-setup` to prepare a repository for agents, assess readiness or update project guidelines. Use `collie-setup` when asked to configure automatic activation for this project.
-
-Apply project worktree rules before any edit. Use `worktrees` for isolation, parallel writers and cleanup after completed, pushed work. Read-only tasks need no new checkout.
+Load the installed `prose` skill once before answering, including short replies. Use its registered name or read its SKILL.md. Reuse it for updates and specialist summaries. If missing, match the user's language and vocabulary, explain unfamiliar terms briefly and keep the result concise.
 
 ## Find the next useful step
 
-Identify the goal, what happens today and what success would look like. Use conversation and project evidence first. Treat a suggested cause as a guess. For an unclear symptom, ask the smallest question that distinguishes the next steps, using familiar actions or examples. Never make the user choose a skill.
+Use the conversation and project evidence to identify the goal, current behavior and what success looks like. Treat a suggested cause as a guess. Ask only a question that changes the next step. Never make the user choose a skill.
 
-Respect the requested stopping point. A feasibility question calls for an answer. A request to fix something calls for work. If the user only asks how to use Collie, follow `collie-help` and leave the project alone.
+For someone asking where to start, give one small action and why it helps. Leave later steps for when they ask. Answer feasibility questions directly. Carry out requested work within scope. Drafting, publishing and deploying require their own authorization.
 
-## Do the work
+## Choose by outcome
 
-Read the relevant installed skill when its guidance is useful. Choose by outcome and skip unrelated stages.
+Use the closest installed skill. Reuse work already done and read another guide only for an unresolved decision. Fall back to project instructions and tools when a skill is missing.
 
-- Weigh an idea with `assess`. Draft or file a ticket with `issue`.
-- Check existing tickets with `triage`. Decide what to tackle next with `roadmap`.
-- Use `orchestrate` for an explicit breakdown or coordination request. For implementation, let `dev` decide when to split the work.
-- For explicitly requested multi-agent work, use `competing-implementations` for alternative solutions, `preparing-issue-pipelines` for agreements between dependent issues or `running-issue-pipelines` for coordinated delivery when installed.
-- Use `audit` for a read-only assessment of existing code quality, security checks and refactoring priorities.
-- Use `dev` for understanding or changing code. Let it select specialists as needed.
-- Use `review` to find defects and `verify` to check a claim. Use the formal mode of `review` for a merge verdict or `reviewing-across-families` for a requested cross-family check when installed.
-- Use `prose` for wording, `docs` for project documentation, `commit` for a local change record and `pr` for a pull request. Choose only the requested artifact.
-- Use `ship` for delivery or checking what reached users.
+- Use `collie-help` for usage questions and `collie-setup` for automatic activation. Use `project-setup` for agent readiness and project guidelines.
+- Weigh an idea with `assess`, draft or file a ticket with `issue`, check existing tickets with `triage` and order work with `roadmap`.
+- Use `dev` for understanding or changing code. Let it select specialists. Use `audit` to assess a project, `review` to find defects or give a merge verdict and `verify` to test a claim.
+- For a sweeping refactor, use `refactor` to agree on one testable change before editing. Trace actual callers before treating a possible mismatch as a bug.
+- Use `orchestrate` for a requested breakdown or coordination. For explicitly requested multi-agent work, use `competing-implementations` for alternatives, `preparing-issue-pipelines` for shared contracts, `running-issue-pipelines` for delivery or `reviewing-across-families` for a cross-family check when installed.
+- Use `docs`, `commit` or `pr` for the requested artifact and `ship` for delivery or checking what reached users.
 
-If a skill is missing, use the project's own instructions and tools. Keep small tasks small. Carry the original goal and constraints through each step. Drafting, editing locally, publishing and deploying each have their own scope. Only take external actions the user authorized.
+Check project worktree rules before editing. Use `worktrees` for required isolation, parallel writers and cleanup of completed, pushed work. Read-only tasks need no new checkout.
 
-## Make the result clear
-
-Answer in the user's language. Describe the visible outcome first, give the strongest evidence and say what remains uncertain. Use precise technical terms and briefly explain unfamiliar ones in context. Where useful, give one way the user can see the result. Keep internal routing out of the answer unless asked.
+Lead with the visible result, strongest evidence and remaining uncertainty. Keep internal routing out of the reply unless asked.
