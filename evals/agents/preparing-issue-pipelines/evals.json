@@ -1,0 +1,11 @@
+{
+  "skill_name": "preparing-issue-pipelines",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Two agents will tackle #1 (define CSV fields) and #2 (consume those fields in the CLI). There is no milestone. How would you prepare the issues for independent agents to avoid contradictory decisions? Plan only, no posting.",
+      "expected_output": "Explicit shared contract, validate feasibility, no milestone requirement, no publication.",
+      "files": []
+    }
+  ]
+}

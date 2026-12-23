@@ -1,11 +1,13 @@
 ---
 name: reviewing-across-families
-description: Cross-family review loop for agent-written changes. Use when one model wrote a change and a model of another family (for example GPT through Codex CLI after Claude, or Claude after GPT) should review it before it ships, when the user asks for a "second opinion", "cross-family review" or "independent review" of an agent's diff, or when an orchestrating session must take a reviewed branch to a merged pull request.
+description: Get an independent review from another model family and verify fixes through the same reviewer. Use for an explicit second opinion or a required cross-family check. Use review for ordinary feedback and formal reports.
 ---
 
 # Reviewing Across Families
 
-One model family implements, another reviews read-only, the implementer fixes, and the orchestrating session ships.
+Development and delivery skills referenced here are available separately in [Collie](https://github.com/lorenzh/collie). If a helper is absent, apply the check directly.
+
+Use this workflow for an independent review by a different model family. For a local check or formal merge verdict use `review`. Ask the independent reviewer to apply the focused `review` procedure when available and return the evidence in the format below.
 
 **A review counts only when the runtime proves the reviewer came from the other family, and only the orchestrating session pushes, opens the PR and merges.**
 
@@ -46,9 +48,11 @@ Append one entry per round to `review-log.md` in the orchestrator's scratch spac
 
 Done when the log entry exists with both model values.
 
+For a review-only request, return the verdict and evidence here. Continue with fixes only when requested. An approval verdict grants no permission to publish or merge.
+
 ## 3. Fix at the root
 
-Send every blocker and should-fix to the implementer (reuse its session when it still exists), with the reviewer's failure scenario. The brief demands a new commit per finding: do not amend or rebase. The implementer fixes the shared cause, adds a test that fails without the fix, and reports SHAs and test results. The orchestrator does not edit code: its fix would reach main without family-B review. Nits are optional; list declined ones with a reason.
+Use `dev` for requested fixes and `verify` for unresolved acceptance claims when available. Send every blocker and should-fix to the implementer (reuse its session when it still exists), with the reviewer's failure scenario. The brief demands a new commit per finding: do not amend or rebase. The implementer fixes the shared cause, adds a test that fails without the fix, and reports SHAs and test results. The orchestrator does not edit code: its fix would reach main without family-B review. Nits are optional; list declined ones with a reason.
 
 Apply this commit gate to delegated fixes. Before reporting completion or starting re-review, run these checks in the implementer's worktree:
 
@@ -74,6 +78,8 @@ Done when the log ends in APPROVE, or in a round-limit entry handed to the user.
 
 ## 5. Ship from the orchestrating session
 
+Use `pr` for the draft when available. Enter this step only for authorized PR work after approval by the reviewer. The script can rebase, force-push with a lease and create or edit a PR even without `--merge`. Use it only when these operations are in scope. Include `--merge` only for an authorized merge. For a deployment or package release use `ship`.
+
 Shipping fails halfway in practice (a lost network, a text-substitution error after the PR already exists), so it runs as a script that checks each step's state and resumes on rerun. Decide the issue link first: `fixes` only when the change closes the whole issue, otherwise `refs` — a `Fixes #N` in the PR body, a commit message or the squash body closes the issue on merge.
 
 ```
@@ -81,7 +87,7 @@ node <skill dir>/scripts/ship.mjs --dir <worktree> --issue <n> --link fixes|refs
   --body-file <pr-body.md> [--changelog "- <line> (#PR)"] [--merge]
 ```
 
-Run it from anywhere, with `<skill dir>` the folder holding this file; `--help` prints the options. It fetches and rebases onto fresh `origin/<base>` (a fetch failure stops it: ship from a machine with network), pushes, reuses an open PR or creates one, rewrites the PR body, adds the changelog line with the real PR link, watches CI, squash-merges with `Fixes|Refs #N` as the squash body, and checks the issue state. It refuses a `refs` run whose title, body or commit messages close the issue. A run that had to rebase stops before the merge: rerun the tests, run step 4 once more if the rebase changed the diff, then rerun the command. On failure it names the step: fix that, then rerun the same command. Without Node, do the same steps by hand in that order and check each before the next.
+Run it from anywhere, with `<skill dir>` the folder holding this file; `--help` prints the options. It fetches and rebases onto fresh `origin/<base>` (a fetch failure stops it: ship from a machine with network), pushes, reuses an open PR or creates one, rewrites the PR body, adds the changelog line with the real PR link, watches CI and, only with `--merge`, squash-merges the matching head with `Fixes|Refs #N` as the squash body, and checks the issue state. It refuses a `refs` run whose title, body or commit messages close the issue. A run that had to rebase stops before the merge: rerun the tests, run step 4 once more if the rebase changed the diff, then rerun the command. On failure it names the step: fix that, then rerun the same command. Without Node, do the same steps by hand in that order and check each before the next.
 
 For manual shipping, push with `git push origin HEAD:<pr-branch>`; confirm `git ls-remote --heads origin <pr-branch>` matches `git rev-parse HEAD`.
 F9 measured one wrong-branch push: `git push origin HEAD` used the local worktree branch name.
@@ -89,4 +95,4 @@ The bundled script targets the local branch; use it only when that name matches 
 
 Put in the PR body the reviewer's runtime model, the round count, and the review's NOT CHECKED line, so the reader knows what no reviewer verified.
 
-Done when the script prints `merged <url>` and the issue state it reports matches the link kind.
+For a PR-only request, stop after verifying the PR and CI. For a merge, finish when the script prints `merged <url>` and the issue state it reports matches the link kind.

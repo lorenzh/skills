@@ -1,9 +1,11 @@
 ---
 name: running-issue-pipelines
-description: Issue-to-merge pipeline for an orchestrating session. Orders a set of GitHub issues into dependency waves, gives each issue its own worktree, spec file and implementer agent, has a model of the other family review it, loops fixes, opens the PR and lets a merge script land it. Use when the user asks to "run these issues through the pipeline", "work off issues #12, #15 and #19 with agents", "take the milestone's issues to merged PRs" or "implement, review and merge these issues"; or when several issues must go from spec to merged PR in parallel while the session keeps the overview.
+description: Coordinate multiple GitHub issues through isolated implementation, cross-family review and requested PR or merge steps. Use orchestrate for a breakdown alone and dev for a single change.
 ---
 
 # Running Issue Pipelines
+
+Development and delivery skills referenced here are available separately in [Collie](https://github.com/lorenzh/collie). If a helper is absent, apply the check directly.
 
 Take a set of GitHub issues to merged pull requests: agents implement and review, a script merges; the orchestrating session keeps the state, pushes and decides.
 
@@ -21,7 +23,7 @@ Take a set of GitHub issues to merged pull requests: agents implement and review
 `implementer` is the economical start model, `escalation` the stronger model of the same family for escalated fix rounds and high-complexity issues. `diagnosis` reads failed CI logs; a small model at low effort is enough.
 
 Rules for the whole run:
-- The user's request to run the listed issues is the OK to push their branches, open their PRs, post their reviews, file their follow-up issues and merge them. Anything else needs its own OK: other PRs, releases, force-pushes, closing issues by hand.
+- Honor the requested end state per issue. Check authorization for each push, PR, public comment, follow-up ticket and merge. Reuse approval already given for the relevant actions and targets. A review verdict of `ship` signals readiness only. For a task breakdown alone use `orchestrate`.
 - Every agent works in its own worktree, never in the user's checkout. Only the orchestrator pushes and opens PRs.
 - The reviewer comes from the other model family than the implementer and stays strong for every issue. Trust the dispatch tool's record of the model, not the agent's self-report. If a role's model is unavailable, report it; never substitute silently.
 - Keep one state file, `<scratch>/pipeline/state.json`. Update it at every stage change; read [references/state-file.md](references/state-file.md) before its first write. Stages: `waiting`, `implementing`, `review`, `fix`, `pr-ci`, `merge`, `done`, `blocked`.
@@ -31,6 +33,8 @@ Rules for the whole run:
 - Save tokens: pass agents file paths, never pasted copies. Read an agent's report and last line, not its transcript. Wait with blocking commands or completion notices, never a loop of short checks in your own turns.
 
 ## 1. Resolve settings and order the issues
+
+Reuse any existing `roadmap` order and `orchestrate` breakdown. Recheck dependencies against the current base. Keep release scheduling separate from implementation waves.
 
 Read `running-issue-pipelines.<setting>: <value>` lines from instruction files in context, such as AGENTS.md, CLAUDE.md, CLAUDE.local.md, or GEMINI.md.
 Strip one pair of backticks around a value.
@@ -58,7 +62,7 @@ Done when each setting's line is printed and the state file lists every issue at
 ## 2. Start one implementer per issue
 
 For each issue of the current wave:
-- Create a worktree from fresh `origin/<base>`: `git fetch origin`, then `git worktree add -b <branch> <repo>/.worktrees/<branch> origin/<base>`, then install dependencies. If a worktree skill is available, use it for the isolation checks.
+- Use `worktrees` when installed. Create one isolated worktree per issue from fresh `origin/<base>`, verify the branch and install dependencies there.
 - Write `<scratch>/pipeline/spec-<n>.md`: the issue body, then the comments in order with author and date. If a contract comment from an issue-preparation run exists, keep only the body, that comment and its changes comment. Head the file with the precedence: decision comments win over the body; a later decision wins over an earlier one.
 - Start each `impl-<n>.md` from the [implementer template](references/implementer-brief.md). Copying another issue's brief can send the implementer to the wrong issue.
 - Assess complexity from the spec, decision comments and affected code. Low is a small, located correction, medium is bounded logic with several cases, high is coordinated multi-module logic, contract changes or concurrency.
@@ -95,19 +99,19 @@ Done when the verdict is `ship`, or the issue is `blocked` and the user has its 
 
 ## 5. Open the PR
 
-On `ship`, the orchestrator does this itself:
+For local work, report the reviewed commit and stop here. Use `pr` for the draft when available, preserving the required issue links and evidence. For an authorized PR, the orchestrator performs the requested steps below. Keep unrequested comments and follow-ups as local drafts.
 1. `git -C <wt> push -u origin <branch>`. Confirm that `git ls-remote --heads origin <branch>` shows `git -C <wt> rev-parse HEAD`.
 2. `gh pr create --repo <owner>/<repo> --base <base> --head <branch> --title "<commit subject>" --body-file <body>`. The body holds `Fixes #<n>` (`Refs #<n>` if the change leaves part of the issue open), a summary, the implementer's acceptance-to-test table, the reviewer's recorded model and the number of fix rounds.
 3. Post the review without its first line (the model line): `gh pr comment <pr> --repo <owner>/<repo> --body-file <file>`.
 4. File one follow-up issue per Should-fix finding, with its proof and the PR link. Comment the issue links on the PR.
 
 Before each post, check the text for local paths, hostnames and secrets; use a privacy-check skill or tool if one is available.
-Done when the PR exists, the review and every follow-up link are on it, and the state file holds the PR URL at stage `pr-ci`.
+Record the PR URL at stage `pr-ci` and report which optional posts were made. Stop here for a PR-only request.
 
 ## 6. Merge one PR per base at a time
 
-Queue the PRs per base branch in wave order. Merge one PR per base at a time, so the next branch update sees the new base.
-After each merge, check open PRs on that base for conflicts; rebase affected branches as [references/recovery.md](references/recovery.md) describes.
+Queue only PRs authorized for merge per base branch in wave order. Merge one PR per base at a time, so the next branch update sees the new base.
+After each merge, check open PRs on that base for conflicts; rebase only in-scope branches with permission as [references/recovery.md](references/recovery.md) describes.
 
 Set the stage `merge` and run [scripts/merge-pr.mjs](scripts/merge-pr.mjs) in the background, with a completion notice:
 
@@ -116,7 +120,7 @@ node <skill-dir>/scripts/merge-pr.mjs --repo <owner>/<repo> --pr <pr> --method <
 ```
 
 It waits for the required checks on the current head and merges exactly that head with `--match-head-commit`. Take the method from the repo's instruction files. Read its last line:
-- `merged`: set `done`, then remove the worktree and its local branch.
+- `merged`: set `done`, then apply the same cleanup checks as for PR delivery. Preserve branches.
 - `blocked` with `behind <base>`: update the branch as [references/recovery.md](references/recovery.md) describes, then run the script again.
 - `blocked` for another reason (conflict, refused merge, deadline): set `blocked` and report the reason.
 - `ci failed`: fill [references/ci-failure-brief.md](references/ci-failure-brief.md) and dispatch the `diagnosis` role. On `rerun` it reruns a clear infrastructure failure once and you run the script again; on `code` set `blocked` and report its excerpt.
@@ -125,6 +129,8 @@ When every issue of a wave is `done`, start step 2 for the next wave. Issues tha
 Done when every issue is `done`, `blocked` or `waiting` on a blocked dependency, and the state file agrees with `gh pr view`.
 
 ## 7. Report
+
+At the requested endpoint for each issue, follow `worktrees` cleanup once its push is verified. Record the reason for keeping blocked, unpublished or uncertain worktrees.
 
 Send one table: issue, PR, start model, escalated (yes or no), fix rounds, verdict, final state, follow-up issues, tokens where recorded. Below it, list each blocked issue with its reason, worktrees still present, and any dispatch-tool issues filed.
 Done when the user has the table and `git worktree list` shows only the user's checkout and named, kept worktrees.

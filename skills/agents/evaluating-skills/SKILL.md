@@ -12,7 +12,7 @@ Choose the cheapest check that can answer the user's question. A validator check
 | Question | Check |
 |---|---|
 | Is the package valid? | Run the available validator, resolve links, and exercise scripts on fixtures. |
-| Will the agent select it? | Try a natural request and a similar request belonging to a neighboring skill. Leave the skill name out and observe which skills load. |
+| Will the agent select it? | Try a natural request and a similar request belonging to a neighboring skill. Install both together, omit their names from the prompts and observe which skills load. |
 | Does the workflow help? | Compare the same task with and without the skill, or compare the previous version with the candidate. |
 | Does a safeguard hold? | Simulate pressure to skip the check. Inspect the action taken and the evidence available before it. |
 | Is the skill portable? | Repeat a representative case on the target runtimes and check any assumptions about tools or metadata. |
@@ -32,5 +32,7 @@ For execution tests, load the intended version explicitly. For discovery tests, 
 Compare artifacts and actions against the success criteria. For subjective output, hide version labels during review. Repeat inconsistent cases before attributing a difference to the skill.
 
 Report the versions, observed model and environment, result per case, evidence, and limitations. Distinguish regressions, improvements, unchanged results, and blocked checks. Stop when the question is answered or further runs cannot resolve the uncertainty.
+
+For cost benchmarks, report estimated cost per run and per successful implementation beside quality and elapsed time. Include failed attempts and worker usage once. Separate cached input, fresh input and output, cite the dated tariff and keep independent repetitions separate.
 
 Keep reusable prompts, fixture paths, and expected outcomes in the project's eval format outside the installed skill. Preserve prior results separately. When asked to fix a failure, make a targeted change and rerun the affected case and a nearby regression case.

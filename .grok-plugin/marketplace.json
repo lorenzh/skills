@@ -1,10 +1,12 @@
 {
   "name": "lorenzh-skills",
-  "owner": { "name": "Lorenz Hilpert" },
+  "owner": {
+    "name": "Lorenz Hilpert"
+  },
   "plugins": [
     {
       "name": "lorenzh",
-      "description": "Agent skills by lorenzh: agent workflows, development, Git, GitHub, research, shipping and terminal tools.",
+      "description": "Specialist skills for agent coordination, research, Git, GitHub, shipping and terminal tools.",
       "category": "productivity",
       "source": "./skills",
       "homepage": "https://github.com/lorenzh/skills"

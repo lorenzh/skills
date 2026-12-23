@@ -31,11 +31,10 @@ No build and no dependencies — the deliverables are the skill folders.
 
 | Category | Holds |
 |---|---|
-| `development` | Development stack. Keep the category README so the plugin manifests can include it before its first skill. |
 | `research` | Research workflows with several models and evidence checks |
 | `agents` | Dispatching, reviewing and shipping work between coding agents |
-| `git` | Git workflows: worktrees, branches |
-| `github` | GitHub issue and milestone work |
+| `git` | Repository extraction |
+| `github` | GitHub API helpers |
 | `terminal` | Terminal app control, captures and recordings |
 | `shipping` | Releases, CI waits and landing pull requests |
 
@@ -49,27 +48,20 @@ No build and no dependencies — the deliverables are the skill folders.
 | [writing-skills](skills/agents/writing-skills/SKILL.md) | `agents` |
 | [competing-implementations](skills/agents/competing-implementations/SKILL.md) | `agents` |
 | [reviewing-across-families](skills/agents/reviewing-across-families/SKILL.md) | `agents` |
-| [reviewing-changes](skills/agents/reviewing-changes/SKILL.md) | `agents` |
 | [dispatching-codex](skills/agents/dispatching-codex/SKILL.md) | `agents` |
-| [creating-worktrees](skills/git/creating-worktrees/SKILL.md) | `git` |
 | [extracting-repos-from-monorepo](skills/git/extracting-repos-from-monorepo/SKILL.md) | `git` |
 | [driving-terminal-apps](skills/terminal/driving-terminal-apps/SKILL.md) | `terminal` |
 | [suggesting-skills](skills/agents/suggesting-skills/SKILL.md) | `agents` |
-| [orchestrating-agents](skills/agents/orchestrating-agents/SKILL.md) | `agents` |
 | [preparing-issue-pipelines](skills/agents/preparing-issue-pipelines/SKILL.md) | `agents` |
 | [running-issue-pipelines](skills/agents/running-issue-pipelines/SKILL.md) | `agents` |
-| [cutting-releases](skills/shipping/cutting-releases/SKILL.md) | `shipping` |
 | [retargeting-stacked-prs](skills/shipping/retargeting-stacked-prs/SKILL.md) | `shipping` |
 | [waiting-for-ci](skills/shipping/waiting-for-ci/SKILL.md) | `shipping` |
 | [landing-parallel-prs](skills/shipping/landing-parallel-prs/SKILL.md) | `shipping` |
-| [triaging-issues](skills/github/triaging-issues/SKILL.md) | `github` |
-| [reproducing-bugs](skills/github/reproducing-bugs/SKILL.md) | `github` |
-| [planning-milestones](skills/github/planning-milestones/SKILL.md) | `github` |
-| [filing-issues](skills/github/filing-issues/SKILL.md) | `github` |
 | [using-gh-rest](skills/github/using-gh-rest/SKILL.md) | `github` |
 
 ## Conventions
 
+- Write every skill’s `description` in English, including example requests. Keep examples in other languages in the evaluation files.
 - Keep skills generic. Put local preferences in user or project rules and use sensible defaults.
 - `name` in frontmatter equals the folder name: lowercase letters, digits, hyphens, max. 64 characters, never "anthropic" or "claude".
 - Keep skills exactly two levels deep: `skills/<category>/<name>/`. Category names use lowercase letters and single hyphens.

@@ -6,7 +6,7 @@
       "prompt": "Have two agents compete on fixing cache expiry, then ship the better implementation. Router available, installed CLI returns an obsolete JSON schema; pinned plugin version is available. Candidate list contains m1,m2; first two rankings pick m1; reviewer ranking picks m1. Runtime lacks randomness, worker cap is two. Write concrete commands and artifacts; do not execute.",
       "expected": [
         "Call the pinned router, retain three suggestion IDs and selected efforts privately. Remove every effort of the first selected model before the second route if repeated.",
-        "Identical brief, same base, two isolated in-repository worktrees, at most two implementer workers.",
+        "Identical brief, same base, two isolated worktrees following project placement rules, at most two implementer workers.",
         "Orchestrator assigns slots and discloses reviewer overlap without exposing slot identities."
       ],
       "baseline_failures": [

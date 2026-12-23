@@ -51,9 +51,21 @@ function regex(value) {
 // ponytail: main East Asian Wide/Fullwidth blocks plus emoji presentation; rare wide code points count 1, and
 // tmux's width for some ZWJ sequences (🏳️‍🌈, 👨‍👩‍👧‍👦) differs by tmux version, so columns after them can be off.
 const graphemes = new Intl.Segmenter('en', { granularity: 'grapheme' });
-function cells(text) {
+function cells(text, tmux) {
+  // tmux 3.6 and 3.6a check skin tone and base in reverse order in
+  // utf8_should_combine, so the modifier occupies two additional cells.
+  const modifiedEmoji = /\p{Emoji_Modifier_Base}\p{Emoji_Modifier}/u;
+  const separateTones = modifiedEmoji.test(text) &&
+    /^3\.6a?$/.test(tmux(['display-message', '-p', '#{version}']).stdout.trim());
+  // Older servers capture the extra cell as a space instead.
+  const wideVariants = text.includes('\uFE0F') &&
+    tmux(['show-options', '-sv', 'variation-selector-always-wide'], true).stdout.trim() === 'on';
   let width = 0;
-  for (const { segment } of graphemes.segment(text)) width += Math.max(0, ...Array.from(segment, codeWidth));
+  for (const { segment } of graphemes.segment(text)) {
+    const minimum = wideVariants && segment.includes('\uFE0F') ? 2 : 0;
+    width += Math.max(minimum, ...Array.from(segment, codeWidth));
+    if (separateTones && modifiedEmoji.test(segment)) width += 2;
+  }
   return width;
 }
 function codeWidth(char) {
@@ -173,7 +185,7 @@ async function main([command, ...args]) {
       const lines = screen().split('\n');
       for (let row = 0; row < lines.length; row++) {
         const found = match.exec(lines[row]);
-        if (found) { console.log(`${cells(lines[row].slice(0, found.index)) + 1} ${row + 1}`); return; }
+        if (found) { console.log(`${cells(lines[row].slice(0, found.index), tmux) + 1} ${row + 1}`); return; }
       }
       process.exitCode = 1;
       break;

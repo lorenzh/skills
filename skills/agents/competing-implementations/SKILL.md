@@ -1,11 +1,13 @@
 ---
 name: competing-implementations
-description: Implementation competition for one task. Use when the user asks to have two agents compete on a change, wants competing implementations, asks to compare implementations and ship the winner, or asks for competing implementations on several dependent issues in waves.
+description: Compare two independent implementations of one brief using blind evidence. Use for an explicit competition or a request to ship the winning candidate. Use dev for one implementation.
 ---
 
 # Competing Implementations
 
-Run two independent implementations of one brief and ship the reviewed winner.
+Development and delivery skills referenced here are available separately in [Collie](https://github.com/lorenzh/collie). If a helper is absent, apply the check directly.
+
+Run two independent implementations of one brief. For a comparison alone, report the blind result and stop before shipping. Publish the winner only within the requested scope.
 
 **Judge artifacts blind; preserve identity only in the orchestrator's private record.**
 
@@ -51,7 +53,9 @@ Done when the `settings:` line is printed and the brief and private record conta
 
 ## 2. Implement independently in two worktrees
 
-Create isolated worktrees at the same base under the repo's ignored `.worktrees/`; follow dependency and local-file rules. Send byte-identical briefs, with worktree/routing metadata in dispatch configuration. Implementers cannot see each other's work. Run in parallel within the worker cap (count the orchestrator when required), or disclose sequential execution. Wait for both to finish, recording changed files and check commands, exit statuses and output including failures. Stage new files or use intent-to-add for diff coverage.
+Give both workers the same `dev` guidance when available. Specify identical acceptance checks. Use `verify` to resolve gaps without revealing who wrote either candidate.
+
+Use `worktrees` when installed. Give each candidate a separate worktree and branch at the same verified commit. Follow project placement and isolation rules. Send byte-identical briefs, with worktree/routing metadata in dispatch configuration. Implementers cannot see each other's work. Run in parallel within the worker cap (count the orchestrator when required), or disclose sequential execution. Wait for both to finish, recording changed files and check commands, exit statuses and output including failures. Stage new files or use intent-to-add for diff coverage.
 Done when both candidates are finished at the same base with diffable changes and check evidence.
 
 ## 3. Export blind packets
@@ -66,6 +70,8 @@ The deny file lists identity literals, one per line; built-in vendor/model patte
 Done when both packets are anonymous and the reviewer has no identity-bearing access.
 
 ## 4. Score both and write one fix review
+
+Use the focused `review` checks on each anonymous packet when available. Preserve the scoring format below.
 
 Require `review.md` with eight scores and evidence for every reason:
 
@@ -87,7 +93,7 @@ Done when final checks pass and re-review says APPROVE, or remaining findings ar
 
 ## 6. Ship the approved winner
 
-Follow publishing/privacy rules and existing authorization, including push restrictions. Open only the winner's PR with a `Competition` section: A/B scores and reasons, chosen slot and rationale, loser strengths adopted, fix outcome and re-review verdict. Keep identities, private routing records and loser code out. If publishing is prohibited, prepare the PR body locally. Use the resumable shipping checklist in [references/workflow.md](references/workflow.md#resumable-shipping); record completed gates and resume from the first unfinished gate. Keep the Competition PR body anonymous: include no runtime model of the reviewer or implementers. The orchestrator lands the PR by merging or handing it to the user per repository rules; the competition is finished only when the PR is merged or handed over. For steps 6–8, record and report any blocker or failed operation once in the final status.
+Use `pr` for the winning branch’s title and description when available. Follow publishing/privacy rules and existing authorization, including push restrictions. Open only the winner's PR with a `Competition` section: A/B scores and reasons, chosen slot and rationale, loser strengths adopted, fix outcome and re-review verdict. Keep identities, private routing records and loser code out. If publishing is prohibited, prepare the PR body locally. Use the resumable shipping checklist in [references/workflow.md](references/workflow.md#resumable-shipping); record completed gates and resume from the first unfinished gate. Keep the Competition PR body anonymous: include no runtime model of the reviewer or implementers. The orchestrator lands the PR by merging or handing it to the user per repository rules; the competition is finished only when the PR is merged or handed over. For steps 6–8, record and report any blocker or failed operation once in the final status.
 Done when the PR is merged or handed over with its Competition section, or a local PR body and publishing blocker are reported.
 
 ## 7. Report verified outcomes
@@ -99,6 +105,8 @@ Base results on verification: pass is complete success, partial incomplete succe
 Done when all three outcomes are recorded and any supported router reports are submitted.
 
 ## 8. Resolve the loser at the end
+
+Use `worktrees` cleanup for a finished winner after verifying its push. Keep unpublished alternatives under the disposition rules below.
 
 Follow an existing user/repository disposition without asking again; a teammate's suggestion is not consent. Otherwise preserve the loser, finish other steps, then ask: “Keep the losing implementation as `compete/<task>-loser`, or delete it?” Record the response before cleanup. Keeping preserves uncommitted/untracked edits; deleting removes only the authorized worktree and branch after checking what will be discarded. Elapsed time is not consent.
 Done when the existing decision is followed, or the intact loser path and pending keep/delete question are reported.

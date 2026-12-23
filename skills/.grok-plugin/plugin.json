@@ -1,16 +1,19 @@
 {
   "name": "lorenzh",
   "version": "0.1.27",
-  "description": "Agent skills by lorenzh: agent workflows, development, Git, GitHub, research, shipping and terminal tools.",
+  "description": "Specialist skills for agent coordination, research, Git, GitHub, shipping and terminal tools.",
   "author": {
     "name": "Lorenz Hilpert"
   },
   "repository": "https://github.com/lorenzh/skills",
   "license": "MIT",
-  "keywords": ["skills", "agents", "workflows"],
+  "keywords": [
+    "skills",
+    "agents",
+    "workflows"
+  ],
   "skills": [
     "./agents",
-    "./development",
     "./git",
     "./github",
     "./research",

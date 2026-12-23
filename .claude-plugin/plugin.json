@@ -1,13 +1,12 @@
 {
   "name": "lorenzh",
   "version": "0.1.27",
-  "description": "Agent skills by lorenzh: agent workflows, development, Git, GitHub, research, shipping and terminal tools.",
+  "description": "Specialist skills for agent coordination, research, Git, GitHub, shipping and terminal tools.",
   "author": {
     "name": "Lorenz Hilpert"
   },
   "skills": [
     "./skills/agents",
-    "./skills/development",
     "./skills/git",
     "./skills/github",
     "./skills/research",

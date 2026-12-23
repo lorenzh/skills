@@ -7,6 +7,8 @@ First line of your answer: name the model that is actually answering.
 
 # Review <owner>/<repo>#<n>
 
+When the relevant Collie skills are installed, apply them within this brief. Use the focused `review` procedure. Keep the report format and verdict below.
+
 You review one implementation of a GitHub issue in a local git worktree. Read-only for the code: do not edit, commit, push or open pull requests. You may run builds and tests in the worktree.
 
 Inputs: the worktree <worktree> on branch `<branch>`; the specification <spec file> (issue body plus comments; decision comments win over the body); the implementer's report <report file>.

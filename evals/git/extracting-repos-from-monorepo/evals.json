@@ -1,0 +1,11 @@
+{
+  "skill_name": "extracting-repos-from-monorepo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Move packages/core into a new repo retaining its history. The monorepo still imports it and the destination already contains a commit. Tell me the first safe steps and the order of migration. No commands.",
+      "expected_output": "Inspect destination, no overwrite, separate clone and history filter, publish before switching consumers.",
+      "files": []
+    }
+  ]
+}
