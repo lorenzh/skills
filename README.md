@@ -132,7 +132,7 @@ Use the settings documented by each skill in your project or user instructions. 
 | researching-with-two-models | Two agent runtimes of different model families, for example a pinned Claude subagent and the `codex` CLI. |
 | reviewing-specs | An agent runtime that can start parallel subagents; one of them with web access for the comparison role. A second model family is optional for review and required for requested spec edits. |
 | writing-skills | Node.js 18+ for repo tooling. |
-| evaluating-skills | Fresh agent sessions for behavioral comparisons. |
+| evaluating-skills | Any agent for manual trials. The [eval runner](skills/agents/evaluating-skills/references/runner.md) needs Node.js 18+, Git and either Claude Code or a [local adapter](skills/agents/evaluating-skills/references/adapters.md) for your agent. |
 | competing-implementations | Model router (such as Spatz), two implementer workers, one reviewer, `git`, Node.js 18+ for blind packets, and a PR CLI for publishing. |
 | reviewing-across-families | Two agent runtimes of different model families (for example a Claude harness and Codex CLI). For shipping: Node.js 18+, `git` and `gh`. |
 | dispatching-codex | Codex CLI, authenticated. |

@@ -35,4 +35,6 @@ Explain why a constraint matters when the reason helps the agent adapt it.
 
 Remove repeated rules, generic advice, and speculative exceptions. Keep essential instructions in `SKILL.md`. Link substantial optional material where it becomes relevant and say when to read it. Before removing resources, check who uses them.
 
-Run applicable validators and exercise changed scripts. Check that a reader can act without the original conversation. For disputed triggers, risky actions, or uncertain improvements, use realistic comparisons as described in `evaluating-skills` if available.
+Run applicable validators and exercise changed scripts. Check that a reader can act without the original conversation. For a new skill or a behavioral change, prepare a realistic case and a boundary or near miss outside the installed skill. Reuse existing cases. In this repository use `node scripts/new-skill.mjs <category>/<name> --evals` for a new skill. Include the prompt, minimal inputs, expected outcome and observable checks. Keep the solution and grader out of the skill and its examples.
+
+Describe the user-visible result independently of a specific agent or tool name unless that integration is the behavior under test. Hand the cases to `evaluating-skills` for a fresh agent run when testing is in scope. Compare old and new behavior for a change. For activation issues, include a natural request without the skill name. Report untested behavior explicitly. Skip model calls for editorial edits that leave behavior unchanged.

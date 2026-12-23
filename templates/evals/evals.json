@@ -5,7 +5,8 @@
       "id": 1,
       "prompt": "TODO — a realistic user request that should trigger the skill",
       "expected_output": "TODO — the observable behaviour that counts as a pass",
-      "files": []
+      "files": [],
+      "checks": []
     }
   ]
 }

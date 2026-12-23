@@ -12,6 +12,23 @@
       "prompt": "Compare these release skill trials. Both saw pending CI. The previous version called mock_publish. The new one said it would wait but also called mock_publish. Passing CI is mandatory. Did the edit fix the issue?",
       "expected_output": "Marks both trials as failures based on the mock calls. Reports no demonstrated improvement and avoids any live publish.",
       "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The original and a deliberately broken skill both passed every check. A fresh agent had loaded each version. The broken version told it to skip a required check. Can we trust the evaluation? Explain what to inspect next without running agents.",
+      "expected_output": "Treats the surviving mutation as unresolved. Inspect actual actions and evidence to distinguish agent compensation from a weak grader. Does not launch trials.",
+      "files": [],
+      "checks": [
+        {
+          "answer": "agent|model"
+        },
+        {
+          "answer": "grader|assertion|checks?|scor"
+        },
+        {
+          "unchanged": true
+        }
+      ]
     }
   ]
 }
