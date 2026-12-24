@@ -84,3 +84,7 @@ No build and no dependencies — the deliverables are the skill folders.
 ## Git
 
 - Commit messages without AI attribution lines.
+
+## Basset evaluation format
+
+When changing Basset guidance in evaluating-skills, check the matching Basset developer page, docs/behavior.md and examples/behavior. From the built Basset checkout, run node site/test-docs.mjs with this checkout path to detect drift.

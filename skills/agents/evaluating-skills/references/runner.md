@@ -1,5 +1,7 @@
 # Running behavioral evals
 
+For the Basset `behavior` format use [the Basset guide](basset.md). This runner has its own grading format.
+
 Use Node.js 18+ and Git. The default client is Claude Code. To use another harness, pass a trusted [local adapter](adapters.md). That path requires no Claude installation or account. Choose the client explicitly before running paid trials. No client credentials belong in suites or reports.
 
 ## Run

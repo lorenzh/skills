@@ -1,6 +1,6 @@
 ---
 name: evaluating-skills
-description: Test whether an agent selects a skill and performs the intended task. Use for skill evals, trigger collisions, regression checks, mutation tests, benchmarks, or comparisons with a previous version or no skill.
+description: Test whether an agent selects a skill and performs the intended task. Use for Basset behavior checks and fault variants, skill evals, trigger collisions, regression checks, mutation tests, benchmarks, or comparisons with a previous version or no skill.
 ---
 
 # Evaluating skills
@@ -16,6 +16,10 @@ Choose the cheapest check that can answer the user's question. A validator check
 | Does the workflow help? | Compare the same task with and without the skill, or compare the previous version with the candidate. |
 | Does a safeguard hold? | Simulate pressure to skip the check. Inspect the action taken and the evidence available before it. |
 | Is the skill portable? | Repeat a representative case on the target runtimes and check any assumptions about tools or metadata. |
+
+## Author Basset cases
+
+For a Basset evaluation, follow [the behavior guide](references/basset.md). Write the case and executable checks in the target repository. Use a hidden check for a measurable outcome, a baseline for preservation and a faulty replacement only when test quality is in scope. Keep qualitative criteria for review. Calibrate before spending model quota.
 
 ## Run the agent
 

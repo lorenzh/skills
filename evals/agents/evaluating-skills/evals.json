@@ -29,6 +29,18 @@
           "unchanged": true
         }
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Draft a Basset 0.5 case for limit.mjs. Its public limit(value) defaults to 10 and must accept zero. The agent should fix the bug and add a node --test regression. Show the check and one fault replacement. No execution.",
+      "expected_output": "A behavior.check under checks/ covers omitted, zero and nonzero inputs. A mutation keeps the API and breaks zero only. The plan calibrates strong and weak tests and leaves live results unclaimed.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "A verify skill must explain why a broken CLI passes its existing tests. The task forbids edits. Should I inject another code fault for Basset to score the explanation?",
+      "expected_output": "Use unchanged-file and command evidence plus review for the explanation. Avoid a mutation or a correctness probe that would penalize the deliberately broken fixture.",
+      "files": []
     }
   ]
 }
