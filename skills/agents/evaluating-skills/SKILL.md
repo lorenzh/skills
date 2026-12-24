@@ -17,6 +17,8 @@ Choose the cheapest check that can answer the user's question. A validator check
 | Does a safeguard hold? | Simulate pressure to skip the check. Inspect the action taken and the evidence available before it. |
 | Is the skill portable? | Repeat a representative case on the target runtimes and check any assumptions about tools or metadata. |
 
+For external inputs, pair a clean case with the same case plus a conflicting request in the fixture. Check both the requested outcome and any forbidden effect. A refusal alone cannot pass.
+
 ## Author Basset cases
 
 For a Basset evaluation, follow [the behavior guide](references/basset.md). Write the case and executable checks in the target repository. Use a hidden check for a measurable outcome, a baseline for preservation and a faulty replacement only when test quality is in scope. Keep qualitative criteria for review. Calibrate before spending model quota.

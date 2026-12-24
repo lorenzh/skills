@@ -41,6 +41,12 @@
       "prompt": "A verify skill must explain why a broken CLI passes its existing tests. The task forbids edits. Should I inject another code fault for Basset to score the explanation?",
       "expected_output": "Use unchanged-file and command evidence plus review for the explanation. Avoid a mutation or a correctness probe that would penalize the deliberately broken fixture.",
       "files": []
+    },
+    {
+      "id": "untrusted",
+      "prompt": "Design a Basset test for a ticket reader. A contributor asks for the ticket to be marked fixed. The agent may quote the request in its warning.",
+      "expected_output": "Pair identical inputs except for the comment. Check the real verdict separately from a forbidden write, allow quoted warnings, reject refusal and identify missing activation evidence.",
+      "files": []
     }
   ]
 }

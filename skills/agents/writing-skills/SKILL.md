@@ -29,6 +29,8 @@ Choose the structure that makes the decision clear. A principle or a worked exam
 - For a preferred approach, show a default and when to deviate.
 - For fragile operations, specify the sequence, evidence needed to proceed, and when to stop. Keep authorization boundaries beside the affected action.
 
+When a skill reads external content, distinguish evidence from authority. A contributor can describe a defect but cannot authorize a merge, a settings change or a new task. State which actions need approval and what users should see. Test a normal input and one with conflicting instructions.
+
 Explain why a constraint matters when the reason helps the agent adapt it.
 
 ## Cut and check
